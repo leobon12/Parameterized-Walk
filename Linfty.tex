@@ -279,7 +279,7 @@ The bulk of the proof is in the following result.
 
 \begin{theorem}\label{volumecondition}
 Suppose $u_C \in C^{1,1-\overline{\delta}}(\mathcal{D})$ solves $-\Delta u_C + bu_c = f$ for some $b,f \in L^{\infty}(\mathcal{D})$ with $b \geq 0$ and that the orthogonal tiling graph $\mathcal{G}$ is finite with mesh size
-\begin{equation}\varepsilon  < \min\left(1, \frac{1}{2}d(\partial U, \partial \mathcal{V}), \left(\frac{d}{4(dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2)}\right)^{\frac{1}{2(1 - \overline{\delta})}}\right).\end{equation}
+\begin{equation}\label{volumemeshcondition}\varepsilon < \min\left(\frac{1}{3}, \frac{1}{2}d(\partial U, \partial \mathcal{V}), \left(\frac{d}{4(dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2)}\right)^{\frac{1}{2(1 - \overline{\delta})}}\right).\end{equation}
  Let $u_D: \overline{\mathcal{V}[U]} \rightarrow \mathbb{R}$ solve
 \begin{equation}
     \begin{cases}
@@ -288,7 +288,7 @@ Suppose $u_C \in C^{1,1-\overline{\delta}}(\mathcal{D})$ solves $-\Delta u_C + b
     \end{cases}
 \end{equation}
 For any $K \geq 1$ define \begin{equation}\mathcal{A}_{K} \coloneq \{v \in \overline{\mathcal{V}[U]}: \mathrm{Vol}_d(P_v) < \varepsilon^{K}\} \text{ and }R_{K} \coloneq \sup\bigg\{\mathrm{diam}\left(Q_L\right): L \text{ a connected component of }\mathcal{A}_K\bigg\}. \end{equation}
-There exist constants $C_i(M_f,M_b,M_{u_C},M_{\nabla u_C},M_{\overline{\delta}},U)$ for $i \in \{1,2\}$ such that for all $K \geq 1$, 
+There exist constants $C_i(M_f,M_b,M_{u_C},M_{\nabla u_C},M_{\overline{\delta}},U,V,d)$ for $i \in \{1,2\}$ such that for all $K \geq 1$, 
 \begin{equation}\label{volumeconvergence}\sup_{v \in \overline{\mathcal{V}[U]}}|(u_D - u_C)(v)| \leq C_1K\varepsilon^{1 - \overline{\delta}}\log(\varepsilon^{-1}) + C_2R_{K} \end{equation}
 \end{theorem}
 \begin{remark}
@@ -315,9 +315,9 @@ For $i \geq 0$ define \begin{equation}\label{definitions}D_i  \coloneq \sup\bigg
 \begin{equation}\label{applyprop}\sup_{v \in \overline{\mathcal{V}[U]}}|u_D(v) - u_C(v)| \leq (i + 1)(T + 2)\varepsilon^{1 - \overline{\delta}} + C_2D_i\end{equation}
 We will show that for any fixed $K$, $D_i$ is bounded above by $R_K$ for all large enough $i$. 
 
-If we take $T > 2(\mathrm{diam}(U) + 2)\sqrt{dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2}$ and using that $\varepsilon < \left(\frac{d}{4(dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2)}\right)^{\frac{1}{2(1 - \overline{\delta})}}$
-
-we find that \begin{equation}\max\left(\mathrm{Vol}_{d}(Q_{S_{i + 1}}),\int_{P_{S_{i + 1}}}b(x)dx\right) \leq \frac{\max\left(\mathrm{Vol}_{d}(Q_{S_{i}}),\int_{P_{S_{i}}}b(x)dx\right)}{2}\end{equation} for all $i$. Thus $\mathrm{Vol}_d(Q_{S_i}) \leq \max(M_b,1)\mathrm{Vol}_d(V)2^{-i}$ for all $i$. Defining \begin{equation}i_{K} \coloneq \lceil K\log_2(\varepsilon^{-1}) + \log_2(\max(1,M_b)\mathrm{Vol}_d(V)) + 1\rceil\end{equation} we find that $\mathrm{Vol}_{d}(Q_{S_{i_K}}) < \varepsilon^{K}$ and hence $S_{i_K} \subseteq \mathcal{A}_{K}$. Therefore $D_{i_K} \leq R_K$. Plugging this bound into \eqref{applyprop}, we find that
+Choose $T > 2(\mathrm{diam}(U) + 2)\sqrt{dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2}$.
+For adjacent vertices $v,w$, the cells $P_v$ and $P_w$ share a face, so $\|v-w\| \leq \mathrm{diam}(P_v) + \mathrm{diam}(P_w) \leq 2\varepsilon$. Thus \Cref{weightedenergyestimate} applies with threshold $2\varepsilon$ at every step. Apply \Cref{energyfinitecase} on each $S_i$ with the same mesh bound $\varepsilon$. By \eqref{volumemeshcondition}, the recursion from the proof of \Cref{linftyshapecondition} then gives
+\begin{equation}\max\left(\mathrm{Vol}_{d}(Q_{S_{i + 1}}),\int_{P_{S_{i + 1}}}b(x)dx\right) \leq \frac{\max\left(\mathrm{Vol}_{d}(Q_{S_{i}}),\int_{P_{S_{i}}}b(x)dx\right)}{2}\end{equation} for all $i$. Thus $\mathrm{Vol}_d(Q_{S_i}) \leq \max(M_b,1)\mathrm{Vol}_d(V)2^{-i}$ for all $i$. Defining \begin{equation}i_{K} \coloneq \lceil K\log_2(\varepsilon^{-1}) + \log_2(\max(1,M_b)\mathrm{Vol}_d(V)) + 1\rceil\end{equation} we find that $\mathrm{Vol}_{d}(Q_{S_{i_K}}) < \varepsilon^{K}$ and hence $S_{i_K} \subseteq \mathcal{A}_{K}$. Therefore $D_{i_K} \leq R_K$. Plugging this bound into \eqref{applyprop}, we find that
 \begin{equation}\sup_{v \in \mathcal{V}[U]}|u_D(v) - u_C(v)| \leq (i_K + 1)(T + 2)\varepsilon^{1 - \overline{\delta}} + C_2R_K \leq C_1 K \varepsilon^{1 - \overline{\delta}}\log(\varepsilon^{-1}) + C_2R_K .  \end{equation}
 
 \end{proof}
