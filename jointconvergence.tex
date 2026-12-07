@@ -2,7 +2,7 @@
 In this section we will show that the joint law on the exit time and position of the parameterized continuous-time random walk reflected off of $\infty$ on orthogonal tilings converges to the law of the exit time and position of a time change of Brownian motion. We further show that this convergence is uniform in the choice of starting point $z$. The proof is quite technical but the main input that we need is the $L^{\infty}$ convergence established in the previous section.
 
 
-We will work in the following setup. Let $U$ be a domain in $\mathbb{R}^{d}$ such that $B_1(0) \Subset U$. We fix an admissible measure $\mu$ on $U$ as in \Cref{admissibledef}. We also fix a sequence of orthogonal tiling graphs $\{\mathcal{G}_n\}_{n\geq 1}$ covering $U$ with zero perimeter at $\infty$ such that $\lim_{n\rightarrow \infty}\sup_{v \in \mathcal{V}_n}\mathrm{diam}(P_v) = 0$ and one of the conditions from either \Cref{finiteuniformconvergence} or \Cref{infiniteuniformconvergence} holds. Let $(B_t)_{t \geq 0}$ be a speed 2 Brownian motion in $\mathbb{R}^{d}$ and let $A = (A_t)_{t \geq 0}$ be the PCAF for brownian motion corresponding to the measure $2\mu$ under the Revuz correspondence. Let $T = \inf\{t: B_t \notin B_1(0)\}$. For $z \in B_1(0)$ and $n \geq 1$ let $z^n$ denote the closest point in $\mathcal{V}_n$ to $z$ (ties broken in lexicographic order). Let $X^{n}$ denote the continuous-time random walk reflected off of $\infty$ on $(\overline{\mathcal{V}_n[U]},\mathcal{E}_n[U])$ with conductances $a(v,w) = \frac{\mathrm{Vol}_{d-1}(P_v \cap P_w)}{\|v-w\|}$ and rate function $\frac{\pi(v)}{\mu(P_v)}$. Define $T^n \coloneq \inf\{t \geq 0: X_t^n \notin B_1(0) \cup \{\infty\}\}.$ 
+We will work in the following setup. Let $U$ be a domain in $\mathbb{R}^{d}$ such that $B_1(0) \Subset U$. We fix an admissible measure $\mu$ on $U$ as in \Cref{admissibledef}. We also fix a sequence of orthogonal tiling graphs $\{\mathcal{G}_n\}_{n\geq 1}$ covering $U$ with zero perimeter at $\infty$ such that $\lim_{n\rightarrow \infty}\sup_{v \in \mathcal{V}_n}\mathrm{diam}(P_v) = 0$ and one of the conditions from either \Cref{finiteuniformconvergence} or \Cref{infiniteuniformconvergence} holds. Let $(B_t)_{t \geq 0}$ be a speed 2 Brownian motion in $\mathbb{R}^{d}$ and let $A = (A_t)_{t \geq 0}$ be the PCAF for brownian motion corresponding to the measure $2\mu$ under the Revuz correspondence. Let $T = \inf\{t: B_t \notin B_1(0)\}$. For $z \in B_1(0)$ and $n \geq 1$ let $z^n$ be a closest vertex in $\mathcal{V}_n[B_1(0)]$ to $z$ (ties broken in lexicographic order). If the minimum is not attained, choose any vertex in this set within $2\varepsilon_n$ of $z$. Such vertices exist since nonsingular points of $B_1(0)$ are dense and their cells have diameter at most $\varepsilon_n$. Let $X^{n}$ denote the continuous-time random walk reflected off of $\infty$ on $(\overline{\mathcal{V}_n[U]},\overline{\mathcal{E}_n[U]})$ with conductances $a(v,w) = \frac{\mathrm{Vol}_{d-1}(P_v \cap P_w)}{\|v-w\|}$ and rate function $\frac{\pi(v)}{\mu(P_v)}$. Define $T^n \coloneq \inf\{t \geq 0: X_t^n \in \partial\mathcal{V}_n[B_1(0)]\}$. 
 \begin{remark}
     The results we prove in this section will mostly be for the ball $B_1(0)$, of course they also hold for any translated and rescaled balls. We work with $B_1(0)$ for notational convenience but we will need the result for all balls in the next section and in the proof of \Cref{jumpbound}. 
 \end{remark}
@@ -77,7 +77,7 @@ For all $\lambda \geq 0$, \begin{equation}\lim_{n\rightarrow \infty}\sup_{z \in 
 \end{corollary}
 
 \begin{proof}
-This follows by combining \Cref{applylinfty} and \Cref{timeformula}.
+Apply \Cref{timeformula} on the reference graph with boundary $\partial\mathcal{V}_n[B_1(0)]$ and boundary value $1$. Fixing these values separates the energy on the edges incident to $\mathcal{V}_n[B_1(0)]$ from the exterior energy, so the restriction of the minimizer is the one in \Cref{applylinfty}. The claim follows from that lemma with a smooth compactly supported $g$ equal to $1$ on $B_2(0)$, which contains the graph boundary for all sufficiently large $n$.
 \end{proof}
 
 \subsubsection{Defining The Times $S^n$ When The Tiling is Infinite}
@@ -113,7 +113,11 @@ Then there exists a constant $C(d)$ depending only on the dimension $d$ such tha
 \end{proposition}
 
 \begin{proof}
-Cover $U$ by finitely many balls $\{B_{r/4}(x_i)\}_{i = 1}^{N}$. Let $T^n_i = \inf\{t \geq 0: X_t^n \notin B_{r/2}(x_i) \cup \{\infty\}\}$. By the triangle inequality $T_i^n \leq T_{r}^n$ if $X_0^n \in B_{r/4}(x_i)$. Then we compute that for all $\lambda \geq 0$ and $v \in \mathcal{V}_n[B_1(0)] \cap B_{r/4}(x_i)$,
+Cover $\overline{B_1(0)}$ by finitely many balls $\{B_{r/4}(x_i)\}_{i=1}^{N}$ centered in $\overline{B_1(0)}$. Their union contains $\mathcal{V}_n[B_1(0)]$ for all sufficiently large $n$. Let
+\[
+    T_i^n = \inf\{t \geq 0: X_t^n \in \partial\mathcal{V}_n[B_{r/2}(x_i)]\}.
+\]
+If $X_0^n \in B_{r/4}(x_i)$, every vertex of $\mathcal{V}_n[B_{r/2}(x_i)]$ is within $3r/4+\varepsilon_n$ of $X_0^n$. For $\varepsilon_n<r/4$, \Cref{hitabeforeb2} therefore gives $T_i^n \leq T_r^n$. Then we compute that for all $\lambda \geq 0$ and $v \in \mathcal{V}_n[B_1(0)] \cap B_{r/4}(x_i)$,
 \begin{equation}
     \pr_v[T_r^n < \varepsilon] \leq \pr_v[T_{i}^n < \varepsilon] = \pr_v[e^{-\lambda T_{i}^n} > e^{-\lambda \varepsilon}] \leq e^{\lambda \varepsilon}\E_v[e^{-\lambda T_{i}^n}].\end{equation}
     Then by the translated and rescaled version of \Cref{laplacetimeconverges} we find that
@@ -162,7 +166,7 @@ Taking $J = \lceil \frac{1}{\delta^2}\rceil$ and $\delta \rightarrow 0$ complete
 \end{corollary}
 
 
-We now consider a sequence of $\delta_n$'s as in \Cref{veryusefullemma} and define $S_n = \delta_n\lceil \frac{T^n}{\delta_n}\rceil$. Additionally, if we define $d_n = \delta_n^{\frac{1}{4}}$ then by construction \eqref{dontmovetoomuch} is satisfied.
+Take $\delta_n$ as in \Cref{veryusefullemma}. By \Cref{hitabeforeb2}, before $T^n$ every finite position of the walk belongs to $\mathcal{V}_n[B_1(0)]$ and is within $\varepsilon_n$ of $B_1(0)$. Each graph-boundary vertex is within $3\varepsilon_n$ of $B_1(0)$, since adjacent vertices are at most $2\varepsilon_n$ apart. Applying \Cref{veryusefullemma} on the last grid interval gives \eqref{dontmovetoomuch} with $d_n=3\varepsilon_n+2\delta_n^{1/4}$.
 
 \subsubsection{Proof of Convergence of Laplace Transform}
 We are now almost ready to prove the main result of this section. We first need the following lemma which allows us to relate energy minimizing functions on $\overline{\mathcal{V}_n[B_1(0)]}$ to the stopping times $S^n$. 
@@ -179,11 +183,11 @@ Then
 
 
 \begin{proof}
-For each $n \geq 1$ let $\{A_m^n\}_{m \geq 1}$ be a sequence of finite subsets of $\partial \mathcal{V}_{n}[B_(0)]$ which increases to all of $\partial \mathcal{V}_{n}[B_1(0)]$. For each $n,m$ define the hitting times
+For each $n \geq 1$ let $\{A_m^n\}_{m \geq 1}$ be a sequence of finite subsets of $\partial \mathcal{V}_{n}[B_1(0)]$ which increases to all of $\partial \mathcal{V}_{n}[B_1(0)]$. For each $n,m$ define the hitting times
 \begin{equation}
     T^n_{m} \coloneq \inf\{t \geq 0: X_t^n \in A_m^n\}.
 \end{equation}
-Note by definition that $T^n_m \downarrow T^n$. By applying \Cref{timeformula} and \Cref{approx}, \begin{equation}u_n(v) = \lim_{m\rightarrow \infty}\E_{v}[g(X^n_{T^n_m})e^{-\lambda T_m^n}].\end{equation}
+Since the sets $A_m^n$ increase to the graph boundary defining $T^n$, their hitting times satisfy $T_m^n \downarrow T^n$. By applying \Cref{timeformula} and \Cref{approx}, \begin{equation}u_n(v) = \lim_{m\rightarrow \infty}\E_{v}[g(X^n_{T^n_m})e^{-\lambda T_m^n}].\end{equation}
 We then compute that for all $n,m \geq 1$ integers and $v \in \mathcal{V}_n[B_1(0)]$,
 \begin{equation}\label{usefc}
 \begin{split}
@@ -205,7 +209,7 @@ We also have the bound
     \\ &\leq \pr_{v}\bigg[\sup_{S^n - \delta_n \leq t\leq S^n, X_t^n \neq \infty}|X_t^n - X_{S^n - \delta_n}^n| > \delta_n^{\frac{1}{4}}\bigg](\mathrm{diam}(U) + 2) + 2\delta_n^{\frac{1}{4}}.
     \end{split}
 \end{equation}
-The first inequality follows from the fact that $X^n$ takes values in $\overline{\mathcal{V}_n[B_1(0)]}$ and the second follows from triangle inequality. Plugging the bound \eqref{trivialbound} into \eqref{Snconvergence} and applying \Cref{veryusefullemma} completes the proof. 
+For the first inequality, all finite positions, including those after $T^n$, lie in $\overline{\mathcal{V}_n[U]}$. Its diameter is at most $\mathrm{diam}(U)+6\varepsilon_n$, hence at most $\mathrm{diam}(U)+2$ for all sufficiently large $n$. The second inequality follows from the triangle inequality. Plugging the bound \eqref{trivialbound} into \eqref{Snconvergence} and applying \Cref{veryusefullemma} completes the proof. 
 \end{proof}
 
 \begin{proof}[Proof of \Cref{laplaceconvergence}]
@@ -219,7 +223,7 @@ This follows by combining \Cref{applylinfty} and \Cref{dpdecloselaplace}.
 We are now ready to prove uniform convergence of the joint measure in the L\'{e}vy-Prokhorov metric.
 
 \begin{proof}[Proof of \Cref{Joint Convergence}]
-By \Cref{laplaceconvergence} and \Cref{generallemma} in the appendix, it suffices to show that the collection \begin{equation}\{\mu_{z}^n\}_{z \in B_1(0), n \in \mathbb{N}} \cup \{\mu_z\}_{z \in B_1(0)}\end{equation} is tight.  Since $B_1(0)$ is bounded, we only have to worry about tightness in the time coordinate. By Markov's Inequality this can be reduced to showing that  
+By \Cref{laplaceconvergence} and \Cref{generallemma} in the appendix, it suffices to show that the collection \begin{equation}\{\mu_{z}^n\}_{z \in B_1(0), n \in \mathbb{N}} \cup \{\mu_z\}_{z \in B_1(0)}\end{equation} is tight.  Spatial tightness for large $n$ follows from \eqref{dontmovetoomuch}. For each fixed $n$, the union of its cells is bounded by assumption. It remains to check tightness in the time coordinate. By Markov's Inequality this can be reduced to showing that  
 \begin{equation}\label{conttight}
     \sup\{\E_{z}[A_T]:z \in B_1(0)\} < \infty,
 \end{equation}

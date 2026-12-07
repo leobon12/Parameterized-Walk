@@ -58,7 +58,7 @@ We will show that there exists $C,D > 0$ such that for all  $\varepsilon > 0$ we
 A diagonal argument then completes the proof. 
 
 
-We fix $\delta > 0$ and refer to $\delta \mathbb{Z}^{d}$ as the set of grid points. For $z \in \mathbb{R}^{d}$ let $g_{z}^{\delta}$ denote the grid point closest to $z$ (ties broken lexicographically). For each $z \in B_{3\sqrt{d}\delta}(U)$ let \begin{equation}\tau_{\delta}^{n,z} = \inf \{t \geq 0: X_t^{n,z} \notin B_{\sqrt{d}\delta}(g_z^{\delta}) \cup \{\infty\}\} \text{ and }\tau_{\delta}^{z} = \inf\{t \geq 0: X_t^{z} \notin B_{\sqrt{d}\delta}(g_z^{\delta}) \}.\end{equation}
+We fix $\delta > 0$ and refer to $\delta \mathbb{Z}^{d}$ as the set of grid points. For $z \in \mathbb{R}^{d}$ let $g_{z}^{\delta}$ denote the grid point closest to $z$ (ties broken lexicographically). Use the jump process for the discrete stopping times below. For each $z \in B_{3\sqrt{d}\delta}(U)$ let \begin{equation}\tau_{\delta}^{n,z} = \inf \{t \geq 0: X_t^{n,z} \in \partial\mathcal{V}_n[B_{\sqrt{d}\delta}(g_z^{\delta})]\} \text{ and }\tau_{\delta}^{z} = \inf\{t \geq 0: X_t^{z} \notin B_{\sqrt{d}\delta}(g_z^{\delta}) \}.\end{equation}
 
 Applying \Cref{Joint Convergence}, there exists some sequence $d^{\delta}_n \rightarrow 0$ such that if $S_{\delta}^{z,n} \coloneq d_n^{\delta}\lceil \frac{\tau_{\delta}^{z,n}}{d_n^{\delta}}\rceil$, $\nu^{n,z,\delta}$ denotes the law of $(X^{n,z}_{S^{n,z}_{\delta}},S^{n,z}_{\delta})$ and $\nu^{z,\delta}$ denotes the law of $(X^z_{\tau_{\delta}^z},\tau_{\delta}^{z})$ then
 \begin{equation}\label{applicationconvergence}
@@ -73,7 +73,7 @@ and
 \textit{Step 1: Coupling Walks Along a Sequence of Small Balls}
 
 We will iteratively define a sequence of grid points $\omega_{k}^{\delta, z, n}$ and stopping times $T^{\delta, z, n}_{k}$ for $(X_t^{n,z})_{t \geq 0}$. Let $\omega_{0}^{\delta, z, n}$ denote the nearest grid point to $z$ and $T_0^{\delta, z, n} = 0$. Then for $k \geq 1$ let
- \begin{equation}T^{\delta, z, n}_{k} = d_n^{\delta}\bigg\lceil\frac{\inf\{r \geq T^{\delta, z, n}_{k-1}: X^{n,z}_{r} \notin B_{\sqrt{d}\delta}(\omega_{k - 1}^{\delta, z, n}) \cup \{\infty\}\}}{d_n^{\delta}}\bigg\rceil \end{equation}
+ \begin{equation}T^{\delta, z, n}_{k} = d_n^{\delta}\bigg\lceil\frac{\inf\{r \geq T^{\delta, z, n}_{k-1}: X^{n,z}_{r} \in \partial\mathcal{V}_n[B_{\sqrt{d}\delta}(\omega_{k - 1}^{\delta, z, n})]\}}{d_n^{\delta}}\bigg\rceil \end{equation}
 and $\omega_{k}^{\delta, z, n}$ be the nearest grid point to $X^{n,z}_{T^{\delta, z, n}_{k}}$. Let $K^{\delta, z, n} = \inf\{k \geq 0: \omega_{k}^{\delta,z,n}\notin B_{\sqrt{d}\delta}(U)\}$. 
 
 We similarly define a sequence of stopping times $T_k^{\delta,z}$ and grid points $\omega_k^{\delta, z}$ for $(X_t^z)_{t \geq 0}$. Let $\omega_{0}^{\delta, z} = \omega_{0}^{\delta, z, n}$ and $T_{0}^{\delta, z} = 0$. Then for $k \geq 1$ let
@@ -104,7 +104,7 @@ Define the random variables
 \begin{equation}
     X_{k}^{n,z} = \sup\{|X_t^{n,z} - X_{s}^{n,z}|: T_{k}^{\delta, z, n} \leq s,t \leq T_{k + 1}^{\delta, z, n} ,X_s^{z,n} \neq \infty, X_t^{z,n} \neq \infty\}.
 \end{equation}
-By \eqref{nobigjumps}, using [TIGHTNESS OF KDELTAZN] and a union bound we find that 
+The interior and graph-boundary vertices for each grid ball lie within $3\varepsilon_n$ of that ball. For fixed $\delta$ this enlargement tends to zero. By \eqref{nobigjumps}, using [TIGHTNESS OF KDELTAZN] and a union bound we find that 
 \begin{equation}\label{inbound2}\lim_{n\rightarrow \infty}\sup_{z \in U}\pr\bigg[\max\{X_k^{n,z}: 0 \leq k \leq K^{\delta, z,n} - 1\} > 2\sqrt{d}\delta + \varepsilon\bigg] = 0. \end{equation}
 
 
