@@ -1,0 +1,266 @@
+\section{Joint Convergence of Exit Time and Position}
+In this section we will show that the joint law on the exit time and position of the parameterized continuous-time random walk reflected off of $\infty$ on orthogonal tilings converges to the law of the exit time and position of a time change of Brownian motion. We further show that this convergence is uniform in the choice of starting point $z$. The proof is quite technical but the main input that we need is the $L^{\infty}$ convergence established in the previous section.
+
+
+We will work in the following setup. Let $U$ be a domain in $\mathbb{R}^{d}$ such that $B_1(0) \Subset U$. We fix an admissible measure $\mu$ on $U$ as in \Cref{admissibledef}. We also fix a sequence of orthogonal tiling graphs $\{\mathcal{G}_n\}_{n\geq 1}$ covering $U$ with zero perimeter at $\infty$ such that $\lim_{n\rightarrow \infty}\sup_{v \in \mathcal{V}_n}\mathrm{diam}(P_v) = 0$ and one of the conditions from either \Cref{finiteuniformconvergence} or \Cref{infiniteuniformconvergence} holds. Let $(B_t)_{t \geq 0}$ be a speed 2 Brownian motion in $\mathbb{R}^{d}$ and let $A = (A_t)_{t \geq 0}$ be the PCAF for brownian motion corresponding to the measure $2\mu$ under the Revuz correspondence. Let $T = \inf\{t: B_t \notin B_1(0)\}$. For $z \in B_1(0)$ and $n \geq 1$ let $z^n$ denote the closest point in $\mathcal{V}_n$ to $z$ (ties broken in lexicographic order). Let $X^{n}$ denote the continuous-time random walk reflected off of $\infty$ on $(\overline{\mathcal{V}_n[U]},\mathcal{E}_n[U])$ with conductances $a(v,w) = \frac{\mathrm{Vol}_{d-1}(P_v \cap P_w)}{\|v-w\|}$ and rate function $\frac{\pi(v)}{\mu(P_v)}$. Define $T^n \coloneq \inf\{t \geq 0: X_t^n \notin B_1(0) \cup \{\infty\}\}.$ 
+\begin{remark}
+    The results we prove in this section will mostly be for the ball $B_1(0)$, of course they also hold for any translated and rescaled balls. We work with $B_1(0)$ for notational convenience but we will need the result for all balls in the next section and in the proof of \Cref{jumpbound}. 
+\end{remark}
+We are now ready to state the main result of this section. 
+
+
+\begin{proposition}[Joint Convergence in Prokhorov Metric]\label{Joint Convergence}
+Let $\mu_z$ denote the law of $(A_T,B_T)$ where $(B_t)_{t \geq 0}$ is started from $z$. Then there exists a sequence of constants $\delta_n, d_n\rightarrow 0$ such that if we define the stopping time $S^n \coloneq \delta_n\lceil \frac{T^n}{\delta_n}\rceil$ and let $\mu_z^n$ denote the joint law of $(S^n, X^n_{S^n})$ for $(X^n_t)_{t \geq 0}$ started from $z^n$ then 
+\begin{equation}\lim_{n\rightarrow \infty}\sup_{z \in B_1(0)}d^{\mathrm{Pr}}(\mu_z^n,\mu_z) = 0.\end{equation}
+and
+    \begin{equation}\label{dontmovetoomuch}\lim_{n\rightarrow \infty}\inf_{v \in \mathcal{V}_n[B_1(0)]}\pr_v[X_t^n \in B_{d_n + 1}(0)\ \text{ for all } 0 \leq t \leq S^n \text{ with } X_t^n \neq \infty] = 1.\end{equation}
+\end{proposition}
+
+\begin{remark}
+    In \Cref{Joint Convergence} we don't ask for $(T^n,X^n_{T^n})$ to converge in distribution to $(A_T,B_T)$ because it is possible that $X^n_{T^n} = \infty$ with positive probability. Even if it is possible to assign a value to $X^n$ at the infinite times (as is the case when the singular set of $\mathcal{V}_n$ is totally disconnected), it is not clear if it is possible to extend the markov property of the random walk reflected off of $\infty$ to infinite times. The ability to apply the markov property will be important for the coupling argument in the next section. Because $S^n$ is an integer multiple of $\delta_n$, $X^n_{S^n}$ almost surely lies in $\mathcal{V}^n$, allowing us to apply the markov property at the times $S^n$. For these reasons we work with the stopping times $S^n$ rather than with the times $T^n$ directly. 
+\end{remark}
+\begin{remark}
+Equation \eqref{dontmovetoomuch} heuristically says that $(X_t^n)_{t \geq 0}$ does not jump too far outside of $B_1(0)$ before time $S^n$ with high probability. This is critical for allowing us to perform the coupling argument in the following section. 
+\end{remark}
+
+
+\subsection{Convergence of the Laplace Transform}
+The main result we want to show in this section is the following. In particular, we will construct the stopping times described in \Cref{Joint Convergence}.
+\begin{proposition}\label{laplaceconvergence}
+There exists a sequence of constants $\delta_n, d_n \rightarrow 0$ such that if we define the stopping time $S^n = \delta_n\lceil \frac{T^n}{\delta_n}\rceil$ then for any $g \in C^{\infty}(\mathbb{R}^d)$ and $\lambda \geq 0$,\begin{equation}\lim_{n\rightarrow\infty}\sup_{z \in B_1(0)}|\E_{z^n}[g(X^n_{S^n})e^{-\lambda S^n}] - \E_{z}[g(B_T)e^{-\lambda A_T}]| = 0.\end{equation} Additionally \eqref{dontmovetoomuch} holds. 
+\end{proposition}
+
+
+To prove this proposition we will need a few intermediate results. The following important lemma is where we use the $L^{\infty}$ convergence results established previously. 
+\begin{lemma}\label{applylinfty}
+Fix $g \in C_{c}^{\infty}(\mathbb{R}^d)$. For each $n \geq 1$ let $u_n: \overline{\mathcal{V}_n[B_1(0)]}\rightarrow \mathbb{R}$ satisfy:
+\begin{equation}
+    u_n \text{ minimizes }\sum_{e \in \overline{\mathcal{E}_n[B_{1}(0)]}}a(e)\nabla f(e)^2 + \sum_{v \in \mathcal{V}_n[B_{1}(0)]}\lambda\mu(P_v)f(v)^2 \text{ subject to }f = g \text{ on }\partial \mathcal{V}_n[B_{1}(0)].
+\end{equation}
+Also define $u(z) \coloneq \E_z[g(B_T)e^{-\lambda A_{T}}]$. Then \begin{equation}\lim_{n\rightarrow \infty}\sup_{z \in B_1(0)}|u^n(z^n) - u(z)| = 0.\end{equation}
+
+\end{lemma}
+
+\begin{proof}
+For $\delta > 0$ let $u^{\delta}(x) = \E_{x}[g(B_{T^{\delta}})e^{-\lambda A_{T^{\delta}}}]$
+and $u_n^{\delta}: \overline{\mathcal{V}_n[B_{1 + \delta}(0)]}\rightarrow \mathbb{R}$ satisfy
+\begin{equation}
+    u_n^{\delta} \text{ minimizes }\sum_{e \in \overline{\mathcal{E}_n[B_{1 + \delta}(0)]}}a(e)\nabla f(e)^2 + \sum_{v \in \mathcal{V}_n[B_{1 + \delta}(0)]}\lambda \mu(P_v)f(v)^2 \text{ subject to }f = u^{\delta} \text{ on }\partial \mathcal{V}_n[B_{1 + \delta}(0)].
+\end{equation}
+By the triangle inequality we have the following bound for $n \geq 1, \delta > 0, z \in B_1(0)$,
+\begin{equation}\label{triangleinequality}
+    |u_n(z^n) - u(z)| \leq |u_n(z^n) - u_n^{\delta}(z^n)| + |u_n^{\delta}(z^n) - u^{\delta}(z^n)| + |u^{\delta}(z^n) - u(z^n)| + |u(z) - u(z^n)|.
+\end{equation}
+We will bound each of the four terms above. Since $u$ is uniformly continuous on $\overline{B_1(0)}$ by \Cref{continuousfeynmankacformula},
+\begin{equation}
+    \lim_{n\rightarrow\infty}\sup_{z \in B_1(0)}|u(z) - u(z^n)| = 0.
+\end{equation}
+Now by \Cref{continuousfeynmankacformula} we have that for all $\delta > 0$, $-\Delta u^{\delta} + u^{\delta}(\lambda\mu) = 0$ and $u^{\delta} \in C^{1,1-\overline{\delta}}(B_{1 + \delta}(0))$. Thus, from the $L^{\infty}$ convergence results we have that for all $\delta > 0$,
+\begin{equation}
+    \lim_{n\rightarrow \infty}\sup_{z \in B_1(0)}|u^{\delta}(z^n) - u_n^{\delta}(z^n)| = 0. 
+\end{equation}
+By the maximum principle (\Cref{maximumprinciple}) and \Cref{brownianlemma} from the appendix, for every $n \geq 1$,
+\begin{equation}
+\begin{split}
+   \lim_{\delta \rightarrow 0}\sup_{z \in B_1(0)}|u_n^{\delta}(z^n) - u_n(z^n)| &\leq \lim_{\delta \rightarrow 0} \sup_{v \in \partial \mathcal{V}_n[B_1(0)]}|u^{\delta}(v) - g(v)| \\
+   &\leq \lim_{\delta \rightarrow 0}\sup_{z \in \mathbb{R}^{d}\setminus B_1(0)}|u^{\delta}(z) - g(z)|
+   \\ &= 0.
+\end{split}
+\end{equation}
+Finally by \Cref{brownianlemma} from the appendix, for every $n \geq 1$,\begin{equation}\lim_{\delta\rightarrow 0}\sup_{z \in B_{1}(0)}|u^{\delta}(z^n) - u(z^n)| \leq \lim_{\delta \rightarrow 0}\sup_{z \in \mathbb{R}^{d}}|u^{\delta}(z) - u(z)| = 0.
+\end{equation}
+Combining these four bounds and plugging into \eqref{triangleinequality} yields the final result. 
+\end{proof}
+
+\begin{corollary}\label{laplacetimeconverges}
+For all $\lambda \geq 0$, \begin{equation}\lim_{n\rightarrow \infty}\sup_{z \in B_1(0)}|\E_{z^n}[e^{-\lambda T^n}] - \E_z[e^{-\lambda A_T}]| = 0\end{equation}
+\end{corollary}
+
+\begin{proof}
+This follows by combining \Cref{applylinfty} and \Cref{timeformula}.
+\end{proof}
+
+\subsubsection{Defining The Times $S^n$ When The Tiling is Infinite}
+This key proposition is what allows us to construct the times $S^n$. In this section we let $(B_t)_{t \geq 0}$ be a speed 2 Brownian Motion in $\mathbb{R}^{d}$ and $T_r = \inf\{t \geq 0: |B_t| = r\}$. 
+
+\begin{lemma}\label{besselbound}
+    There exists $C_d > 0$ such that provided $r\sqrt{\lambda} \geq \frac{1}{32}$,
+\begin{equation}
+    \E_{0}[e^{-\lambda T_{r}}] \leq C_d e^{\frac{-r\sqrt{\lambda}}{2}}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Define $\nu = \frac{d}{2} -1$. By Part II, Chapter 4, Equation 2.0.1 in \cite{bm-handbook} in the case $d \geq 3$ and Part II, Chapter 6, Equation 2.0.1 in \cite{bm-handbook} in the case $d = 2$, 
+\begin{equation}
+    \E_{0}[e^{-\lambda T_r}] = \frac{1}{2^{\nu}\Gamma(\nu + 1)}\frac{(r\sqrt{\lambda})^{\nu}}{I_{\nu}(r\sqrt{\lambda})}.
+\end{equation}
+    Then by Equation 10.3.4 in \cite{handbookmathfunctions}, there exists $C_{d} > 0$ such that for all $z \geq \frac{1}{32}$, $I_{\nu}(z) \geq C_d z^{-\frac{1}{2}}e^{z}$. Upon redefining $C_d$ we find that
+    \begin{equation}
+        \E_{0}[e^{-\lambda T_r}] \leq C_d e^{-\frac{r\sqrt{\lambda}}{2}}.
+    \end{equation}
+\end{proof}
+
+
+
+
+
+\begin{proposition}\label{jumpbound}
+Let $r, \varepsilon > 0$ so that $B_{1 + r}(0) \Subset U$. Define the stopping time \begin{equation}T^n_{r} = \inf\{t \geq 0: X_t^n \notin B_{r}(X_0^n) \cup \{\infty\}\}.\end{equation}
+Then there exists a constant $C(d)$ depending only on the dimension $d$ such that provided $r^2 \geq \varepsilon$,
+\begin{equation}\label{weirdbound}
+    \limsup_{n\rightarrow \infty}\sup_{v \in \mathcal{V}_n[B_1(0)]}\pr_v[T^n_{r} < \varepsilon] \leq C_d\exp\left(\frac{-r^2}{128\varepsilon}\right)
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Cover $U$ by finitely many balls $\{B_{r/4}(x_i)\}_{i = 1}^{N}$. Let $T^n_i = \inf\{t \geq 0: X_t^n \notin B_{r/2}(x_i) \cup \{\infty\}\}$. By the triangle inequality $T_i^n \leq T_{r}^n$ if $X_0^n \in B_{r/4}(x_i)$. Then we compute that for all $\lambda \geq 0$ and $v \in \mathcal{V}_n[B_1(0)] \cap B_{r/4}(x_i)$,
+\begin{equation}
+    \pr_v[T_r^n < \varepsilon] \leq \pr_v[T_{i}^n < \varepsilon] = \pr_v[e^{-\lambda T_{i}^n} > e^{-\lambda \varepsilon}] \leq e^{\lambda \varepsilon}\E_v[e^{-\lambda T_{i}^n}].\end{equation}
+    Then by the translated and rescaled version of \Cref{laplacetimeconverges} we find that
+\begin{equation}
+    \limsup_{n\rightarrow\infty}\sup_{v \in \mathcal{V}_n[B_1(0)]}\pr_{v}[T_{r}^n < \varepsilon] \leq e^{\lambda \varepsilon}\sup_{z \in B_{r/4}(0)}\E_z   [e^{-\lambda T_{r/2}}] \leq e^{\lambda\varepsilon}\E_{0}[e^{-\lambda T_{r/4}}].
+\end{equation}
+Taking $\lambda = \frac{r^2}{256\varepsilon^2}$ and using \Cref{besselbound} gives \eqref{weirdbound}.
+\end{proof}
+
+\begin{lemma}
+For $\delta > 0$, and $n,k \geq 0$ define the event
+\begin{equation}
+    A_{k,\delta}^{n} = \bigg\{\sup_{\substack{\delta k \leq t \leq \delta (k + 1)\\ X_t^n \neq \infty}}|X_t^n - X^n_{\delta k}| \geq \delta^{\frac{1}{4}}\bigg\} \cap \{T^n \geq \delta k \}.
+\end{equation}
+Then
+\begin{equation}
+    \lim_{\delta \rightarrow 0}\limsup_{n\rightarrow \infty}\sup_{v \in \mathcal{V}_n[B_1(0)]}\pr_{v}\bigg[\bigcup_{k = 0}^{\infty}A_{k,\delta}^{n}\bigg] = 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By definition
+\begin{equation}
+\begin{split}
+    \sup_{v \in \mathcal{V}_n[B_1(0)]}\pr_v[A_{k,\delta}^{n}] &\leq \sup_{v \in \mathcal{V}_n[B_1(0)]}\pr_v[A_{k,\delta}^{n} | T^n \geq \delta k] \\ &\leq \sup_{v \in \mathcal{V}_n[B_1(0)]}\pr_v[T^n_{\delta^{\frac{1}{4}}} < \delta]
+\end{split}
+\end{equation}
+For any $J \geq 0$,
+\begin{equation}
+\bigcup_{k = 0}^{\infty}A_{k,\delta}^{n} \subseteq \left(\bigcup_{k = 0}^{J}A_{k,\delta}^{n}\right) \cup \{T^n \geq \delta J\} .
+\end{equation}  
+By \Cref{jumpbound} and Markov's inequality,
+\begin{equation}
+\begin{split}
+    \limsup_{n\rightarrow \infty}\sup_{v \in \mathcal{V}_n[B_1(0)]}\pr_{v}\bigg[\bigcup_{k = 0}^{\infty}A_{k,\delta}^{n}\bigg] &\leq (J + 1)\limsup_{n\rightarrow \infty} \sup_{v \in \mathcal{V}_n[B_1(0)]}\pr_v\bigg[T_{\delta^{\frac{1}{4}}}^n < \delta\bigg] + \frac{\left(\mathrm{diam}(U) + 1\right)^2}{d\delta J}
+    \\ &\leq C_d J \exp\left(-\frac{1}{128\sqrt{\delta}}\right) + \frac{(\mathrm{diam}(U) + 1)^2}{d\delta J}.
+\end{split}
+\end{equation}
+Taking $J = \lceil \frac{1}{\delta^2}\rceil$ and $\delta \rightarrow 0$ completes the proof. 
+\end{proof}
+\begin{corollary}\label{veryusefullemma}
+    There exists a sequence $\delta_n\rightarrow 0$ such that if we define $S_n = \delta_n\lceil \frac{T^n}{\delta_n}\rceil$ then 
+\begin{equation}
+    \lim_{n\rightarrow \infty}\sup_{v \in \mathcal{V}_n[B_1(0)]}\pr_v\bigg[\sup_{\substack{S^n - \delta_n \leq t \leq S_n \\ X_t^n \neq \infty}}|X_t^n - X_{S^n - \delta_n}| \geq \delta_n^{\frac{1}{4}}\bigg] = 0.
+\end{equation}
+\end{corollary}
+
+
+We now consider a sequence of $\delta_n$'s as in \Cref{veryusefullemma} and define $S_n = \delta_n\lceil \frac{T^n}{\delta_n}\rceil$. Additionally, if we define $d_n = \delta_n^{\frac{1}{4}}$ then by construction \eqref{dontmovetoomuch} is satisfied.
+
+\subsubsection{Proof of Convergence of Laplace Transform}
+We are now almost ready to prove the main result of this section. We first need the following lemma which allows us to relate energy minimizing functions on $\overline{\mathcal{V}_n[B_1(0)]}$ to the stopping times $S^n$. 
+\begin{lemma}\label{dpdecloselaplace}
+Suppose $u_n: \overline{\mathcal{V}_n[B_1(0)]} \rightarrow \mathbb{R}$ satisfies
+\begin{equation}
+    u_n \text{ minimizes }\sum_{e \in \overline{\mathcal{E}_n[B_1(0)]}}a(e)\nabla f(e)^2 + \sum_{v \in \mathcal{V}_n[B_1(0)]}\lambda\mu(P_v)f(v)^2 \text{ subject to }f = g \text{ on }\partial \mathcal{V}_n[B_1(0)]
+\end{equation}
+Then
+\begin{equation}
+    \lim_{n\rightarrow \infty}\sup_{v \in \mathcal{V}_n[B_1(0)]}|u_n(v) - \E_{v}[g(X^n_{S^n})e^{-\lambda S^n}]| = 0. 
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+For each $n \geq 1$ let $\{A_m^n\}_{m \geq 1}$ be a sequence of finite subsets of $\partial \mathcal{V}_{n}[B_(0)]$ which increases to all of $\partial \mathcal{V}_{n}[B_1(0)]$. For each $n,m$ define the hitting times
+\begin{equation}
+    T^n_{m} \coloneq \inf\{t \geq 0: X_t^n \in A_m^n\}.
+\end{equation}
+Note by definition that $T^n_m \downarrow T^n$. By applying \Cref{timeformula} and \Cref{approx}, \begin{equation}u_n(v) = \lim_{m\rightarrow \infty}\E_{v}[g(X^n_{T^n_m})e^{-\lambda T_m^n}].\end{equation}
+We then compute that for all $n,m \geq 1$ integers and $v \in \mathcal{V}_n[B_1(0)]$,
+\begin{equation}\label{usefc}
+\begin{split}
+    \bigg|\E_{v}[g(X^n_{T^n_m})e^{-\lambda T_m^n}] - \E_{v}[g(X^n_{S^n})e^{-\lambda S^n}]\bigg| &\leq  \bigg|\E_{v}[g(X^n_{T^n_m})e^{-\lambda T_m^n} - g(X^n_{S^n})e^{-\lambda T_m^n}]\bigg| \\ &+  \bigg|\E_{v}[g(X^n_{S^n})e^{-\lambda T_m^n} - g(X^n_{S^n})e^{-\lambda S^n}]\bigg|\\
+    &\leq \|\nabla g\|_{L^{\infty}}\E[\|X^n_{T_m^n} - X^n_{S^n}\|] + \|g\|_{L^{\infty}}\E_v[|e^{-\lambda T^n_m} - e^{-\lambda S^n}|]
+    \end{split}
+\end{equation}
+Taking $m\rightarrow \infty$ in \eqref{usefc} we compute further that
+\begin{equation}\label{Snconvergence}
+\begin{split}
+    |u_n(v) - \E_{v}[g(X^n_{S^n})e^{-\lambda S^n}]| &\leq \|\nabla g\|_{L^{\infty}}\E_v\bigg[\sup_{T^n \leq t\leq S^n, X_t^n \neq \infty}|X_t^n - X_{S_n}^n|\bigg] + \lambda\|g\|_{L^{\infty}}\E_v[|e^{-\lambda S^n} - e^{-\lambda T^n}].
+    \\ &\leq \|\nabla g\|_{L^{\infty}}\E_v\bigg[\sup_{T^n \leq t\leq S^n, X_t^n \neq \infty}|X_t^n - X_{S_n}^n|\bigg] + \lambda \|g\|_{L^{\infty}}\delta_n
+    \end{split}
+\end{equation}
+We also have the bound
+\begin{equation}\label{trivialbound}
+\begin{split}
+    \E_{v}\bigg[\sup_{T^n \leq t\leq S^n, X_t^n \neq \infty}|X_t^n - X_{S_n}^n|\bigg] &\leq \pr_{v}\bigg[\sup_{T^n \leq t\leq S^n, X_t^n \neq \infty}|X_t^n - X_{S^n}^n| > 2\delta_n^{\frac{1}{4}}\bigg](\mathrm{diam}(U) + 2) + 2\delta_n^{\frac{1}{4}}.
+    \\ &\leq \pr_{v}\bigg[\sup_{S^n - \delta_n \leq t\leq S^n, X_t^n \neq \infty}|X_t^n - X_{S^n - \delta_n}^n| > \delta_n^{\frac{1}{4}}\bigg](\mathrm{diam}(U) + 2) + 2\delta_n^{\frac{1}{4}}.
+    \end{split}
+\end{equation}
+The first inequality follows from the fact that $X^n$ takes values in $\overline{\mathcal{V}_n[B_1(0)]}$ and the second follows from triangle inequality. Plugging the bound \eqref{trivialbound} into \eqref{Snconvergence} and applying \Cref{veryusefullemma} completes the proof. 
+\end{proof}
+
+\begin{proof}[Proof of \Cref{laplaceconvergence}]
+This follows by combining \Cref{applylinfty} and \Cref{dpdecloselaplace}.
+\end{proof}
+
+
+
+
+\subsection{Convergence in L\'{e}vy-Prokhorov Metric}
+We are now ready to prove uniform convergence of the joint measure in the L\'{e}vy-Prokhorov metric.
+
+\begin{proof}[Proof of \Cref{Joint Convergence}]
+By \Cref{laplaceconvergence} and \Cref{generallemma} in the appendix, it suffices to show that the collection \begin{equation}\{\mu_{z}^n\}_{z \in B_1(0), n \in \mathbb{N}} \cup \{\mu_z\}_{z \in B_1(0)}\end{equation} is tight.  Since $B_1(0)$ is bounded, we only have to worry about tightness in the time coordinate. By Markov's Inequality this can be reduced to showing that  
+\begin{equation}\label{conttight}
+    \sup\{\E_{z}[A_T]:z \in B_1(0)\} < \infty,
+\end{equation}
+\begin{equation}\label{disctight}
+    \sup\{\E_{z^n}[S^n]: z \in B_1(0), n \geq 1\} < \infty.
+\end{equation}
+It follows from \Cref{continuousfeynmankacformula} that $z\rightarrow \E_z[A_T]$ is continuous up to $\partial B_1(0)$ from which \eqref{conttight} follows. Let us now show \eqref{disctight}. In the case that $\mu$ is the Lebesgue measure, it follows from \Cref{exittimebound} that for all $z,n$,
+\begin{equation}
+    \E_{z^n}[S^n] \leq \E_{z^n}[T^n] + \delta_n \leq \frac{\mathrm{diam}(\widehat{B_1(0)})^2}{d} + \delta_n.
+\end{equation}
+Then because $\delta_n\rightarrow 0$ and the mesh size of $\mathcal{V}_n$ is going to zero, we have \eqref{disctight}.
+
+Now consider the case that the tilings are finite and satisfy the shape condition (this is the only remaining case). Define $u_n(v) = \E_{v}[T^n]$. By \Cref{finitegraphfk}, $u_n$ satisfies
+\begin{equation}
+    \begin{cases}
+        -\Delta_a^{\mathcal{G}_n}u_n(v) = \mu(P_v) & \text{ in }\mathcal{V}_n[B_1(0)] \\
+        u_n = 0 & \text{ on }\partial \mathcal{V}_n[B_1(0)].
+    \end{cases}
+\end{equation}
+
+Let $T_U = \inf\{t \geq 0: B_t \notin U\}$  and $w(z) = \E_{z}[A_{T_U}]$. By \Cref{continuousfeynmankacformula}, $-\Delta w = \mu$ in $U$ and $w \in C^{1,1-\overline{\delta}}(U)$.
+Let $w_n: \overline{\mathcal{V}_n[B_1(0)]} \rightarrow \mathbb{R}$ solve
+\begin{equation}
+    \begin{cases}
+        -\Delta_a^{\mathcal{G}_n}w_n(v) = \mu(P_v) & \text{ in }\mathcal{V}_n[B_1(0)] \\ 
+        w_n(v) = w(v) & \text{ on }\partial \mathcal{V}_n[B_1(0)]. 
+    \end{cases}
+\end{equation}
+By the maximum principle, \Cref{maximumprinciple}, $u_n \leq w_n$ and hence 
+\begin{equation}
+    \E_{z^n}[T^n] = u_n(z^n) \leq w_n(z^n) \leq w(z^n) + \sup_{v \in \mathcal{V}_n[B_1(0)]}|w(v) - w_n(v)|.
+\end{equation}
+By the $L^{\infty}$ convergence result under the shape condition, \Cref{linftyshapecondition}, 
+\begin{equation}
+    \lim_{n\rightarrow \infty}\sup_{v \in \mathcal{V}_n[B_1(0)]}|w(v) - w_n(v)| = 0.
+\end{equation}
+Additionally, because $w$ is continuous, it is bounded in a neighborhood of $B_1(0)$. From these observations \eqref{disctight} follows. 
+
+\end{proof}
+
+
+
+
+

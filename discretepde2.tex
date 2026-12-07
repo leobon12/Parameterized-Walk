@@ -1,0 +1,332 @@
+\section{Energy Minimizing Functions and Discrete PDEs}
+\subsection{Existence, Uniqueness and Basic Properties of Energy Minimizing Functions}
+The main goal of this subsection is to show that energy minimizing functions as considered in \Cref{linftyenergy} actually exist and are unique. 
+We will mainly work in the following rather general setup. Let $\mathcal{G} = (\mathcal{V},\mathcal{E})$ be a locally finite, connected graph with a distinguished non-empty (potentially infinite) boundary subset $\partial \mathcal{V}$. Let $\dot{\mathcal{V}} = \mathcal{V}\setminus \partial \mathcal{V}$ be the set of interior vertices. Fix a conductance function $a: \mathcal{E} \rightarrow (0,\infty)$ and a killing function $b: \dot{\mathcal{V}} \rightarrow [0,\infty)$. For $u: \mathcal{V} \rightarrow \mathbb{R}$ define the energy functional\begin{equation}E(u) := \sum_{e \in \mathcal{E}}a(e)|\nabla^{\mathcal{G}}u(e)|^2 + \sum_{v \in \dot{\mathcal{V}}}b(v)u(v)^2. \end{equation}  Let $\mathcal{H}_0 = \{u: \mathcal{V} \rightarrow \mathbb{R}: E(u) < \infty,  u|_{\partial \mathcal{V}} = 0\}$. The vector space  $\mathcal{H}_{0}$ is a Hilbert space when given inner product
+\begin{equation}\langle f,g\rangle_{\mathcal{H}_{0}} \coloneq \sum_{e \in \mathcal{E}}a(e)\nabla^{\mathcal{G}}g(e)\nabla^{\mathcal{G}}f(e) + \sum_{v \in \dot{\mathcal{V}}}b(v)f(v)g(v).  \end{equation}
+We now have the following standard result. 
+\begin{proposition}[Existence and Uniqueness of Energy Minimizing Functions]\label{exiuni}
+Let $\phi: \partial\mathcal{V} \rightarrow \mathbb{R}$ be any bounded function and let $\mathcal{I} = \{u: \mathcal{V} \rightarrow \mathbb{R}: E(u) < \infty, u|_{\partial \mathcal{V}} \equiv \phi \}$. If $\mathcal{I}$ is non-empty then there exists a unique function $u^{*} \in \mathcal{I}$ such that $E(u^{*}) = \inf_{u \in \mathcal{I}}E(u)$. 
+
+\end{proposition}
+\begin{proof}
+We first prove existence. Let $\{u_n\}_{n \geq 1}$ be a sequence of functions in $\mathcal{I}$ such that \begin{equation}\lim_{n\rightarrow \infty}E(u_n) = \inf_{u \in \mathcal{I}}E(u).\end{equation} It is clear that for all $n,m \geq 1$
+\begin{equation}
+2E\left(\frac{u_n - u_m}{2}\right) = E(u_n) + E(u_m) - 2E\left(\frac{u_n + u_m}{2}\right) \leq E(u_n) + E(u_m) - 2\inf_{u \in \mathcal{I}}E(u).
+\end{equation}
+Taking the limit as $n,m\rightarrow \infty$ we see that $\lim_{n,m\rightarrow \infty}E\left(\frac{u_n - u_m}{2}\right) = 0$. Thus $\{u_n - u_1\}_{n \geq 1}$ is a Cauchy-Sequence in $\mathcal{H}_{0}$ and so converges to some limit $v^{*} \in \mathcal{H}_{0}$. Let $u^{*} = v^{*} + u_1$. By construction $\lim_{n\rightarrow \infty}E(u^{*} - u_n) = \lim_{n\rightarrow \infty}E(v^{*} - (u_n - u_1)) = 0.$
+
+We then compute using Cauchy-Schwarz that for all $n \geq 1$,
+\begin{equation}
+    E(u^{*}) = E(u_n + (u^{*} - u_n)) \leq E(u_n) + E(u^{*} - u_n) + 2\sqrt{E(u^{*})}\sqrt{E(u^{*} - u_n)}
+\end{equation}
+and hence taking the limit as $n\rightarrow \infty$, $E(u^{*}) \leq \inf_{u \in \mathcal{I}}E(u)$. This completes the proof of existence.
+
+
+We now want to show that $u^{*}$ is unique. For any $u \in \mathcal{I}$ with $u^{*} \neq u$, since $\frac{u + u^{*}}{2} \in \mathcal{I}$, we compute that 
+\begin{equation}
+2E(u^{*}) \leq 2E\left(\frac{u^{*} + u}{2}\right) = E(u^{*}) + E(u) - 2E\left(\frac{u^{*} - u}{2}\right) < E(u^{*}) + E(u). 
+\end{equation}
+Thus $E(u^{*}) < E(u)$.
+\end{proof}
+
+Throughout the rest of this section and the following section we let $u: \mathcal{V}\rightarrow \mathbb{R}$ be the function which minimizes $E$ among all functions which equal $\phi$ on the boundary. We record the following basic properties of $u$. 
+
+\begin{notation}
+For a function $f: \mathcal{V} \rightarrow \mathbb{R}$ we write $\Delta_{a}^{\mathcal{G}}f (v) \coloneq \sum_{w\sim v}a(w,v)(f(w) - f(v))$ for the discrete Laplacian of $f$. 
+\end{notation}
+\begin{proposition}[Energy Minimizers Satisfy Discrete PDE]\label{qpde}
+The function $u$ satisfies the following discrete PDE:
+\begin{equation}
+-\Delta_a^{\mathcal{G}} u(v) + b(v) u(v) = 0 \text{ for all }v \in \dot{\mathcal{V}}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $v \in \dot{\mathcal{V}}$ and $t \in \mathbb{R}$ let $u^v_t: \mathcal{V}\rightarrow \mathbb{R}$ be the function which equals $u$ away from $v$ and equals $u(v) + t$ at $v$. Define $F_v(t) = E(u^v_t)$. Since $u$ minimizes $E$, we must have $F_v'(0) = 0$. We compute that
+\begin{equation}
+0 = F_v'(0) = 2\sum_{w\sim v}a(w,v)(u(v) - u(w)) + 2b(v)u(v) = -2\Delta_a^{\mathcal{G}}u(v) + 2b(v)u(v).
+\end{equation}
+\end{proof}
+\begin{proposition}[Maximum Principle]\label{maximumprinciple}
+The function $
+|u|$ attains its maximum value on the boundary. For all $v \in \mathcal{V}$, $|u(v)| \leq \sup_{v \in \partial \mathcal{V}}|\phi(v)|$. 
+\end{proposition}
+\begin{proof}
+Let $M =  \sup_{v \in \partial \mathcal{V}}|\phi(v)|$. 
+Define $\tilde{u}(v) = 1_{u(v) > 0}\min(u(v),M) + 1_{u(v) < 0}\max(u(v),-M)$. It is clear that $\tilde{u}|_{\partial \mathcal{V}} = \phi$ and $E(\tilde{u}) \leq E(u)$. By uniqueness of the energy minimizer $\tilde{u} = u$.
+\end{proof}
+\begin{proposition}[Approximation Result]\label{approx}
+Let $\{\mathcal{A}_n\}_{n\geq 1}$ be a sequence of subsets of $\partial \mathcal{V}$ which increases to $\partial \mathcal{V}$ and $\{(\mathcal{V}_n,\mathcal{E}_n)\}_{n \geq 1}$ a sequence of connected subgraphs of $\mathcal{G}$ which increases to $\mathcal{G}$
+such that $\mathcal{A}_n \subseteq \mathcal{V}_n \cap \partial \mathcal{V}$ for all $n$. Additionally let $\mathcal{W}_n \subseteq \mathcal{V}_n$ for $n \geq 1$ be an increasing sequence of subsets of $\mathcal{V}$  such that $\mathcal{W}_n$ increases to $\mathcal{V}$. Let $u_n: \mathcal{V}_n \rightarrow \mathbb{R}$ minimize \begin{equation}\sum_{e \in \mathcal{E}_n}a(e)|\nabla^{\mathcal{G}}f(e)|^2 + \sum_{v \in \mathcal{W}_n}b(v)f(v)^2\end{equation} among all functions $f: \mathcal{V}_n \rightarrow \mathbb{R}$ which agree with $\phi$ on $\mathcal{A}_n$. Then, if $\phi$ is bounded, $u_n \rightarrow u$ pointwise. 
+
+\end{proposition}
+\begin{proof}
+By the maximum principle, we know that $\sup_{n,v}|u_n(v)| \leq \sup_{v \in \partial \mathcal{V}}|\phi(v)| < \infty$. Thus, for any subsequence of the natural numbers we can find a further subsequence $\mathcal{N}$ (using a diagonal argument), along which $u_n(v)$ converges for all $v \in \mathcal{V}$. Let $\tilde{u}(v)$ be the limiting value along $\mathcal{N}$. 
+We can then compute that for all $n \geq k$,
+\begin{equation}\begin{split} \sum_{e \in \mathcal{E}_k}a(e)|\nabla^{\mathcal{G}}u_n(e)^2| + \sum_{v \in W_k}b(v)u_n(v)^2 &\leq \sum_{e \in \mathcal{E}_n}a(e)|\nabla^{\mathcal{G}}u_n(e)|^2 + \sum_{v \in \mathcal{W}_n}b(v)u_n(v)^2 \\ &\leq \sum_{e \in \mathcal{E}_n}a(e)|\nabla^{\mathcal{G}}u(e)|^2 + \sum_{v \in \mathcal{V}_n}b(v)u(v)^2 \\ &\leq \sum_{e \in \mathcal{E}}a(e)|\nabla^{\mathcal{G}}u(e)|^2 + \sum_{v \in \mathcal{V}}b(v)u(v)^2\end{split}.  \end{equation}
+ Taking the limit as $n\rightarrow \infty$ (along the subsequence $\mathcal{N}$), we find that \begin{equation}\sum_{e \in \mathcal{E}_k}a(e)|\nabla^{\mathcal{G}}\tilde{u}(e)|^2 + \sum_{v \in \mathcal{W}_k}b(v)\tilde{u}(v)^2 \leq \sum_{e \in \mathcal{E}}a(e)|\nabla^{\mathcal{G}}u(e)|^2 + \sum_{v \in \mathcal{V}}b(v)u(v)^2.\end{equation} for all $k$. Taking the limit as $k\rightarrow \infty$ we find that $E(\tilde{u}) \leq E(u)$. From the definition of the $u_n$'s, it is clear that $\tilde{u}|_{\partial \mathcal{V}} \equiv \phi$. Thus $\tilde{u} = u$.
+\end{proof}
+
+
+\subsection{Discrete Feynman-Kac Formula for Energy Minimizing Functions}
+In this section we prove a Discrete Feynman-Kac formula for functions minimizing $E$. We work in the setup of the previous section. Let $\mathcal{G}_n = (\mathcal{V}_n,\mathcal{E}_n)$ be an increasing sequence of finite connected subgraphs of $\mathcal{G}$ which increases to all of $\mathcal{G}$. Let $\{X_{\xi}: \xi \in \Xi\}$ be the discrete time random walk reflected off of $\infty$ formed from the sequence $\mathcal{V}_n$ as defined in Section 3 of \cite{gwynne2025randomwalkreflectedinfinity}. Let $\{R_{\xi}\}_{\xi \in \Xi}$ be conditionally independent random variables indexed by $\Xi$ where the conditional distribution of $R_{\xi}$ given $\{X_{\xi}\}_{\xi \in \Xi}$ is Bernoulli with parameter $\frac{\pi(X_{\xi})}{\pi(X_{\xi}) + b(X_{\xi})}$. Let $Z_{\xi} = \textbf{1}(\text{for all } \zeta < \xi: R_{\zeta} = 1)$. 
+\begin{notation}
+    For $A \subseteq \mathcal{V}$ define
+    \begin{equation}
+        \Xi_A = \{\xi \in \Xi: X_{\zeta} \notin A \text{ for all }\zeta \leq \xi \}.
+    \end{equation}
+    This is exactly the set of times before the discrete-time walk hits $A$. If $A$ is finite let \begin{equation}\tau_{A} \coloneq \inf\{\xi \in \Xi: X_{\xi} \in A\}\end{equation} be the hitting time of $A$. In this case we see that $\Xi_{A} = \{\xi \in \Xi: \xi < \tau_A\}$.
+\end{notation}
+
+\begin{definition}
+The \textbf{discrete-time random walk reflected off of $\infty$ killed at rate b}, $\{Y_{\xi}\}_{\xi \in \Xi}$, is the process taking values in $V \cup \{\text{Cemetery}\}$ defined by
+\begin{equation}
+    Y_{\xi} = \begin{cases}X_{\xi} & \text{if }Z_{\xi} = 1 \\ \text{Cemetery} & \text{if }Z_{\xi} = 0.
+
+    \end{cases}
+\end{equation}
+\end{definition}
+ We recall the definition of harmonic measure (see also Definition 1.5 in \cite{gwynne2025randomwalkreflectedinfinity}).
+\begin{definition}
+Let $\mathcal{A} \subseteq \mathcal{V}$ be a finite set of vertices. Let $h^{y}: \mathcal{V} \rightarrow \mathbb{R}$ be the function which minimizes $\sum_{e \in \mathcal{E}}a(e)\nabla u(e)^2$ subject to $u(v) = \textbf{1}(y = v)$ for $v \in \mathcal{A}$. Then the \textbf{harmonic measure }on $\mathcal{A}$ as viewed from $x$ is 
+\begin{equation}
+    \text{hm}_{\mathcal{A}}^{x}(y) \coloneq h^{y}(x) \text{ for }y \in \mathcal{A}.
+\end{equation}
+\end{definition}
+
+For any function $h: \mathcal{V} \rightarrow \mathbb{R}$ we extend it to a function on $V \cup \{\text{Cemetery}\}$ by defining $h(\text{Cemetery}) = 0$. The main result we want to prove in this section is the following. \begin{proposition}\label{fc1}
+Let $\{\mathcal{A}_n\}_{n \geq 1}$ be an increasing sequence of subsets of $\partial \mathcal{V}$ which increases to all of $\partial \mathcal{V}$. Then
+\begin{equation}u(v) = \lim_{n\rightarrow \infty}\E_{v}[\phi(Y_{\tau_{\mathcal{A}_n}})]. \end{equation}
+\end{proposition}
+
+The bulk of the work in proving \Cref{fc1} consists of the proof under the assumption that $\partial \mathcal{V}$ is finite. 
+\begin{lemma}\label{finitefc1}
+Suppose $\partial \mathcal{V}$ is finite.  
+Let $u$ minimize $\sum_{e \in \mathcal{E}}a(e)|\nabla^{\mathcal{G}}f(e)|^2 + \sum_{v \in \mathcal{V}}b(v)f(v)^2$ among all functions $f:\mathcal{V} \rightarrow \mathbb{R}$ which are equal to $\phi$ on $\partial \mathcal{V}$. Let $\tau = \tau_{\partial \mathcal{V}}$. Then
+\begin{equation}\label{fc1eq}u(x) = \E_x[\phi(Y_{\tau})] = \E_x\bigg[\phi(X_{\tau})\prod_{\xi < \tau}\frac{\pi(X_{\xi})}{\pi(X_{\xi}) + b(X_{\xi})}\bigg]. \end{equation}
+\end{lemma}
+
+\begin{proof}
+We first verify the second equality. By conditional independence,
+\begin{equation}\begin{split}\E_{x}[\phi(Y_{\tau})] &= \E_{x}[\phi(X_{\tau})1_{Z_{\tau} = 1}] \\ &= \E_{x}[\E[\phi(X_{\tau})1_{Z_{\tau} = 1}|\{X_{\xi}\}_{\xi \in \Xi}]]  \\ &= \E_x\bigg[\phi(X_{\tau})\prod_{\zeta < \tau}\pr[R_{\zeta} = 1 | \{X_{\xi}\}_{\xi \in \Xi}]\bigg] \\ &= \E_x\bigg[\phi(X_{\tau})\prod_{\xi < \tau}\frac{\pi(X_{\xi})}{\pi(X_{\xi}) + b(X_{\xi})}\bigg]. \end{split}\end{equation}
+
+Let us now verify the first equality under the assumption that $b$ is finitely supported. Fix $x \in \mathcal{V}$. Pick $n$ large enough so that $\mathcal{G}_n$ contains the support of $b$, $\partial \mathcal{V}$ and $x$. Recall from Section 3 of \cite{gwynne2025randomwalkreflectedinfinity} the Markov chain $\{X^{n}_j\}_{j\geq 0} \coloneq \{X_{[(n,j)]}\}_{j \geq 0}$ on $B_1\mathcal{V}_n$ with transition kernel $p$ as follows. For $v \in \mathcal{V}_n$ we have
+\begin{equation}p(v,w) = \frac{a(v,w)}{\pi(v)} \text{ for }w\sim v \text{ and }p(v,w) = 0 \text{ otherwise}. \end{equation}
+For $v \in B_1\mathcal{V}_n\setminus \mathcal{V}_n$ we have
+\begin{equation}p(v,w) = \text{hm}_{\mathcal{V}_n}^{v}(w) \text{ for }w \in \mathcal{V}_n \text{ and }p(v,w) = 0 \text{ otherwise}.  \end{equation}
+Let $\{Y^{n}_j\}_{j\geq 0} = \{Y_{[(n,j)]}\}_{j \geq 0}$. As before we extend any function $h: B_1\mathcal{V}_n \rightarrow \mathbb{R}$ to a function $h: B_1\mathcal{V}_n \cup \{\text{Cemetery}\} \rightarrow \mathbb{R}$ by defining $h(\text{Cemetery}) =  0$. Let $T = \inf\{j\geq 0: X_j^n \in \partial \mathcal{V}\}$. We claim that $\{u(Y^n_{T \wedge j})\}_{j \geq 0}$ is a martingale with respect to the filtration $\mathcal{F}_{j} = \sigma(X_0^n,\ldots,X_j^n, R_{[(n,0)]},\ldots,R_{[(n,j-1)]})$. By the Markov property of the random walk, it suffices to show that for each $v \in B_1\mathcal{V}_n\setminus \partial \mathcal{V}$, $\E_{v}[u(Y_1^n)] = u(v)$. Suppose first that $v \in \mathcal{V}_n\setminus \partial \mathcal{V}$. We compute that
+\begin{equation}\begin{split}
+    \E_{v}[u(Y_1^n)] &= \frac{\pi(v)}{\pi(v) + b(v)}\E_{v}[u(X_1^n)] \\ &= \frac{\pi(v)}{\pi(v) + b(v)}\sum_{w\sim v}\frac{a(w,v)}{\pi(v)}u(w) \\ &= \frac{1}{\pi(v) +b(v)}\left(\sum_{w\sim v}a(w,v)(u(w) - u(v)) + \pi(v)u(v)\right) \\ &= \frac{1}{\pi(v) + b(v)}\left(b(v)u(v) + \pi(v)u(v)\right) \\ &= u(v). 
+\end{split}
+\end{equation}
+Now consider the case that $v \in B_1\mathcal{V}_n\setminus \mathcal{V}_n$. Since $b \equiv 0$ outside of $\mathcal{V}_n$, we immediately see that if the walk is started from $v$, $X_1^n = Y_1^n$. Additionally, $u$ minimizes $\sum_{e \in \mathcal{E}}a(e)|\nabla^{\mathcal{G}}g(e)^2|$ among all functions $g: \mathcal{V} \rightarrow \mathbb{R}$ which agree with $u$ on $\mathcal{V}_n$. Thus, by Theorem 1.5(vi) in \cite{gwynne2025randomwalkreflectedinfinity}, we see that $u(v) = \E_{v}[u(X_1^n)] = \E_{v}[u(Y_1^n)]$. This completes the proof that $\{u(Y_{j\wedge T}^n)\}_{j \geq 0}$ is indeed a martingale. 
+
+Thus for all $j \geq 0$, $u(x) = \E_{v}[u(Y^n_{T \wedge j})].$ 
+
+By \Cref{maximumprinciple}, $u$ is bounded. Since $T$ is finite almost surely and $u = \phi$ on $\partial \mathcal{V}$ it follows by dominated convergence   \begin{equation}u(x) = \E_x[\phi(Y^n_{T})] = \E_{x}[\phi(Y_{[(n,T)]})] = \E_x[\phi(Y_{\tau})]. \end{equation}
+
+We now remove the assumption that $b$ is finitely supported. For each $n \geq 1$ let $u_n: \mathcal{V} \rightarrow \mathbb{R}$ minimize \begin{equation}\sum_{e \in \mathcal{E}}a(e)\nabla^{\mathcal{G}}g(e)^2 + \sum_{v \in \dot{\mathcal{V}}}b(v)1_{v \in \mathcal{V}_n}g(v)^2\end{equation} among all functions $g$ with $g = \phi$ on $\partial \mathcal{V}$. Applying the approximation result, \Cref{approx}, we see that $u_n(x) \rightarrow u(x)$ pointwise. Thus, using \eqref{fc1eq} for the case of finitely supported $b$ we find that 
+\begin{equation}\begin{split}u(x) &= \lim_{n\rightarrow \infty}u_n(x) \\ &= \lim_{n\rightarrow \infty}\E_{x}\bigg[u(X_{\tau})\prod_{\zeta < \tau}\frac{\pi(X_{\zeta})}{\pi(X_{\zeta}) + b(X_{\zeta})1_{X_{\zeta} \in \mathcal{V}_n}}\bigg] \\ &= \E_{x}\bigg[u(X_{\tau})\prod_{\zeta < \tau}\frac{\pi(X_{\zeta})}{\pi(X_{\zeta}) + b(X_{\zeta})}\bigg] \\ &= \E_{x}[u(Y_{\tau})]. 
+\end{split}\end{equation}
+
+\end{proof}
+We can now finish the proof of \Cref{fc1}. 
+\begin{proof}[Proof of \Cref{fc1}]
+This follows by combining \Cref{finitefc1} with the finite approximation result \Cref{approx}.
+
+
+\subsection{Integration by Parts and Feynman-Kac Formula on Finite Graphs}
+\begin{definition}
+Let $\overrightarrow{E}$ denote the set of directed edges of $\mathcal{G}$. A \textbf{vector field} is a map $\theta: \overrightarrow{E} \rightarrow \mathbb{R}$ such that $\theta(v,w) = -\theta(w,v)$ for all adjacent vertices $v,w$. 
+We define the \textbf{divergence} of a vector field $\theta$ by \begin{equation}
+    \mathrm{div}^{\mathcal{G}}(\theta)(v) = \sum_{w\sim v}\theta(w,v)
+\end{equation}
+\end{definition}
+\begin{notation}
+For a directed edge $e = (w,v)$ we define\begin{equation}\nabla^{\mathcal{G}} u(e) \coloneq\nabla^{\mathcal{G}}u(w,v) \coloneq  u(w) - u(v).\end{equation}
+and   \begin{equation}\nabla_a^{\mathcal{G}} u(e) \coloneq \nabla_a^{\mathcal{G}}u(w,v) \coloneq  a(w,v)(u(w) - u(v)).\end{equation}
+Note that $\nabla^{\mathcal{G}}u,\nabla_a^{\mathcal{G}u}$ are vector fields and
+\begin{equation}\label{laplace=divgrad}
+    \Delta_a^{\mathcal{G}}u = \mathrm{div}^{\mathcal{G}}(\nabla_a^{\mathcal{G}}u).
+\end{equation}
+\end{notation}
+
+\begin{notation}
+
+For an undirected edge $e = \{v,w\} \in \mathcal{E}$ and two vector fields $\theta,\tilde{\theta}$ we can unambiguously define their product at an edge $e = \{v,w\}$ by
+\begin{equation}
+    \theta(e)\tilde{\theta}(e) \coloneq \theta(v,w)\tilde{\theta}(v,w) = \theta(w,v)\tilde{\theta}(w,v).
+\end{equation}
+
+\end{notation}
+ We recall a standard discrete integration by parts for finite graphs result which is Lemma 2.1 in \cite{bg-rw-sphere-packing}. This lemma will be crucial for the energy estimate we attain in Section 4.
+ 
+\begin{lemma}\label{ibp}
+Suppose $\mathcal{G}$ is finite and let $\theta: \overrightarrow{E}\rightarrow \mathbb{R}$ be a vector field on $\mathcal{G}$. Additionally let $u,\tilde{u}: \mathcal{V} \rightarrow \mathbb{R}$ with $\tilde{u}|_{\partial \mathcal{V}} = 0$ then
+\begin{equation}\label{ibpvec}
+    -\sum_{v \in \dot{\mathcal{V}}}\mathrm{div}^{\mathcal{G}}(\theta)(v)\tilde{u}(v) = \sum_{e \in \mathcal{E}}\theta(e)\nabla^{\mathcal{G}}\tilde{u}(e).
+\end{equation}
+and
+\begin{equation}\label{ibplaplace}-\sum_{v \in \dot{\mathcal{V}}}\Delta_{a}^{\mathcal{G}}u(v)\tilde{u}(v) = \sum_{e \in \mathcal{E}}a(e)\nabla^{\mathcal{G}}u(e)\nabla^{\mathcal{G}}\tilde{u}(e). \end{equation}
+\end{lemma}
+Note that \Cref{ibplaplace} follows from \Cref{ibpvec} by \Cref{laplace=divgrad}. We also record the following proposition which is a version of the Discrete Feynman-Kac Formula in the finite graph setting. This result is crucial for proving the $L^{\infty}$ convergence result in the case of finite graphs in dimension 2 and under the volume condition. 
+\begin{proposition}[Finite Graph Feynman-Kac Formula]\label{finitegraphfk}
+Suppose $\mathcal{G}$ is finite. Write $(X_n)_{ n\geq 0}$ for the random walk weighted by $a$ on $\mathcal{G}$. Let $(Y_n)_{n \geq 0}$ denote the killed version of $(X_n)_{n \geq 0}$  killed with probability $\frac{b(v)}{\pi(v) + b(v)}$ when at vertex $v$. Let $f: \mathcal{V}\rightarrow \mathbb{R}$ be any function and $\tau = \inf\{n \geq 0: X_n \in \partial \mathcal{V}\}$. Then there exists a unique solution to the problem
+\begin{equation}\label{finitepdeproblem}
+\begin{cases}
+-\Delta_{a}^{\mathcal{G}}u +  bu = f & \text{ in }\dot{\mathcal{V}} \\ u = \phi & \text{ on }\partial \mathcal{V}\end{cases}\end{equation}
+and it is given by
+\begin{equation}\label{finitepdesolution}
+u(v) = \E_{v}[\phi(Y_{\tau})] + \E_{v}\bigg[\sum_{j = 0}^{\tau - 1}\frac{f(Y_j)}{\pi(X_j) + b(X_j)}\bigg]
+\end{equation}
+where we take as convention that $f(\text{Cemetery}) \equiv 0$. 
+\end{proposition}
+\end{proof}
+\begin{proof}
+Let us first show that the function in \eqref{finitepdesolution} actually solves \eqref{finitepdeproblem}. Let $u_1(v) = \E_{v}[\phi(Y_{\tau})]$ and $u_2(v) = \E_{v}\bigg[\sum_{j = 0}^{\tau - 1}\frac{f(Y_j)}{\pi(X_j) + b(X_j)}\bigg]$ so that $u = u_1 + u_2$. It is clear that $u_1|_{\partial \mathcal{V}} \equiv \phi$ and $u_2|_{\partial \mathcal{V}} \equiv 0$. By conditioning on the first step of the walk we find that for all $v \in \dot{\mathcal{V}}$,
+\begin{equation}
+u_1(v) = \frac{\pi(v)}{\pi(v) + b(v)}\sum_{w\sim v}\frac{a(w,v)}{\pi(v)}u_1(w) \implies -\Delta_a^{\mathcal{G}}u_1(v) + b(v)u_1(v) = 0. 
+\end{equation}
+and
+\begin{equation}
+u_2(v) = \frac{f(v)}{\pi(v) + b(v)} + \frac{\pi(v)}{\pi(v) + b(v)}\left(\frac{1}{\pi(v)}\sum_{w\sim v}a(w,v)u_2(w)\right) \implies -\Delta_a^{\mathcal{G}}u_2(v)+ b(v)u_2(v) = f(v).
+\end{equation}
+Thus, by linearity, $-\Delta_a^{\mathcal{G}}u + bu = f$ in $\dot{\mathcal{V}}$. Now we show uniqueness. Suppose $u,\tilde{u}$ are two solutions to \eqref{finitepdeproblem}. Let $r = u - \tilde{u}$ so that $-\Delta_a^{\mathcal{G}}r  + br = 0$ in $\dot{\mathcal{V}}$ and $r|_{\partial \mathcal{V}} \equiv 0$. Then by \Cref{ibp}, we see that \begin{equation}\sum_{e \in \mathcal{E}}a(e)\nabla^{\mathcal{G}}r(e)^2 + \sum_{v \in \dot{\mathcal{V}}}b(v)r(v)^2 = \sum_{v \in \dot{\mathcal{V}}}(-\Delta_a^{\mathcal{G}}r + br)(v) r(v) = 0\end{equation} and hence $r \equiv 0$. 
+
+\end{proof}
+
+\subsection{Lemmas for random walk reflected off of $\infty$}
+In this section we remove the finiteness condition and just work with a connected, locally finite graph $\mathcal{G} = (\mathcal{V},\mathcal{E})$.
+\begin{definition}
+    For any $A \subseteq \mathcal{V}$ we define the \textbf{Green's function for random walk reflected off of $\infty$ killed when hitting $A$} by
+\begin{equation}
+    G^A(v,w) \coloneq \E_{v}[\#\{\xi \in \Xi_{A}: X_{\xi} = w\}]. 
+\end{equation}
+\end{definition}
+
+
+We have the following sufficient condition for being able to define the  random walk reflected off of $\infty$ with a given rate function as defined in Theorem 1.5 of \cite{gwynne2025randomwalkreflectedinfinity}. 
+
+\begin{proposition}\label{ratefunction}
+Let $m: \mathcal{V} \rightarrow (0,\infty)$ be a function with $\sum_{v \in \mathcal{V}}\frac{\pi(v)}{m(v)} < \infty$. Then we can define the continuous-time random walk reflected off of $\infty$ on $\mathcal{G}$ with rate function $m$. In particular for any non-empty finite set $A \subseteq \mathcal{V}$ and $v \in \mathcal{V}$,
+ \begin{equation}
+     \sum_{w \in \mathcal{V}}\frac{1}{m(w)}G^{A}(v,w) = \E_{v}\bigg[\sum_{\xi \in \Xi_{A}} \frac{1}{m(X_{\xi})}\bigg] < \infty.
+ \end{equation}
+\end{proposition}
+\begin{proof}
+We compute that for any finite set $A \subseteq \mathcal{V}$ and $v \in \mathcal{V}$,
+\begin{equation}
+\begin{split}
+     \sum_{w \in \mathcal{V}}\frac{1}{m(w)}G^{A}(v,w) &= \sum_{w \in \mathcal{V}}\frac{\pi(w)}{m(w)}\frac{G^{A}(v,w)}{\pi(w)} \\ &= \sum_{w \in \mathcal{V}}\frac{\pi(w)}{m(w)} \frac{G^A(w,v)}{\pi(v)} \\ &\leq \sum_{w \in \mathcal{V}}\frac{\pi(w)}{m(w)} \frac{G^A(v,v)}{\pi(v)}\\ &=\frac{G^A(v,v)}{\pi(v)}\sum_{w \in \mathcal{V}}\frac{\pi(w)}{m(w)} \\ &< \infty.
+    \end{split}
+\end{equation}
+
+\end{proof}
+
+\begin{lemma}\label{timeformula}
+Assume that $\sum_{v \in \mathcal{V}}b(v) < \infty$ and $b(v) > 0$ for all $v \in \mathcal{V}$. Let $\lambda \geq 0$ and let $u: \mathcal{V} \rightarrow \mathbb{R}$ satisfy
+\begin{equation}\label{withg}
+    u \text{ minimizes }\sum_{e \in \mathcal{E}}a(e)|\nabla^{\mathcal{G}}f(e)|^2 + \sum_{v \in \mathcal{V}}\lambda b(v)f(v)^2 \text{ among all functions with } f \equiv g \text{ on } \partial \mathcal{V}. 
+\end{equation}
+Additionally, let $(X_t)_{t \geq 0}$ be the continuous-time random walk reflected off of $\infty$ on $\mathcal{V}$ with rate function $\frac{\pi(v)}{b(v)}$. Define the stopping time $T = \inf\{t \geq 0: X_t \in \partial \mathcal{V}\}$. If $\partial \mathcal{V}$ is finite then
+\begin{equation}\label{gequals1}
+    u(v) = \E_{v}[g(X_T)e^{-\lambda T}].
+\end{equation}
+If $g \equiv 1$ (but $\partial \mathcal{V}$ may be infinite) then 
+\begin{equation}
+    u(v) = \E_v[e^{-\lambda T}]. 
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \Cref{ratefunction} and the assumption on $b$, we can define the continuous-time random walk reflected off of $\infty$ with rate function $\frac{\pi(v)}{b(v)}$. Let us first assume that $\partial \mathcal{V}$ is finite. Note that if $X \sim \mathrm{Exp}(\alpha)$ then for any $\lambda \geq 0$, $\E[e^{-\lambda X}] = \frac{\alpha}{\alpha + \lambda}$. If $\partial \mathcal{V}$ is finite then we compute by conditioning on the discrete time walk that
+\begin{equation}
+\begin{split}
+    \E_{v}[g(X_T)e^{-\lambda T}]  &= \E_{v}\bigg[\E\bigg[g(X_T)e^{-\lambda T}| (X_{\xi})_{\xi \in \Xi}\bigg] \bigg] 
+    \\ &= \E_{v}\bigg[g(X_T)\prod_{\xi \in \Xi_{\partial \mathcal{V}}}\frac{\frac{\pi(X_{\xi})}{b(X_{\xi})}}{\lambda + \frac{\pi(X_{\xi})}{b(X_{\xi})}} \bigg] 
+    \\ &= \E_{v}\bigg[g(X_T)\prod_{\xi \in \Xi_{\partial \mathcal{V}}}\frac{\pi(X_{\xi})}{\lambda b(X_{\xi}) + \pi(X_{\xi})}\bigg]
+    \\ &= u(v).
+\end{split}
+\end{equation}
+The last equality follows by \Cref{finitefc1}.
+
+
+Now we assume that $g \equiv 1$ (and $\partial \mathcal{V}$ may be infinite). Let $\{A_n\}_{n \geq 1}$ be an increasing sequence of finite subsets of $\partial \mathcal{V}$ which increases to $\partial \mathcal{V}$. Define $u_n: \mathcal{V}\rightarrow \mathbb{R}$ so that it solves the same minimization problem as $u$ but only constrained to equal $1$ on $\mathcal{A}_n$. Define $T_n = \inf\{t \geq 0: X_t \in A_n\}$. Then $T_n \downarrow T$ so by \eqref{withg} and \Cref{approx},
+\begin{equation}
+    u(v) = \lim_{n\rightarrow \infty}u_n(v) = \lim_{n\rightarrow \infty}\E_{v}[e^{-\lambda T_n}] = \E_{v}[e^{-\lambda T}].
+\end{equation}
+\end{proof}
+
+
+
+The following lemma lets us compare solutions to equations minimizing energies with and without the killing term. 
+\begin{lemma}\label{killnokill}
+Suppose $u^{\phi}$ minimizes $\sum_{e \in \mathcal{E}}a(e)\nabla f(e)^2 + \sum_{v \in \mathcal{V}}b(v)f(v)^2$ subject to $f = \phi$ on $\partial \mathcal{V}$ and $h^{\phi}$ minimizes $\sum_{e \in \mathcal{E}}a(e)\nabla f(e)^2$ subject to $f = \phi$ on $\partial \mathcal{V}$. Then
+\begin{equation}
+    |u^{\phi}(v) - h^{\phi}(v)| \leq \sup_{v \in \partial \mathcal{V}}|\phi(v)|\E_{v}\bigg[\sum_{\xi \in \Xi_{\partial \mathcal{V}}}\frac{b(X_{\xi})}{\pi(X_{\xi})}\bigg]
+\end{equation}
+    
+\end{lemma}
+\begin{proof}
+Let $A_n$ be a sequence of finite sets increasing to $\partial \mathcal{V}$ and $\tau_n = \inf\{\xi \in \Xi: X_{\xi} \in A_n\}$. By the Feynman-Kac Formula,  $h^{\phi}(v) = \lim_{n\rightarrow \infty}\E_{v}[\phi(X_{\tau_n})]$ and $u^{\phi}(v) = \lim_{n\rightarrow \infty}\E_{v}[\phi(Y_{\tau_n})]$. Thus
+\begin{equation}
+    \bigg|\E_{v}[\phi(Y_{\tau_n})] - \E_{v}[\phi(X_{\tau_n})]\bigg| \leq \sup_{v \in \partial \mathcal{V}}|\phi(v)|\E_{v}[1 - Z_{\tau_n}]
+\end{equation}
+Then we compute that for all $n \geq 1$,
+\begin{equation}
+\begin{split}
+    \E_{v}[1 - Z_{\tau_n}] &= \E_{v}\bigg[1 - \prod_{\xi < \tau_n}\frac{\pi(X_{\xi})}{\pi(X_{\xi}) + b(X_{\xi})}\bigg] = \E_{v}\bigg[1 - \prod_{\xi < \tau_n}\frac{1}{1 + \frac{b(X_{\xi})}{\pi(X_{\xi})}}\bigg] \\
+    &\leq \E_{v}\bigg[1 - \prod_{\xi < \tau_n}\exp\left(-\frac{b(X_{\xi})}{\pi(X_{\xi})}\right)\bigg] 
+    = \E_{v}\bigg[1 - \exp\left(-\sum_{\xi < \tau_n}\frac{b(X_{\xi})}{\pi(X_{\xi})}\right)\bigg]
+\end{split}
+\end{equation}
+and hence
+\begin{equation}
+\begin{split}
+    |u^{\phi}(v) - h^{\phi}(v)| & \leq \lim_{n\rightarrow \infty}\sup_{v \in \partial \mathcal{V}}\E_v[1 - Z_{\tau_n}] \\
+    &= \lim_{n\rightarrow \infty}\sup_{v \in \mathcal{V}}|\phi(v)| \E_{v}\bigg[1 - \exp\left(-\sum_{\xi < \tau_n}\frac{b(X_{\xi})}{\pi(X_{\xi})}\right)\bigg] \\ &= \sup_{v \in \mathcal{V}}|\phi(v)| \E_{v}\bigg[1 - \exp\left(-\sum_{\xi \in \Xi_{\partial \mathcal{V}}}\frac{b(X_{\xi})}{\pi(X_{\xi})}\right)\bigg] 
+    \\ &\leq \sup_{v \in \partial \mathcal{V}}|\phi(v)|\E_{v}\bigg[\sum_{\xi \in \Xi_{\partial \mathcal{V}}}\frac{b(X_{\xi})}{\pi(X_{\xi})}\bigg].
+    \end{split}
+\end{equation}
+
+    
+\end{proof}
+
+The following lemma shows that energy minimizing functions with conditions on an infinite boundary set can give us information about the behavior of random walk reflected off of infinity. 
+\begin{lemma}\label{hitabeforeb1}
+    Let $A,B$ be disjoint sets with $A$ finite. Let $u$ be the function minimizing $E_0(f) \coloneq \sum_{e \in \mathcal{E}}a(e)\nabla f(e)^2$ subject to $f = 1$ on $A$ and $u = 0$ on $B$. Let $\tau_{A} = \inf\{\xi \in \Xi: X_{\xi} \in A\}$. Then
+    \begin{equation}
+        \pr_{v}[\Xi_A \subseteq \Xi_B] = \pr_{v}[X_{\xi} \notin B \text{ for all }\xi < \tau_A] = u(v).
+    \end{equation}
+
+\end{lemma}
+\begin{proof}
+ In the case that $A,B$ are finite the result is immediate from Theorem 1.5vi) in \cite{gwynne2025randomwalkreflectedinfinity}. Now consider the case that $B$ is infinite and $A$ finite. Let $B_n$ be an increasing sequence of subsets of $B$ which increases to $B$. Let $u_n$ be the function minimizing $E_0$ among all functions equal to $1$ on $A$ and $0$ on $B_n$. Then because $\{\Xi_A \subseteq \Xi_B\} = \bigcap_{n = 1}^{\infty}\{\Xi_A \subseteq \Xi_{B_n}\}$, by the approximation result \Cref{approx}
+\begin{equation}
+    u(v) = \lim_{n\rightarrow \infty}u_n(v) = \lim_{n\rightarrow \infty}\pr_{v}[\Xi_A \subseteq \Xi_{B_n}] = \pr_{v}[\Xi_A \subseteq \Xi_B].
+\end{equation}
+\end{proof}
+This second lemma tells us that the random walk reflected off of infinity cannot skip over an infinite boundary set. It is similar to Lemma 3.11 in \cite{gwynne2025randomwalkreflectedinfinity}.
+. \begin{lemma}\label{hitabeforeb2}
+Let $A,B$ be subsets of $\mathcal{V}$ and $v \in \mathcal{V}$ such that any path in $\mathcal{G}$ from $v$ to $B$ hits $A$ before or at the same time as $B$. Then
+\begin{equation}
+    \pr_v\bigg[\Xi_A \subseteq \Xi_B\bigg] = 1.
+\end{equation}
+In particular, for any set $A$, for all $v \in A$,
+\begin{equation}
+    \pr_{v}[\Xi_{\mathcal{V}\setminus A} = \Xi_{\partial A}] = 1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\{A_n\}_{n \geq 1}$ be a sequence of finite sets which increases to $A$. By definition $\Xi_{A} \subseteq \Xi_{A_n}$ almost surely and $\{\Xi_A \subseteq \Xi_B\} = \{\Xi_{A} \subseteq \Xi_{B-A} \}$.
+Thus
+\begin{equation}
+    \pr_{v}[\Xi_{A_n} \subseteq \Xi_{B-A}]  \leq \pr_{v}[\Xi_{A} \subseteq \Xi_{B - A}] = \pr_{v}[\Xi_A \subseteq \Xi_{B}]
+\end{equation}
+
+
+Let $u_n$ be the $E_0$ minimizing function which is $1$ on $A_n$ and $0$ on $B - A$ and $u$ be the $E_0$ minimizing function which is $1$ on $A$ and $0$ on $B - A$. Note that because any path from $v$ to $B$ hits $A$ before or at the same time as $B$, $u(v) = 1$.  Then by the finite approximation result, \Cref{approx},
+\begin{equation}
+    1 = u(v) = \lim_{n\rightarrow \infty}u_n(v) = \lim_{n\rightarrow \infty}\pr_{v}[\Xi_{A_n} \subseteq \Xi_{B - A}]. 
+\end{equation}
+Thus $\pr_{v}[\Xi_A \subseteq \Xi_B] = 1$. 
+\end{proof}
+

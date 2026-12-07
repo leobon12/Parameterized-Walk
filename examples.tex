@@ -1,0 +1,244 @@
+\section{Examples of Orthogonal Tilings}
+
+\subsection{Infinite Tilings from Whitney Decompositions}
+Let $C$ be a compact set in $\mathbb{R}^{d}$ with $H^{d-1}(C) = 0$. Let $U$ be a bounded open set containing $C$. The goal of this section is to prove the following proposition.  
+\begin{proposition}\label{mainprop}
+There exists a sequence of orthogonal tiling graphs  $\{(\mathcal{V}_n,\mathcal{E}_n)\}_{n \geq 1}$ which satisfies the following conditions.
+\begin{itemize}
+    \item For all $n$, $(\mathcal{V}_n,\mathcal{E}_n)$ covers $U$ with zero perimeter at $\infty$ and has singularity set $C$.
+    \item The sequence $\{(\mathcal{V}_n,\mathcal{E}_n)\}_{n \geq 1}$ satisfies the shape condition.
+    \item $\lim_{n\rightarrow \infty}\sup_{v \in \mathcal{V}_n}\mathrm{diam}(P_v) = 0$.
+\end{itemize}
+\end{proposition}
+We will prove \Cref{mainprop} by using dyadic subdivisions of Whitney decompositions. 
+
+\subsubsection{Dyadic Subdivision of Whitney Decompositions}
+Throughout this subsection we fix a bounded open set $\Omega \subseteq \mathbb{R}^{d}$ and a Whitney decomposition $\{Q_j\}_{j = 1}^{\infty}$ of $\Omega$. 
+
+\begin{remark}
+    Recall, a Whitney decomposition of an open set $\Omega \subseteq \mathbb{R}^{d}$ is a countable collection of closed cubes $\{Q_j\}_{j = 1}^{\infty}$ such that
+    \begin{enumerate}
+        \item $\bigcup_{j}Q_j = \Omega$,
+        \item $\mathrm{Int}(Q_j) \cap \mathrm{Int}(Q_k) = \emptyset$ for $j \neq k$,
+        \item $\mathrm{diam}(Q_j) \leq d(Q_j,\Omega^{c}) \leq 4\mathrm{diam}(Q_j)$ for all $j$.
+    \end{enumerate}
+    The existence of Whitney decompositions for arbitrary open sets in $\mathbb{R}^{d}$ is Theorem 3 in \cite{steinsingularintegrals}. 
+\end{remark}
+
+\begin{lemma}\label{localfiniteness}[Local Finiteness]
+Fix a compact set $K \subseteq \Omega$ and $n \geq 0$. For only finitely many $j$ does $Q_j^n$ intersect $K$.
+\end{lemma}
+\begin{proof}
+Because each cube $Q_j$ contains $2^{nd}$ level n dyadic subcubes, it suffices to prove the result for $n = 0$.
+Suppose a cube $Q_j$ in the decomposition intersects $K$. Let $x \in Q_j \cap K$. Then
+\begin{equation}
+    d(K,\Omega^{c}) \leq d(x,\Omega^{c}) \leq \mathrm{diam}(Q_j) + d(Q_j,\Omega^{c}) \leq 5\mathrm{diam}(Q_j).
+\end{equation}
+Thus
+\begin{equation}
+    \mathrm{Vol}_d(Q_j) = \left(\frac{\mathrm{diam}(Q_j)}{\sqrt{d}}\right)^{d} \geq \left(\frac{d(K,\Omega^c)}{5\sqrt{d}}\right)^{d}
+\end{equation}
+and hence
+\begin{equation}
+    \#\{j: Q_j \cap K \neq \emptyset\} \leq \frac{\mathrm{Vol}_d(\Omega)}{\left(\frac{d(K,\Omega^c)}{5\sqrt{d}}\right)^{d}} < \infty
+\end{equation}
+\end{proof}
+
+
+We now dyadically subdivide each $\Omega_j$, attaining $2^{nd}$ closed cubes at level $n$. Let $\{Q_{j}^n\}_{j \geq 1}$ be the set of nth level subdivisions. For $j,n \geq 1$ Let $v_{j}^n$ denote the center of $Q_{j}^n$. For a fixed $n$ let $\{P_{v_{j}^n}\}_{j \geq 1}$ be the Voronoi tessellation formed by the vertex set $\{v_j^n\}_{j \geq 1}$. That is to say, for each $j$ we define
+\begin{equation}\label{celldefinition}
+    P_{v_j^n} = \{x \in \mathbb{R}^{d}: \|x-v_j^n\| \leq \|x - v_k^n\| \text{ for all }k \geq 1 \}.
+\end{equation}
+
+\begin{lemma}\label{wdboundaryresult}
+Let $y \in \partial \Omega$. Then for each $n$ there exists a sequence $\{j_k\}_{k \geq 1}$ such that
+\begin{equation}
+    \lim_{k\rightarrow \infty}\|y - v^n_{j_k}\| = 0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Because $\{Q_j\}_{j \geq 1}$ covers $\Omega$, there exists a sequence $\{j_k\}_{k \geq 1}$ such that $\lim_{k\rightarrow \infty}d(Q_{j_k},y) = 0$. For any sequence of points $x_k \in Q_{j_k}$ we  find that
+\begin{equation}
+    \|x_k - y\| \leq \mathrm{diam}(Q_{j_k}) + d(Q_{j_k},y) \leq d(Q_{j_k},\Omega^{c}) + d(Q_{j_k},y) \leq 2d(Q_{j_k},y)
+\end{equation}
+and hence $\lim_{k\rightarrow \infty}\|x_k - y\| = 0$. The desired result follows by choosing the points $x_k$ to be any center of a cube in the level $n$ dyadic subdivision of $Q_{j_k}$.
+    
+\end{proof}
+
+\begin{lemma}\label{coveringresult}
+For all $n \geq 0$, $\bigcup_{j \geq 0}P_{v_{j}^n} = \Omega$.
+\end{lemma}
+\begin{proof}
+We first show that $\bigcup_{j \geq 1}P_{v_j^n} \subseteq \Omega$. Fix some $j \geq 1$. We need to show $P_{v_{j}^n}$ is contained in $\Omega$. Suppose there exists $x \in P_{v_{j}^n} \cap \Omega^{c}$. By considering the line between $v_{j}^n$ and $x$ (which must be contained in $P_{v_{j}^n}$ by convexity), there exists $y \in \partial \Omega \cap P_{v_j^n}$.  By \Cref{wdboundaryresult}, there exists a sequence $\{j_k\}_{k \geq 1}$ such that $\|y - v^n_{j_k}\| \rightarrow 0$ as $k\rightarrow \infty$. But this contradicts \eqref{celldefinition}. 
+
+Now we show that $\Omega \subseteq \bigcup_{j\geq 1}P_{v_j^n}$. Let $x \in \Omega$. We need to show that there exists at least one $j^{*}$ such that \begin{equation}\label{infiniteintersection}\inf_{j}\|v_{j}^n - x\| = \|v_{j^{*}}^n - x\|.\end{equation} Fix $k,j \geq 1$ so that $x \in Q_j^n \subseteq Q_k$. Then we compute that 
+\begin{equation}\label{distancebound}
+\|x - v_j^n\| \leq \frac{1}{2}\mathrm{diam}(Q_j^n) 
+\leq \frac{1}{2}\mathrm{diam}(Q_k) \leq \frac{1}{2}\mathrm{d}(Q_k,\Omega^c) \leq \frac{1}{2}\mathrm{d}(x,\Omega^c).\end{equation}
+By \eqref{distancebound}, $\overline{B_{\|x - v_j^n\|}(x) }\subseteq \Omega$. Then, by \Cref{localfiniteness}, there are only finitely many cubes $\{Q_j^n\}$ which intersect $\overline{B_{\|x - v_j^n\|}(x) } $. Therefore, the infimum in \eqref{infiniteintersection} can be taken to be an infimum over a finite set.
+
+\end{proof}
+
+
+\begin{proposition}\label{diameterbound}
+For all $n \geq 0$ and $j \geq 1$ we have the bound
+\begin{equation}\mathrm{diam}(P_{v_j^n}) \leq 10 \mathrm{diam}(Q_j^n).\end{equation}
+
+\end{proposition}
+
+\begin{proof}
+Suppose $x \in Q_{k}^n \cap P_{v_j^n}$ where $Q_k^n$ (resp. $Q_j^n$) is a subdivision of $Q_r$ (resp $Q_l$). It suffices to show that $\|x - v_j^n\| \leq 5\mathrm{diam}(Q_j^n)$. It is immediate from the definitions that
+\begin{equation}\label{wdbound1}\|x - v_j^n\| \leq \|x - v_k^n\| \leq \frac{1}{2}\mathrm{diam}(Q_k^n) \end{equation}
+\begin{equation}\label{wdbound2}
+2^n\mathrm{diam}(Q_k^n)= \mathrm{diam}(Q_r) \leq d(Q_r, \Omega^c) \leq d(x,\Omega^c) \leq d(v_j^n, \Omega^c) + \|x - v_j^n\|,
+\end{equation}
+and, because $v_j^n \in Q_l$,
+\begin{equation}\label{wdbound3}
+    d(v_j^n,\Omega^c) \leq \mathrm{diam}(Q_l) + d(Q_l, \Omega^c) \leq 5 \mathrm{diam}(Q_l)=  5\cdot 2^n \mathrm{diam}(Q_j^n).
+\end{equation}
+Plugging \eqref{wdbound3} into \eqref{wdbound2} we see that
+\begin{equation}\label{wdbound4}
+    2^n\mathrm{diam}(Q_k^n) \leq 5 \cdot 2^n\mathrm{diam}(Q_j^n) + \|x - v_j^n\|.
+\end{equation}
+Dividing both sides of \eqref{wdbound4} by $2^{n}$ and plugging in to \eqref{wdbound1} we see that
+\begin{equation}\label{wdbound5}
+    \|x - v_j^n\| \leq \frac{5}{2}\mathrm{diam}(Q_j^n) + \frac{1}{2^{n + 1}}\|x - v_j^n\| 
+\end{equation}
+which implies $\|x-v_j^n\| \leq 5\mathrm{diam}(Q_j^n)$. 
+
+\end{proof}
+
+\begin{lemma}\label{polytopefinite}
+Fix $K \subseteq \Omega$ compact and $n \geq 0$. For only finitely many $j$ does $P_{v_j^n}$ intersect $K$.
+    
+\end{lemma}
+\begin{proof}
+Let $\varepsilon \coloneq d(K,\Omega^{c})$. Because $\Omega$ is bounded, \begin{equation}S_{\varepsilon} \coloneq \{j \geq 1: \mathrm{diam}(Q_j^n) \geq \frac{\varepsilon}{20}  \} = \bigg\{j \geq 1: \mathrm{Vol}_d(Q_j^n) \geq \left(\frac{\varepsilon}{20\sqrt{d}}\right)^{d} \bigg\}\end{equation} is finite.
+ For any $j \notin S_{\varepsilon}$, by \Cref{diameterbound}, $\mathrm{diam}(P_{v_j^n}) \leq 10\mathrm{diam}(Q_j^n) \leq \frac{\varepsilon}{2}$. This if $P_{v_j^n} \cap K \neq \emptyset$ and $j \notin S_{\varepsilon}$, $P_{v_j^n} \subseteq \overline{B_{\varepsilon/2}(K)}$. Because $\overline{B_{\varepsilon/2}(K)}$ is itself compact, by \Cref{localfiniteness},
+\begin{equation}\label{finitenessbound2}
+    \#\{j \geq 1: j\notin S_{\varepsilon}, P_{v_j^n} \cap K \neq \emptyset\} \leq \#\{j \geq 1: v_j^n \in\overline{B_{\varepsilon/2}(K)} \}  < \infty.
+\end{equation}
+  Combining \eqref{finitenessbound2} with the fact that $S_{\varepsilon}$ is finite completes the proof.
+\end{proof}
+
+\subsubsection{Proof of \Cref{mainprop}}
+
+\begin{lemma}\label{ptoq}
+For a Voronoi tessellation formed from a set of points $\mathcal{V}$, $\mathrm{diam}(Q_v) \leq 4 \mathrm{diam}(P_v)$ for any $v \in \mathcal{V}$.
+
+\end{lemma}
+\begin{proof}
+Let $v \in \mathcal{V}$ and $x \in Q_v$. We will show that $\|x-v\| \leq 2\mathrm{diam}(P_v)$. If $x \in P_v$ this is clear. Now suppose $x \in \mathrm{Conv}(w,P_v \cap P_w)$ for some $w\sim v$. We can write $x = tw + (1-t)y$ for some $y \in P_v \cap P_w$. Since $y \in P_v \cap P_w$, $\|y-v\| = \|y - w\|$ and hence
+\begin{equation}
+    \|x - y\| = \|t(w-y)\| \leq \|w-y\| = \|v-y\| \leq \mathrm{diam}(P_v).
+\end{equation}
+Thus $\|x-v\| \leq \|x-y\| + \|y-v\| \leq 2\mathrm{diam}(P_v)$. 
+\end{proof}
+
+We now have all the tools to prove \Cref{mainprop}.
+
+\begin{proof}
+Fix some bounded open set $V$ such that $U \Subset V$.
+For each $n \geq 0$ let $(\mathcal{V}_n,\mathcal{E}_n)$ be the orthogonal tiling graph coming from the Voronoi tessellation formed from the level n subdivisions $\{Q_j^n\}_{j \geq 1}$ of a Whitney decomposition $\{Q_j\}_{j \geq 1}$ of $V\setminus C$. 
+We will show that the sequence of graphs $\{(\mathcal{V}_n[U],\mathcal{E}_n[U])\}_{n \geq 1}$ has mesh size going to zero and satisfies the shape condition. We also show that for all $n \geq 0$ $(\mathcal{V}_n[U],\mathcal{E}_n[U])$ has singularity set $C$ and covers $U$ with zero perimeter at $\infty$.
+\
+\newline
+\textit{Step 1: Mesh Size}
+\newline
+If $v \in \mathcal{V}_n$ is the center of some cube $Q_j^n$ then
+\begin{equation}
+    \mathrm{diam}(P_v) \leq 10\mathrm{diam}(Q_j^n) \leq 10\sqrt{d}\mathrm{Vol}_d(Q_j^n)^{\frac{1}{d}} \leq 10\sqrt{d}2^{-n}\mathrm{Vol}_d(V)^{\frac{1}{d}}.
+\end{equation}
+Thus
+\begin{equation}
+    \lim_{n\rightarrow \infty }\sup_{v \in \mathcal{V}_n}\mathrm{diam}(P_v) = 0. 
+\end{equation}
+\
+\newline
+\textit{Step 2: Shape Condition}
+\newline
+Fix $n \geq 0$. Let us show that $(\mathcal{V}_n,\mathcal{E}_n)$ satisfies the shape condition (recall \Cref{shapedefinition}). We first make the elementary observation that if $C$ is a cube with center $c$ and side length $L$ then for all $x \in B_{\frac{L}{4}}(c)$, $\|c-x\| \leq d(x,\partial C)$. Thus if $v \in \mathcal{V}_n$ is the center of $Q_j^n$ (with side length $L_j^n$) then $B_{\frac{L_j^n}{4}}(v) \subseteq P_v$ and hence for some dimensional constant $C_d$,
+\begin{equation}
+\mathrm{Vol}_d(P_v) \geq \mathrm{Vol}(B_{\frac{L_j^n}{4}}(v)) = C_d\mathrm{diam}(Q_j^n)^{d}
+\end{equation}
+Let $\lesssim$ denote inequality up to a constant depending only on the dimension. Then by \Cref{diameterbound},
+\begin{equation}
+    \mathrm{diam}(Q_v) \leq 4\mathrm{diam}(P_v) \leq 40\mathrm{diam}(Q_j^n) \lesssim \mathrm{Vol}_d(P_v)^{\frac{1}{d}} \leq \mathrm{Vol}_d(Q_v)^{\frac{1}{d}}.
+\end{equation}
+\textit{Step 3: Singular Set is $C$}
+\newline
+Let $X$ denote the singularity set of $(\mathcal{V}_n[U],\mathcal{E}_n[U])$ as defined in \Cref{zeroperimdef}.
+By \Cref{wdboundaryresult}, it is clear that $C \subseteq X$. By \Cref{polytopefinite}, for only finitely many $v \in \mathcal{V}_n$ does $P_{v}$ intersect $\partial U$. Thus because a polytope intersecting $U$ either intersects $\partial U$ or is contained in $U$, we find that
+\begin{equation}
+    X \subseteq \overline{\bigcup_{v \in \mathcal{V}_n[U]}P_v} \subseteq \overline{U} \cup \bigcup_{v: P_v \cap \partial U \neq \emptyset}P_v  \subseteq V.
+\end{equation}
+Now let $x \in V\setminus C$. Let $\varepsilon \coloneq d(x,C \cup \partial V)$. Then, applying \Cref{polytopefinite} again, for only finitely many $j$ does $P_{v_j^n} \cap \overline{B_{\varepsilon/2}(x)} \neq \emptyset. $ Thus $x\notin X$. 
+
+
+\
+\textit{Step 4: Zero Perimeter at $\infty$}
+\newline
+Recall the definition of the zero perimeter at $\infty$ condition in \Cref{zeroperimdef}. Fix $n \geq 0$.
+By \Cref{coveringresult} we know that $\bigcup_{v \in \mathcal{V}_n}P_v = V\setminus C$ and hence $U\setminus C \subseteq \bigcup_{v \in \mathcal{V}_n[U]}P_v$. Now let $\delta > 0$ and let $\{(x_j,r_j)\}_{j \geq 1}$ be a countable collection of pairs such that
+\begin{equation}
+    C \subseteq \bigcup_{j}B_{\frac{r_j}{2}}(x_j) \text{ and }\sum_{j}\frac{\mathrm{Vol}_d(B_{r_j}(x_j))}{r_j} \leq \delta.
+\end{equation}
+We assume without loss of generality that $C \cap B_{\frac{r_j}{2}}(x_j) \neq \emptyset$ for all $j$. Now suppose that $v \in \widetilde{\mathcal{V}_n[B_{r_j}(x_j)]}$ for some $j$ and $v$ is the center of some cube $Q_k^n \subseteq Q_r$. Then
+\begin{equation}
+    d(v,C) \leq \|v - x_j\| + d(x_j, C) \leq \frac{3}{2}r_j.
+\end{equation}
+Then, by \Cref{ptoq}, \Cref{diameterbound} and the definition of a Whitney decomposition
+\begin{equation}
+\begin{split}
+    \mathrm{diam}(Q_v) &\leq 4\mathrm{diam}(P_v) \\ &\leq 40\mathrm{diam}(Q_k^n) \leq 40\mathrm{diam}(Q_r) \\ &\leq 160d(Q_r, V^{c} \cup C) \leq 160 d(v,C) \\ &\leq 240 r_j.
+    \end{split}
+\end{equation}
+Thus $\widetilde{B_{r_j}(x_j)} \subseteq B_{241\cdot r_j}(x_j)$ and hence
+\begin{equation}
+    \sum_{j}\frac{\mathrm{Vol}_d(\widetilde{B_{r_j}(x_j)} \cup B_{r_j}(x_j))}{r_j} \leq 241^d \delta.
+\end{equation}
+
+    
+\end{proof}
+
+
+\subsection{GMC Related Tilings}\label{sec:gmctilings}
+Fix a dimension $d \geq 2$ and let $\gamma \in (0,\sqrt{2d} - \sqrt{2d-2})$. Also fix bounded domains $U,\mathcal{D}$ such that $U \Subset \mathcal{D}$. Let $h$ be a log-correlated gaussian field on $\mathcal{D}$ and let $\mu_{h,\gamma}$ be the asocciated $\gamma$-GMC measure on $\mu$. The following proposition gives us a discretization of Liouville Brownian Motion that converges to Liouville Brownian Motion in the uniform topology.
+
+\begin{proposition}
+Let $\{(\mathcal{V}_n,\mathcal{E}_n)\}_{n \geq 1}$ be a sequence of finite tiling graphs covering $\mathcal{D}$ which satisfies the shape condition. Then, uniformly over the choice of starting point, the random walk on $\mathcal{V}_n$ parameterized to spend $\exp(\frac{\pi(v)}{\mu_{\gamma}(P_v)})$ time at vertex $v$ and killed when leaving $U$ converges in the uniform topology to $\gamma$-Liouville Brownian motion killed when leaving $U$.
+\end{proposition}
+\begin{proof}
+By \Cref{finiteuniformconvergence}, it suffices to show that the measure $\mu$ is admissible in the sense of \Cref{admissibledef}. Let us first show that it satisfies the decay condition. By Lemma A.2 in \cite{bg-lbm-higher} (Theorem 2.2 in \cite{grv-lbm} for $d = 2$), for any $\varepsilon > 0$ there exists a random $C > 0$ such that almost surely, $\mu_{\gamma}(B_r(x)) \leq C r^{\left(d + \frac{\gamma^2}{2} - \sqrt{2d}\gamma\right) - \varepsilon}$ for all $r \in [0,1]$. Now note that because $\gamma < \sqrt{2d} - \sqrt{2d - 2}$,
+\begin{equation}
+    \frac{\gamma^2}{2} - \sqrt{2d}\gamma = \frac{1}{2}\left(\gamma - \sqrt{2d}\right)^2 - d > \frac{1}{2}(\sqrt{2d - 2})^2 - d = -1.
+\end{equation}
+Taking $\varepsilon$ sufficiently small finishes the argument. 
+
+The PCAF corresponding to $\mu_{\gamma}$ under the Revuz correspondence is strict with full support by Theorem 5.12(3) in \cite{bg-lbm-higher} (see also Theorem 2.7(3) in \cite{grv-lbm} for the $d = 2$ case). 
+\end{proof}
+
+We also record the following proposition which tells us that we can apply \Cref{finiteuniformconvergence} and \Cref{finitepdeconvergence} when the underlying sequence of graphs comes from a $\gamma$-GMC measure.  
+
+\begin{proposition}
+For $m > 0$ let $\Lambda_m$ be a Poisson Point process on $\mathcal{D}$ sampled from $m\mu$ and let $\mathcal{G}^{\text{vor}}(\Lambda_m) = (\mathcal{V}_m,\mathcal{E}_m)$ be the orthogonal tiling graph formed from the Voronoi tessellation using $\Lambda_m$. Then the graphs $\mathcal{G}^{\text{vor}}(\Lambda_m)$ almost surely satisfy the shape condition and have mesh size going to zero. 
+\end{proposition}
+\begin{proof}
+The result is immediate from Proposition 1.1 and Lemma 5.1 in \cite{bg-rw-sphere-packing} along with \Cref{ptoq}. 
+\end{proof}
+
+
+\subsection{Voronoi Tiling from Supercritical LQG}
+As a last example, we construct a sequence of Voronoi Tilings from Supercritical LQG which we believe should satisfy the hypotheses of our main theorem but verifying them would involve estimates about the GFF which lie beyond the scope of this paper. 
+
+The construction outlined below comes from \cite{ghpr-central-charge}.
+Let $h$ be a whole-plane log-correlated gaussian field in $\mathbb{R}^d$ normalized so that its unit sphere average around around the origin $h_1(0) = 0$. Let $U \subseteq \mathbb{R}^d$ be a bounded, Lipschitz domain such that $U \Subset V$ for some other bounded domain $V$. Also fix $Q > 0$. 
+For any dyadic cube $S \subseteq \mathbb{R}^{d}$ with center $v_S$ define 
+\begin{equation}
+    M_h(S) \coloneq e^{h_{|S|/2}(v_S)}|S|^{Q} \text{ and }
+\end{equation}
+ \begin{equation}
+     \mathcal{S}_{h}^{\varepsilon}(V) = \{\text{dyadic cubes }S \subseteq V: M_h(S) \leq \varepsilon \text{ and }M_{h}(S') > \varepsilon \text{ for all dyadic ancestors }S' \subseteq U \text{ of }S\}. 
+ \end{equation}
+ as in \cite{ghpr-central-charge}. Let $\mathcal{V}_{\varepsilon}$ to be the set of the centers of the squares in $\mathcal{S}_{h}^{\varepsilon}$ and let $\{P_v\}_{v \in \mathcal{V}_{\varepsilon}}$ be the Voronoi tessellation formed from the points $\mathcal{V}_{\varepsilon}$ and $\mathcal{G}_{\varepsilon}$ the orthogonal tiling graph formed from the voronoi cells. 
+ The remarks after Definition 1.3 in \cite{ghpr-central-charge} suggest that for all sufficiently small $\varepsilon > 0$ the dimension of the points in $U$ not covered by a square in $\mathcal{S}_{h}^{\varepsilon}(V)$ is equal to $d - \frac{Q^2}{2}$. This leads us to conjecture that for $Q > \sqrt{2}$, $\mathcal{G}^{\varepsilon}$ covers $U$ with zero perimeter at $\infty$. Also because $\{P_v\}_{v \in \mathcal{V}_{\varepsilon}}$ is being formed from the centers of squares in a similar manner to the Whitney decomposition construction, it is natural to hypothesize that the sequence of orthogonal tiling graphs formed from $\{P_v\}_{v \in \mathcal{V}_{\varepsilon}}$ satisfies the shape condition. 

@@ -1,0 +1,337 @@
+\section{$L^{\infty}$ Convergence}
+
+
+
+
+\subsection{Preliminaries}
+In the next three subsections we fix an orthogonal tiling graph $\mathcal{G} = (\mathcal{V},\mathcal{E})$ covering $\mathcal{D}$ with zero perimeter at $\infty$. In this section we prove some preliminary lemmas which will be used in the proof of $L^{\infty}$ convergence in two dimensions and under the volume condition. We fix the same open sets $U \Subset V \Subset \mathcal{D}$ and the same orthogonal tiling graph $\mathcal{G}$
+from the previous section. We also make the same assumption on the mesh size of $\mathcal{G}$. In particular, we assume that
+\begin{equation}
+    \varepsilon \coloneq \sup_{v \in \mathcal{V}}\mathrm{diam}(P_v) < \min\left(\frac{1}{2}d(\partial U, \partial V),1\right). 
+\end{equation}
+
+In this section we will
+also fix functions $b,f \in L^{\infty}(\mathcal{D})$ with $b \geq 0$ and $u_C \in C^{1,1-\overline{\delta}}(\mathcal{D})$ such that $u_C$ satisfies -$\Delta u_C + bu_C = f$. The existence of $C^{1,1-\overline{\delta}}(\mathcal{D})$ solutions to this problem follows from \Cref{continuousfeynmankacformula}. We define $b^{\mathcal{G}},f^{\mathcal{G}}: \overline{\mathcal{V}[U]} \rightarrow \mathbb{R}$ by
+\begin{equation}
+    b^{\mathcal{G}}(v) = \int_{P_v}b(x) dx \text{ and }f^{\mathcal{G}}(v) = \int_{P_v}f(x)dx.
+\end{equation}
+We also define
+\begin{equation}
+    M_b \coloneq \|b\|_{L^{\infty}(V)},\  \ M_f \coloneq \|f\|_{L^{\infty}(V)},\ \  M_{u_C} \coloneq \|u_C\|_{L^{\infty}(V)},\ \text{ and }M_{\nabla u_C} \coloneq \|\nabla u_C\|_{L^{\infty}(V)}.
+\end{equation}
+
+Let $(X_{\xi})_{\xi \in \Xi}$ be the discrete-time random walk reflected off of $\infty$ on $\mathcal{G}$. The following lemma tells us that if a discrete approximation to $u_C$ is small on the boundary of a small subdomain of $U$, it is small in the interior of the subdomain. 
+
+\begin{lemma}\label{mainresult}
+If $\mathcal{G}$ is finite let $u_D: \overline{\mathcal{V}[U]} \rightarrow \mathbb{R}$ solve
+\begin{equation}
+    \begin{cases}
+        -\Delta_a^{\mathcal{G}}u_D + b^{\mathcal{G}}u_D = f^{\mathcal{G}} &  \text{ in }\mathcal{V}[U] \\
+        u_D = u_C & \text{ on }\partial \mathcal{V}[U].
+    \end{cases}
+\end{equation}
+Otherwise let $u_D: \overline{\mathcal{V}[U]} \rightarrow \mathbb{R}$ minimize \begin{equation}E(u) \coloneq\sum_{e \in \overline{\mathcal{E}[U]}}a(e)\nabla u(e)^2 + \sum_{v \in \overline{\mathcal{V}[U]}}b^{\mathcal{G}}u(v)^2\end{equation} among all functions with $u = u_C$ on $\partial \mathcal{V}[U]$. 
+There exists some constant $C(M_{u_C},M_{\nabla u_C},M_b,M_f,U)$ such that for any vertex set $A \subseteq \mathcal{V}[U]$,
+\begin{equation}\sup_{v \in A}|u_D(v) - u_C(v)| \leq \sup_{v \in \partial A}|u_D(v) - u_C(v)| + C\mathrm{diam}(Q_A).  \end{equation}
+\end{lemma}
+\begin{proof}
+Let $h^{u_C}: \overline{\mathcal{V}[U]}\rightarrow \mathbb{R}$ minimize 
+$\sum_{e \in \overline{\mathcal{E}[U]}}a(e)\nabla u(e)^2
+$ among all functions with $u = u_c$ on $\overline{\mathcal{V}[U]}\setminus A$. Additionally let $u^{u_D},u^{u_C}$ minimize $E(u)$ subject to $u = u_C$ (resp. $u = u_D$) on $\overline{\mathcal{V}[U]}\setminus A$. 
+ Fix $v \in A$. By the triangle inequality we have the bound
+\begin{equation}\label{fourtermsum}
+\begin{split}
+    |u_D(v) - u_C(v)| &\leq |u_D(v) - u^{u_D}(v)| + |u^{u_D}(v) - u^{u_C}(v)| \\ &+ |u^{u_C}(v) - h^{u_C}(v)| + |h^{u_C}(v) - u_C(v)|.
+    \end{split}
+\end{equation}
+We will bound each of the four terms in \eqref{fourtermsum}. 
+If $\mathcal{G}$ is infinite then $u_D \equiv u^{u_D}$. Otherwise we see that $u_D - u^{u_D}$ solves
+\begin{equation}
+\begin{cases}
+    -\Delta_a^{\mathcal{G}}(u_{D} - u^{u_D}) + b^{\mathcal{G}}(u^{D} - u^{u_D})(v) = f^{\mathcal{G}} & \text{ on }A \\
+    u^{u_D} - u_D = 0 & \text{ on }\partial A
+\end{cases}
+\end{equation}
+and hence by \Cref{finitegraphfk} and \Cref{exittimebound}
+\begin{equation}
+    |u^{D}(v) - u^{u_D}(v)| = \bigg| \E_{v}\bigg[\sum_{\xi \in \Xi_{\partial A}}\frac{f^{\mathcal{G}}(Y_{\xi})}{\pi(X_{\xi}) + b^{\mathcal{G}}(X_{\xi})} \bigg]\bigg| \leq M_f \mathrm{diam}(Q_A)^2.
+\end{equation}
+
+By the maximum principle, \Cref{maximumprinciple},
+\begin{equation}
+    |u^{u_D}(v) - u^{u_C}(v)| \leq \sup_{v \in \partial A}|u_D(v) - u_C(v)|.
+\end{equation}
+By \Cref{killnokill} and \Cref{hitabeforeb2},
+\begin{equation}
+    |u^{u_C}(v) - h^{u_C}(v)| \leq M_{u_C}\E_{v}\bigg[\sum_{\xi \in \Xi_{\partial A}}\frac{b^{\mathcal{G}}(X_{\xi})}{\pi(X_{\xi})}\bigg] \leq M_{u_C}M_b\frac{\mathrm{diam}(Q_A)^2}{d}. 
+\end{equation}
+Finally again applying the maximum principle, \Cref{maximumprinciple}, we see that 
+\begin{equation}
+    |h^{u_C}(v) - u_C(v)| \leq \sup_{w \in \partial A}|u_C(w) - u_C(v)| \leq M_{\nabla u_C}\mathrm{diam}(Q_A).
+\end{equation}
+    
+\end{proof}
+
+
+\subsection{$L^{\infty}$ Convergence in Two-Dimensions}
+We have the following $L^{\infty}$ convergence result for finite tiling graphs in two-dimensions. The proof uses the same technique as the analogous result for harmonic functions in \cite{bg-rw-sphere-packing}, with the additional ingredient being \Cref{mainresult}.
+\begin{proposition}\label{linftytwodimensions}
+Suppose that $u_C \in C^{1,1-\overline{\delta}}(\mathcal{D})$ satisfies $-\Delta u_C + bu_C = f$ for some $b,f \in L^{\infty}(\mathcal{D})$. If the tiling $\mathcal{G}$ is finite let $u_D: \overline{\mathcal{V}[U]} \rightarrow \mathbb{R}$ solve
+\begin{equation}
+    \begin{cases}
+        -\Delta_a^{\mathcal{G}}u_D + b^{\mathcal{G}}u_D = f^{\mathcal{G}} & \text{ in }\mathcal{V}[U] \\
+        u_D = u_C & \text{ on }\partial\mathcal{V}[U].
+    \end{cases}
+\end{equation}
+If the tiling is infinite we restrict to the case that $f \equiv 0$ (so that $u_C$ solves -$\Delta u_C + b u_C = 0$) and we define $u_D$ to be the function minimizing \begin{equation}\sum_{e \in \overline{\mathcal{E}[U]}}a(e)\nabla u(e)^2 + \sum_{v \in \overline{\mathcal{V}[U]}}b^{\mathcal{G}}(v)u(v)^2\end{equation} among all functions with $u = u_C$ on $\partial \mathcal{V}[U]$. Then there exists $C(M_f,M_b,M_{\overline{\delta}},M_{u_C},M_{\nabla u_C})$ such        
+\begin{equation}
+    \sup_{v \in \overline{\mathcal{V}[U]}}|u_D - u_C|(v) \leq C \varepsilon^{\frac{2}{3}(1 - \overline{\delta})}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $k > 0$ (to be chosen later) let \begin{equation}A_{k,\varepsilon} \coloneq k\varepsilon^{1 - \overline{\delta}}\sqrt{\mathrm{diam}(\widehat{U})\mathrm{Vol}_d(\widehat{U})(dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2M_b)}. \end{equation}
+Let $v \in \mathcal{V}[U]$ be a vertex such that \begin{equation}|u_D(v) - u_C(v) | > A_{k,\varepsilon}\end{equation}
+Thus we find that for $j \in \{1,2\}$, by \Cref{poinccolumns} and (\Cref{energyinfinitecase} or \Cref{energyfinitecase} depending on whether the tiling is infinite),
+\begin{equation}
+\begin{split}
+\mathrm{Vol}_{d-1}(\{x \in \pi_j(P_{\mathcal{V}[U]}): \max(|u_D - u_C|(v): v \in V_x) \geq A_{k,\varepsilon}) &\leq \frac{\mathrm{diam}(\widehat{U})\mathcal{D}(u_D - u_C, \overline{\mathcal{E}[U]})}{A_{k,\varepsilon}^2}
+\\ &\leq \frac{1}{k^2}
+\end{split}
+\end{equation}
+
+Thus there exists a rectangle $S$ containing $v$ such that $\mathrm{diam}(S) \leq 2\sqrt{2}k^{-2}$, only finitely many $P_v$ intersect $\partial S$ and
+\begin{equation}
+    \max_{w: P_w \cap \partial S \neq \emptyset}|u_D(w) - u_C(w)| \leq A_{k,\varepsilon}.
+\end{equation}
+Let $A = \{w \in \mathcal{V}[S \cap U]: P_w \cap \partial S = \emptyset\}$. By construction $v \in A$ and \begin{equation}\partial A \subseteq \{w \in \overline{\mathcal{V}[S \cap U]}: w \in \partial \mathcal{V}[U] \text{ or }P_w \cap \partial S \neq \emptyset\}.\end{equation} Thus, using \Cref{mainresult} we compute that
+\begin{equation}
+\begin{split}
+    |u_D(v) - u_C(v)| &\leq \sup_{w \in A}|u_D(w) - u_C(w)| \\ &\leq \sup_{w \in \partial A}|u_D(w) - u_C(w)| + C\mathrm{diam}(Q_{A})
+    \\& \leq A_{k,\varepsilon} + C(2\sqrt{2}k^{-2} + 2\varepsilon). 
+\end{split}
+\end{equation}
+Taking $k = \varepsilon^{-\frac{1}{3}(1 - \overline{\delta})}$ completes the proof. 
+    
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+\subsection{Shape Condition}
+We will need the following important energy estimate which is exactly Lemma 3.5 in \cite{bg-rw-sphere-packing}.
+\begin{lemma}\label{weightedenergyestimate}
+Let $\mathcal{G} = (\mathcal{V},\mathcal{E})$ be an orthogonal tiling graph and $A \subseteq \mathcal{V}$ be any subset of vertices. Then for any $f: B_1A\rightarrow \mathbb{R}$ and $\delta \geq \sup_{e \in \overline{E}[A]}\|e\|$ if we define $\mathcal{E}_{\delta} \coloneq \{e \in \overline{\mathcal{E}[A]}: |\nabla^{\mathcal{G}} f(e)| > \delta\}$ 
+then
+\begin{equation}d\sum_{e \in \mathcal{E}_{\delta}}\mathrm{Vol}_d(Q_e) \leq \mathcal{D}(f, \overline{\mathcal{E}[A]}). \end{equation}
+\end{lemma}
+\begin{theorem}\label{linftyshapecondition}
+Suppose $u_{C} \in C^{1,1-\overline{\delta}}(\mathcal{D})$ satisfies $-\Delta u_C + u_C \mu = \nu$ where $\mu$ is a measure and $\nu$ a signed measure such that $\mu,|\nu|$ satisfy the decay condition \eqref{decaycondition}. Suppose there exists $J, \alpha > 0$ such that for all $v \in \mathcal{V}[U]$,
+\begin{equation}
+\mathrm{diam}(Q_v) \leq J \mathrm{Vol}_d(Q_v)^{\alpha}. 
+\end{equation}
+If $\mathcal{G}$ is finite we let $u_D: \overline{\mathcal{V}[U]} \rightarrow \mathbb{R}$ solve
+\begin{equation}
+    \begin{cases}
+        -\Delta_a^{\mathcal{G}}u_D(v) + \mu(P_v)u_D = \nu(P_v) & \text{ in }\mathcal{V}[U] \\
+        u_D(v) = u_C(v) & \text{ on }\partial\mathcal{V}[U].
+    \end{cases}
+\end{equation}
+If $\mathcal{G}$ is infinite we restrict to the case that $\nu \equiv 0$ and take $u_D$ to be the function minimizing \begin{equation}\sum_{e \in \overline{\mathcal{E}[U]}}a(e)\nabla u(e)^2 + \sum_{v \in \overline{\mathcal{V}[U]}}\mu(P_v)u(v)^2\end{equation} among all functions with $u = u_C$ on $\partial \mathcal{V}[U]$.
+There exists $C(U,V,d,J,M_{\overline{\delta}}, M_{\nabla u_C}, \mu, \alpha,\overline{\delta})$ such that provided \begin{equation}\label{shapemeshcondition}\varepsilon < \min\left(\frac{1}{3},\frac{1}{4}d(\partial U,\partial V)\right),\quad (dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2)(3\varepsilon)^{2(1-\overline{\delta})}\leq \frac{d}{4}.\end{equation}
+we have the $L^{\infty}$ bound,
+\begin{equation}
+\sup_{v \in \overline{\mathcal{V}[U]}}|u_D(v) - u_C(v)| \leq C\varepsilon^{1 - \overline{\delta}}\log(\varepsilon^{-1}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The proof of this $L^{\infty}$ estimate will proceed in much the same way as Theorem 3.6 and 3.7 in \cite{bg-rw-sphere-packing}. In particular we use the same recursive scheme. In the first step we  recursively define a sequence of functions $u_i: \overline{\mathcal{V}[U]} \rightarrow \mathbb{R}$ so that $u_i$ agrees exactly with $u_C$ outside of some "bad" set $S_i$. We will then use these functions $u_i$ to bound $|u_D - u_C|$ outside of $S_i$. We then show that the volume of the bad set $S_i$ goes to zero as $i\rightarrow \infty$ allowing us to bound $|u_D - u_C|$ on all of $\mathcal{V}[U]$. 
+\newline
+\textit{Step 1: Setting Up the Recursive Scheme}
+\newline
+We define $u_0 \coloneq u_D$, $\delta_0 = \varepsilon$ and then inductively define (letting $T > 0$ to be taken large shortly),
+\begin{equation}\label{nidefinition}N_{i} \coloneq \{v: |u_i - u_C|(v) > T\delta_{i}^{1 - \overline{\delta}} \} \end{equation}\begin{equation} S_{i} \coloneq N_i\setminus \{v \in N_i: \exists w \sim v\text{ such that } w\notin N_i\text{ and }|\nabla(u_i - u_C)(v,w)| \leq \delta_i\} \end{equation} and \begin{equation}\delta_{i + 1} \coloneq \sup_{v \in S_i}\mathrm{diam}(Q_v)\leq 3\varepsilon\leq 1,\qquad \sup\emptyset\coloneq 0. \end{equation}
+In the case that the tiling is infinite we define \begin{equation}u_{i + 1} \text{ minimizes} \sum_{e \in \overline{\mathcal{E}}[U]}a(e)\nabla u(e)^2 + \sum_{v \in \mathcal{V}[U]}\mu(P_v)u(v)^2 \text{ among all functions with } u = u_C \text{ on }\overline{\mathcal{V}[U]}\setminus S_i.\end{equation} In the case that the tiling is finite let $u_{i + 1}$ solve 
+\begin{equation}
+\begin{cases}
+(-\Delta_{a}^{\mathcal{G}}u_{i + 1})(v) + \mu(P_v) u_{i + 1}(v) = \nu(P_v)  & \text{in }S_{i}\\
+u_{i + 1}(v) = u_C(v) & \text{on } \overline{\mathcal{V}[U]}\setminus S_i.
+\end{cases}
+\end{equation}
+Note that since $u_{i + 1} \equiv u_C$ outside of $S_{i}$, we find that $S_{i + 1} \subseteq N_{i + 1} \subseteq S_i$ for all $i$. 
+\newline
+\textit{Step 2: Bounding $|u_D - u_C|$ outside of $S_i$ Using the Maximum Principle}
+\newline
+We now claim that \begin{equation}\label{uibnd}
+    \sup_{v \in \overline{\mathcal{V}[U]}\setminus S_i}|(u_{i} - u_C)(v)| \leq \delta_i + T\delta_{i}^{1 - \overline{\delta}}.
+\end{equation}
+Let $v \in \overline{\mathcal{V}[U]}\setminus S_i$. If $v \notin N_i$ then $|(u_i - u_C)(v)| \leq T\delta_i^{1 - \overline{\delta}}$. If $v \in N_i\setminus S_i$ then there exists $w \sim v$ with $|\nabla (u_i - u_C)(v,w)| \leq \delta_i$ and $|(u_i - u_C)(w)| \leq T\delta_i^{1 - \overline{\delta}}$ (because $w\notin N_i$). Thus $|(u_i - u_C)(v)| \leq \delta_i + T\delta_{i}^{1 - \overline{\delta}}$, completing the proof of \eqref{uibnd}. 
+Now by the maximum principle we find that 
+\begin{equation}
+    \sup_{v \in \overline{\mathcal{V}[U]}}|(u_{i + 1} - u_i)(v)| = \sup_{v \in \overline{\mathcal{V}[U]}\setminus S_i}|(u_{i + 1} - u_i)(v)| = \sup_{v \in \overline{\mathcal{V}[U]}\setminus S_i}|(u_C - u_i)(v)| \leq \delta_{i} + T\delta_i^{1 - \overline{\delta}}.  
+\end{equation}
+Thus we find that for all $i \geq 0$, using the triangle inequality, 
+\begin{equation}\label{boundawaybad}
+\begin{split}
+    \sup_{v \in \overline{\mathcal{V}[U]}\setminus S_i}|(u_D - u_C)(v)| &\leq \sup_{v \in \overline{\mathcal{V}[U]}\setminus S_i}|(u_i - u_C)(v)| + \sum_{k = 0}^{i-1}\sup_{v \in \overline{\mathcal{V}[U]}}|(u_{k + 1} - u_k)(v)|
+\\ &\leq \sum_{k = 0}^{i}\left(\delta_k + T\delta_k^{1 - \overline{\delta}}\right)
+\\ &\leq \sum_{k = 0}^{i}(T + 1)\delta_{k}^{1 - \overline{\delta}}. 
+    \end{split}
+\end{equation}
+For $i \geq 0$ define \begin{equation}\mathcal{E}_{i} \coloneq \{\{v,w\} \in \mathcal{E}: v \in S_i, w \notin N_i\}.\end{equation} 
+By definition of $S_i$ we have that 
+\begin{equation}\label{lemmaapply}|\nabla(u_i - u_C)(v,w)| > \delta_i \text{ for all }\{v,w\} \in \mathcal{E}_{i}.\end{equation}
+\newline
+\textit{Step 3: Recursive Bound for $\mathrm{Vol}_d(Q_{S_i})$}
+\newline
+Define $A_i \coloneq \text{max}(\mathrm{Vol}_d(Q_{S_{i}}),\mu(P_{S_{i}}))$. We will bound $A_{i + 1}$ in terms of $A_i$ for $S_i\neq\emptyset$. We first bound $\mathrm{Vol}_d(Q_{S_{i + 1}})$ in terms of $A_i$. As in \Cref{poincuseful}, we define \begin{equation}D_{i} \coloneq \sup\{\mathrm{diam}\left(Q_L\right): L \text{ is a connected component of }S_i\}. \end{equation} 
+For $v \in S_i$ and an edge $w \sim v$, either $w \in N_i$ (in which case $Q_{v,w} \subseteq P_{N_i}$) or $w \notin N_i$ (in which case $\{v,w\} \in \mathcal{E}_{i}$). Thus, for all $i$,
+\begin{equation}\label{inclusion}
+\mathrm{Vol}_d(Q_{S_{i + 1}}) \leq \mathrm{Vol}_{d}(P_{N_{i + 1}}) + \sum_{e \in \mathcal{E}_{i +1}}\mathrm{Vol}_d(Q_e). 
+\end{equation}
+We will bound the two terms on the right hand side of \eqref{inclusion}. We first note that by \eqref{nidefinition}, Markov's Inequality, and \Cref{poincuseful},
+\begin{equation}\label{nibound}
+\begin{split}
+        \mathrm{Vol}_d(P_{N_{i + 1}}) &= \mathrm{Vol}_d(\{x \in P_{S_i}: |(u_{i + 1} - u_C)(x)| > T\delta_{i + 1}^{1 - \overline{\delta}}\}) \\ &\leq \frac{\|u_{i + 1} - u_c\|_{L^2(P_{S_i})}^2}{T^2\delta_{i + 1}^{2(1 - \overline{\delta})}} \\ &\leq \frac{D_i^2}{T^2\delta_{i + 1}^{2(1 - \overline{\delta})}}\mathcal{D}
+(u_{i + 1} - u_C, \overline{\mathcal{E}[S_i]}).\end{split}
+\end{equation}
+Using \eqref{lemmaapply} and \Cref{weightedenergyestimate} we bound the second term by
+\begin{equation}\label{edgebound}
+    \sum_{e \in \mathcal{E}_{i +1}}\mathrm{Vol}_d(Q_e) \leq \frac{\mathcal{D}(u_{i + 1} - u_C, \overline{\mathcal{E}[S_{i + 1}]})}{d} \leq \frac{\mathcal{D}(u_{i + 1} - u_C, \overline{\mathcal{E}[S_{i}]})}{d}. 
+\end{equation}
+
+
+Then plugging the bounds \eqref{nibound} and \eqref{edgebound} into \eqref{inclusion} and using the energy bound (\Cref{energyinfinitecase} or \Cref{energyfinitecase} depending on if the tiling is finite), we find that 
+\begin{equation}\begin{split}\label{previous1}
+\mathrm{Vol}_d(Q_{S_{i + 1}})&\leq \left(\frac{D_i^2}{T^2\delta_{i + 1}^{2(1 - \overline{\delta})}} + \frac{1}{d}\right)\mathcal{D}(u_{i + 1} - u_C, \overline{\mathcal{E}[S_i]})\\ &\leq \left(\frac{D_i^2}{T^2\delta_{i + 1}^{2(1 - \overline{\delta})}} + \frac{1}{d}\right)(dM_{\overline{\delta}}^2\delta_{i + 1}^{2(1 - \overline{\delta})} \mathrm{Vol}_d(Q_{S_i}) + M_{\nabla u_C}^2 \delta_{i + 1}^2 \mu(P_{S_i}))  
+\\ & \leq \left(\frac{D_i^2}{T^2\delta_{i + 1}^{2(1 - \overline{\delta})}} + \frac{1}{d}\right)\left(dM_{\overline{\delta}}^2  \delta_{i + 1}^{2(1 - \overline{\delta})} + M_{\nabla u_C}^2 \delta_{i + 1}^2\right)\max(\mathrm{Vol}_d(Q_{S_i}),\mu(P_{S_i}))
+\\ &\leq \left(\frac{(\mathrm{diam}(U) + 2)^2(dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2)}{T^2} + \frac{dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2}{d}\delta_{i + 1}^{2(1 - \overline{\delta})}\right)\max(\mathrm{Vol}_d(Q_{S_i}),\mu(P_{S_i}))
+\end{split}
+\end{equation}
+We similarly compute using \Cref{energyinfinitecase} (\Cref{energyfinitecase} if the tiling is finite) that 
+\begin{equation}\label{previous2}
+\begin{split}
+    \mu(P_{S_{i + 1}}) &\leq \mu(P_{N_{i + 1}}) \\ 
+    &\leq \frac{\|u_{i + 1} - u_C\|^2_{L^2(P_{S_{i}},\mu)}}{T^2 \delta_{i + 1}^{2(1 - \overline{\delta})}}
+    \\ &\leq \frac{dM_{\overline{\delta}}^2\delta_{i + 1}^{2(1 - \overline{\delta})}\mathrm{Vol}_d(Q_{S_i}) + M_{\nabla u_C}^2\delta_{i + 1}^2\mu(P_{S_i})}{T^2\delta_{i + 1}^{2(1 - \overline{\delta})}}
+    \\ & \leq \frac{dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2}{T^2}\max(\mathrm{Vol}_d(Q_{S_i}),\mu(P_{S_i}))
+    \end{split}
+\end{equation}
+Putting \eqref{previous1} and \eqref{previous2} together we see that
+\begin{equation}A_{i + 1}\leq \left(\frac{(\mathrm{diam}(U) + 2)^2(dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2)}{T^2} + \frac{dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2}{d}\delta_{i + 1}^{2(1 - \overline{\delta})}\right)A_i \end{equation}
+Thus, taking $T > 2(\mathrm{diam}(U) + 2)\sqrt{dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2}$ and using \eqref{shapemeshcondition}, we find that $A_{i + 1} \leq \frac{A_i}{2}$ for all $i \geq 0$ and hence \begin{equation}\label{exponentialvolumebd}\mathrm{Vol}_d(Q_{S_i}) \leq A_{i} \leq A_02^{-i} \leq \max( \mathrm{Vol}_d(V),\mu(V))2^{-i} \text{ for all }i.\end{equation}
+\newline
+\textit{Step 4: $L^{\infty}$ Bound for $|u_D - u_C|$ Using Shape Condition}
+\newline
+Using \eqref{exponentialvolumebd} we find that for all $i \geq 0$,
+\begin{equation}\delta_{i + 1} = \sup_{v \in S_i}\mathrm{diam}(Q_v) \leq J\sup_{v \in S_i}\mathrm{Vol}_d(Q_v)^{\alpha}\leq J\mathrm{Vol}_d(Q_{S_i})^{\alpha} \leq J \max(\mathrm{Vol}_d(V),\mu(V))^{\alpha}2^{-i\alpha}.  \end{equation}
+ Since $\delta_{i + 1} \leq 3\varepsilon \wedge J\max( \mathrm{Vol}_d(V),\mu(V))^{\alpha}2^{-i\alpha}$, we find that for all integers $r \geq 1$,
+\begin{equation}\begin{split}\sum_{k = 0}^{\infty}\delta_k^{1 - \overline{\delta}} &\leq 3\sum_{k = 0}^{r - 1}\varepsilon^{1 - \overline{\delta}} + C\sum_{k = r}^{\infty}2^{-k\alpha(1 - \overline{\delta})} \\ &\leq C_0\left(r\varepsilon^{1 - \overline{\delta}} + 2^{-r\alpha(1 - \overline{\delta})}\right).
+\end{split}\end{equation}
+Thus taking $r = \lceil\frac{1}{\alpha}\log_2(\varepsilon^{-1})\rceil$, we find that \begin{equation}\label{geometricbound}\begin{split}\sum_{k = 0}^{\infty}(T + 1)\delta_k^{1 - \overline{\delta}} &\leq C_1\varepsilon^{1 - \overline{\delta}}\log(\varepsilon^{-1}) + C_2\varepsilon^{1 - \overline{\delta}} \\ &\leq C_3\varepsilon^{1 - \overline{\delta}}\log(\varepsilon^{-1}).\end{split}\end{equation}  Now by the volume decay result \eqref{exponentialvolumebd}, we know that for all $v \in \overline{\mathcal{V}[U]}$, $v\notin S_i$ for all large enough $i$. Thus, combining \eqref{boundawaybad} with \eqref{geometricbound} we get the $L^{\infty}$ bound.  
+\begin{equation}\sup_{v \in \overline{\mathcal{V}[U]}}|(u_D - u_C)(v)| \leq C_3 \varepsilon^{1 - \overline{\delta}}\log(\varepsilon^{-1}).   \end{equation}
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Volume Condition}
+The goal of this section is to prove the following theorem.
+\begin{theorem}\label{volumetilings}
+Let $\mathcal{G}_n = \left(\mathcal{V}_n,\mathcal{E}_n\right)$ be a sequence of tilings covering $\mathcal{D}$ with mesh size $\varepsilon_n \coloneq \sup_{v \in \overline{\mathcal{V}_n[U]}}\mathrm{diam}(P_v) $ and minimum volume $m_n \coloneq \min_{v \in \overline{\mathcal{V}_n[U]}}\mathrm{Vol}_d(P_v)$. Suppose that $\lim_{n\rightarrow \infty}\varepsilon_n = 0$ and there exists $0 < \alpha < 1$ such that \begin{equation}\label{volcond}\lim_{n\rightarrow \infty}\varepsilon_n^{\alpha}\log(m_n^{-1}) = 0.\end{equation} 
+Suppose $u_C \in C^1(\mathcal{D})$ solves -$\Delta u_C + bu_C = f$ for some $b,f \in L^{\infty}(\mathcal{D})$ with $b \geq 0$. For each $n \geq 1$ let $u^n_D$ solve
+\begin{equation}
+\begin{cases}
+-\Delta_{a}^{\mathcal{G}_n}u^n_D + b^{\mathcal{G}_n}u^n_D = f^{\mathcal{G}_n} &\text{ in }\mathcal{V}_n[U] \\
+u^n_D = u_C &\text{ on }\partial \mathcal{V}_n[U].
+\end{cases}
+\end{equation}
+Then $\lim_{n\rightarrow \infty}\sup_{v \in \overline{\mathcal{V}_n[U]}}|(u^n_D - u_C)(v)| = 0$
+
+\end{theorem}
+The bulk of the proof is in the following result. 
+
+
+\begin{theorem}\label{volumecondition}
+Suppose $u_C \in C^{1,1-\overline{\delta}}(\mathcal{D})$ solves $-\Delta u_C + bu_c = f$ for some $b,f \in L^{\infty}(\mathcal{D})$ with $b \geq 0$ and that the orthogonal tiling graph $\mathcal{G}$ is finite with mesh size
+\begin{equation}\varepsilon  < \min\left(1, \frac{1}{2}d(\partial U, \partial \mathcal{V}), \left(\frac{d}{4(dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2)}\right)^{\frac{1}{2(1 - \overline{\delta})}}\right).\end{equation}
+ Let $u_D: \overline{\mathcal{V}[U]} \rightarrow \mathbb{R}$ solve
+\begin{equation}
+    \begin{cases}
+        -\Delta_a^{\mathcal{G}}u_D + b^{\mathcal{G}}u_D = f^{\mathcal{G}} & \text{ in }\mathcal{V}[U] \\
+        u_D = u_C & \text{ on }\partial\mathcal{V}[U].
+    \end{cases}
+\end{equation}
+For any $K \geq 1$ define \begin{equation}\mathcal{A}_{K} \coloneq \{v \in \overline{\mathcal{V}[U]}: \mathrm{Vol}_d(P_v) < \varepsilon^{K}\} \text{ and }R_{K} \coloneq \sup\bigg\{\mathrm{diam}\left(Q_L\right): L \text{ a connected component of }\mathcal{A}_K\bigg\}. \end{equation}
+There exist constants $C_i(M_f,M_b,M_{u_C},M_{\nabla u_C},M_{\overline{\delta}},U)$ for $i \in \{1,2\}$ such that for all $K \geq 1$, 
+\begin{equation}\label{volumeconvergence}\sup_{v \in \overline{\mathcal{V}[U]}}|(u_D - u_C)(v)| \leq C_1K\varepsilon^{1 - \overline{\delta}}\log(\varepsilon^{-1}) + C_2R_{K} \end{equation}
+\end{theorem}
+\begin{remark}
+Note that if $K$ is chosen large enough so that $\mathcal{A}_K$ is empty then second term in \eqref{volumeconvergence} is zero. 
+\end{remark}
+
+\begin{proof}[Proof of \Cref{volumecondition}]
+We use a similar iterative scheme to the proof of \Cref{linftyshapecondition}. Fix some $T > 0$ which will later be taken to be large. Let $u_0 \coloneq u_D$. For $i \geq 0$ define
+\begin{equation}N_i \coloneq \{v \in \overline{\mathcal{V}[U]}: |u_i - u_C| > T\varepsilon^{1 - \overline{\delta}} \}, \end{equation}
+\begin{equation}S_i \coloneq N_i\setminus\{v \in N_i: \exists w \in \partial N_{i} \text{ with } |\nabla(u_i - u_C)(v,w)| \leq 2\varepsilon\} \end{equation}
+and let $u_{i + 1}$ solve
+\begin{equation}
+\begin{cases}
+-\Delta_{a}^{\mathcal{G}}u_{i + 1} + b^{\mathcal{G}} u_{i + 1} = f^{\mathcal{G}}  & \text{in }S_{i}\\
+u_{i + 1} = u_C & \text{on } \overline{\mathcal{V}[U]}\setminus S_i.
+\end{cases}
+\end{equation}
+In exactly the same manner as the proof of \Cref{linftyshapecondition}, we find that
+\begin{equation}
+    \sup_{v \in \overline{\mathcal{V}[U]}\setminus S_i}|(u_D - u_C)(v)| \leq (i + 1)(T + 2)\varepsilon^{1 - \overline{\delta}}
+\end{equation}
+For $i \geq 0$ define \begin{equation}\label{definitions}D_i  \coloneq \sup\bigg\{\mathrm{diam}\left(Q_L\right): L \text{ a connected component of }S_i \bigg\}.\end{equation}
+ Then, by \Cref{mainresult}, there exists a constant $C_2$ depending on the parameters outlined in the theorem statement such that 
+\begin{equation}\label{applyprop}\sup_{v \in \overline{\mathcal{V}[U]}}|u_D(v) - u_C(v)| \leq (i + 1)(T + 2)\varepsilon^{1 - \overline{\delta}} + C_2D_i\end{equation}
+We will show that for any fixed $K$, $D_i$ is bounded above by $R_K$ for all large enough $i$. 
+
+If we take $T > 2(\mathrm{diam}(U) + 2)\sqrt{dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2}$ and using that $\varepsilon < \left(\frac{d}{4(dM_{\overline{\delta}}^2 + M_{\nabla u_C}^2)}\right)^{\frac{1}{2(1 - \overline{\delta})}}$
+
+we find that \begin{equation}\max\left(\mathrm{Vol}_{d}(Q_{S_{i + 1}}),\int_{P_{S_{i + 1}}}b(x)dx\right) \leq \frac{\max\left(\mathrm{Vol}_{d}(Q_{S_{i}}),\int_{P_{S_{i}}}b(x)dx\right)}{2}\end{equation} for all $i$. Thus $\mathrm{Vol}_d(Q_{S_i}) \leq \max(M_b,1)\mathrm{Vol}_d(V)2^{-i}$ for all $i$. Defining \begin{equation}i_{K} \coloneq \lceil K\log_2(\varepsilon^{-1}) + \log_2(\max(1,M_b)\mathrm{Vol}_d(V)) + 1\rceil\end{equation} we find that $\mathrm{Vol}_{d}(Q_{S_{i_K}}) < \varepsilon^{K}$ and hence $S_{i_K} \subseteq \mathcal{A}_{K}$. Therefore $D_{i_K} \leq R_K$. Plugging this bound into \eqref{applyprop}, we find that
+\begin{equation}\sup_{v \in \mathcal{V}[U]}|u_D(v) - u_C(v)| \leq (i_K + 1)(T + 2)\varepsilon^{1 - \overline{\delta}} + C_2R_K \leq C_1 K \varepsilon^{1 - \overline{\delta}}\log(\varepsilon^{-1}) + C_2R_K .  \end{equation}
+
+\end{proof}
+
+
+
+\begin{proof}[Proof of \Cref{volumetilings}]
+By hypothesis $-\Delta u_C = f - bu_C$. Then because $f,b \in L^{\infty}(\mathcal{D})$ and $u_C$ is $C^1$, $f - bu_C$ is locally bounded. Thus, by \Cref{potentialregularity}, we know that for all $\overline{\delta} > 0$, $u \in C^{1,1-\overline{\delta}}_{\text{loc}}(U)$. Take $\overline{\delta} = 1 - \alpha$. Let $K_n \coloneq \log_{\varepsilon_n}(m_n) + 1$ so that $\varepsilon_n^{K_n} < m_n$. Then by \Cref{volumecondition}, there exists a constant $C$ depending on the parameters outlined in the theorem statement such that for all $n$,
+\begin{equation}\label{realworkbound}\sup_{v \in \overline{\mathcal{V}_n[U]}}|(u^n_D - u_C)(v)| \leq CK_n\varepsilon_n^{1 - \overline{\delta}}\log(\varepsilon_n^{-1})\end{equation}
+By \eqref{volcond} we know that
+\begin{equation}
+    0 = \lim_{n\rightarrow \infty}\varepsilon_n^{\alpha}\log(m_n^{-1}) = \lim_{n\rightarrow \infty}\varepsilon_n^{1 - \overline{\delta}}\log(m_n^{-1}). 
+\end{equation}
+Thus\begin{equation}\label{weirdlogthing}\begin{split}0 &=  \lim_{n\rightarrow \infty}\varepsilon_n^{1 - \overline{\delta}}\log(m_n^{-1}) \\ &= \lim_{n\rightarrow \infty}\varepsilon_n^{1 - \overline{\delta}}\log(\varepsilon_n^{-1})\frac{\log(m_n)}{\log(\varepsilon_n)} \\ &= \lim_{n\rightarrow \infty}(K_n - 1)\varepsilon_n^{1 - \overline{\delta}}\log(\varepsilon_n^{-1}) \\ &= \lim_{n\rightarrow \infty}K_n\varepsilon_n^{1 - \overline{\delta}}\log(\varepsilon_n^{-1})\end{split}\end{equation}
+Combining \eqref{realworkbound} with \eqref{weirdlogthing} completes the proof. 
+
+\end{proof}

@@ -1,0 +1,159 @@
+\section{Convergence of Continuous-Time Parameterized Walk to Brownian Motion}
+As before we fix bounded domains $U \Subset \mathcal{D}$ with $U$ Lipschitz. We also fix an admissible measure $\mu$ on $\mathcal{D}$ and a sequence of tiling graphs $\{(\mathcal{V}_n,\mathcal{E}_n)\}_{n \geq 1}$ covering $\mathcal{D}$ with zero perimeter at $\infty$ for all $n$ and mesh size going to zero. We also assume that the tuple $(\mu, \{(\mathcal{V}_n,\mathcal{E}_n)\}_{n \geq 1}) $ satisfies one of the conditions layed out in \Cref{finiteuniformconvergence} or \Cref{infiniteuniformconvergence}. For $z \in \mathcal{D}$ we let $(X_t^{n,z})_{t \geq 0}$ denote the random walk reflected off of $\infty$ on $\mathcal{V}_n$ started from $z^n$ and $(X_t^{z})_{t \geq 0}$ the time change of a Brownian motion by $\mu$ [MAYBE 2 OR 1/2] started at $z$. Let $\mu^{n,z}$ denote the law of $X^{n,z}$ and $\mu^{z}$ the law of $X^{z}$. 
+
+We use a similar coupling argument as in \cite{bg-rw-sphere-packing}. The idea of the proof is quite simple. We are going to repeatedly apply \Cref{levyconvergence} along a sequence of small balls which follows the path of the random walk.  This will allow us to couple the parameterized random walk with $(X_t)_{t \geq 0}$ in such a way that the uniform distance between the two is small with high probability. 
+
+\begin{theorem}\label{couplingofwalks}
+There exists a family of couplings $\{(Y^{n,z},\widehat{Y}^{n,z})\}_{n \geq 1, z \in U}$ such that $Y^{n,z}$ has law $\mu_z^n$, $\widehat{Y}^{n,z}$ has law $\mu^{z}$ and for all $\epsilon > 0$,
+\begin{equation}\label{resulttoshow}
+\lim_{n\rightarrow \infty}\sup_{z \in U}\pr\bigg[\sup_{\substack{t \geq 0 \\ Y_t^{n,z} \neq \infty}}|Y_{t \wedge \tau^n}^{n,z} - \widehat{Y}^{n,z}_{t \wedge \tau}| > \epsilon\bigg] = 0.
+\end{equation}
+\end{theorem}
+
+
+We need the following three elementary lemmas.
+\begin{lemma}\label{differentworlds}
+    Let $f: [0,A] \rightarrow \mathbb{R}^{d}$ and $g: [0,B] \rightarrow \mathbb{R}^{d}$ be functions and suppose we have $0 = t \leq \ldots \leq t_{n + 1} = A$ and $0 = s_0 \leq \ldots \leq s_{n + 1} = B$ such that \begin{equation}\label{goodspacing}
+        \max\{|s_i - t_i|: 0 \leq i \leq n + 1 \} \leq \frac{1}{2}\min\left(|t_i - t_{i + 1}|: 0 \leq i \leq n\right).
+    \end{equation}
+    Then 
+    \begin{equation}\label{fgbound}
+    \begin{split}
+        \sup_{0 \leq t \leq t_n}|f(t) - g(t)| &\leq \sup(|f(t) - f(t_i)|: 0 \leq i \leq n - 1, t_i \leq t \leq t_{i + 1})
+        \\ &+ \max(|f(t_i) - g(s_i)|: 0 \leq i \leq n)
+        \\ &+ 2\sup(|g(t) - g(s)|: 0 \leq i \leq n, s_i \leq s,t \leq s_{i + 1}).
+    \end{split}       
+    \end{equation}
+\end{lemma}
+\begin{proof}
+First note by \eqref{goodspacing} that for all $1 \leq i \leq n$,
+\begin{equation}\label{goodspacingconsequence}
+    s_{i - 1} \leq t_i \leq s_{i + 1}.
+\end{equation}
+Now suppose that $t_{i} \leq t \leq t_{i + 1}$ for some $0 \leq i \leq {n - 1}$. Then by the triangle inequality
+\begin{equation}
+    |f(t) - g(t)| \leq |f(t) - f(t_i)| + |f(t_i) -g(s_i)| + |g(s_i) - g(t)|.
+\end{equation}
+Now by \eqref{goodspacingconsequence}, we have either $s_{i-1} \leq t \leq s_i$, $s_i \leq t \leq s_{i + 1}$ or $s_{i + 1} \leq t \leq s_{i + 2}$. In the first two cases \eqref{fgbound} is clear. In the third case \eqref{fgbound} follows from the triangle inequality.
+\end{proof}
+\begin{lemma}\label{stoppedbound}
+    Let $f,g: [0,T] \rightarrow \mathbb{R}^{d}$ be two functions and let $c \leq a,b \leq T$. Then
+    \begin{equation}
+        \sup_{0 \leq t \leq T}|f(t \wedge a) - g(t \wedge b)| \leq \sup_{0 \leq t \leq T}|f(t) - g(t)| + \sup_{c \leq s,t \leq T}|f(s) - f(t)|
+    \end{equation}
+\end{lemma}
+\begin{lemma}\label{brownianuniformbound}
+For $\delta > 0$ let $\sigma^{\delta} = \inf\{t \geq 0: d(B_t,\partial U) \leq \delta\}$ and $S^{\delta}= \inf\{t \geq 0: B_t \notin B_\delta(U)\}$. Then for any $\varepsilon > 0$,
+\begin{equation}
+    \lim_{\delta \rightarrow 0}\sup_{x \in U}\pr_x[\sup\{|B_t - B_s|: \sigma^{\delta} \leq t,s \leq S^{\delta} \} > \varepsilon] = 0.
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}[Proof of \Cref{couplingofwalks}]
+We will show that there exists $C,D > 0$ such that for all  $\varepsilon > 0$ we can find a family of couplings such that,
+\begin{equation}
+    \limsup_{n\rightarrow \infty}\sup_{z \in U}\pr\bigg[\sup_{\substack{t \geq 0 \\ X_{t\wedge \tau^n}^{n,z} \neq \infty}}|Y_{t \wedge \tau^n}^{n,z}  - \widehat{Y}^{n,z}_{t\wedge \tau}| \geq C\varepsilon\bigg] \leq D\varepsilon.
+\end{equation}
+A diagonal argument then completes the proof. 
+
+
+We fix $\delta > 0$ and refer to $\delta \mathbb{Z}^{d}$ as the set of grid points. For $z \in \mathbb{R}^{d}$ let $g_{z}^{\delta}$ denote the grid point closest to $z$ (ties broken lexicographically). For each $z \in B_{3\sqrt{d}\delta}(U)$ let \begin{equation}\tau_{\delta}^{n,z} = \inf \{t \geq 0: X_t^{n,z} \notin B_{\sqrt{d}\delta}(g_z^{\delta}) \cup \{\infty\}\} \text{ and }\tau_{\delta}^{z} = \inf\{t \geq 0: X_t^{z} \notin B_{\sqrt{d}\delta}(g_z^{\delta}) \}.\end{equation}
+
+Applying \Cref{Joint Convergence}, there exists some sequence $d^{\delta}_n \rightarrow 0$ such that if $S_{\delta}^{z,n} \coloneq d_n^{\delta}\lceil \frac{\tau_{\delta}^{z,n}}{d_n^{\delta}}\rceil$, $\nu^{n,z,\delta}$ denotes the law of $(X^{n,z}_{S^{n,z}_{\delta}},S^{n,z}_{\delta})$ and $\nu^{z,\delta}$ denotes the law of $(X^z_{\tau_{\delta}^z},\tau_{\delta}^{z})$ then
+\begin{equation}\label{applicationconvergence}
+    \lim_{n\rightarrow \infty}\sup_{z \in U}d^{\mathrm{Pr}}(\nu^{n,z,\delta},\nu^{z,\delta}) = 0.
+\end{equation}
+and
+\begin{equation}\label{nobigjumps}
+    \lim_{n\rightarrow \infty}\sup_{z \in U}\pr\bigg[\sup_{\substack{S_{\delta}^{z,n} - d_n^{\delta} \leq t \leq S_{\delta}^{z,n}}\\ X_t^{n,z} \neq \infty}|X_t^{n,z} - X^{n,z}_{S_{\delta}^{z,n} - d_n^{\delta}}| > (d_n^{\delta})^{\frac{1}{4}}\bigg] = 0.
+\end{equation}
+\
+\newline
+\textit{Step 1: Coupling Walks Along a Sequence of Small Balls}
+
+We will iteratively define a sequence of grid points $\omega_{k}^{\delta, z, n}$ and stopping times $T^{\delta, z, n}_{k}$ for $(X_t^{n,z})_{t \geq 0}$. Let $\omega_{0}^{\delta, z, n}$ denote the nearest grid point to $z$ and $T_0^{\delta, z, n} = 0$. Then for $k \geq 1$ let
+ \begin{equation}T^{\delta, z, n}_{k} = d_n^{\delta}\bigg\lceil\frac{\inf\{r \geq T^{\delta, z, n}_{k-1}: X^{n,z}_{r} \notin B_{\sqrt{d}\delta}(\omega_{k - 1}^{\delta, z, n}) \cup \{\infty\}\}}{d_n^{\delta}}\bigg\rceil \end{equation}
+and $\omega_{k}^{\delta, z, n}$ be the nearest grid point to $X^{n,z}_{T^{\delta, z, n}_{k}}$. Let $K^{\delta, z, n} = \inf\{k \geq 0: \omega_{k}^{\delta,z,n}\notin B_{\sqrt{d}\delta}(U)\}$. 
+
+We similarly define a sequence of stopping times $T_k^{\delta,z}$ and grid points $\omega_k^{\delta, z}$ for $(X_t^z)_{t \geq 0}$. Let $\omega_{0}^{\delta, z} = \omega_{0}^{\delta, z, n}$ and $T_{0}^{\delta, z} = 0$. Then for $k \geq 1$ let
+ \begin{equation}T^{\delta, z}_{k} = \inf\{t \geq T^{\delta, z}_{k-1}: X_{t}^z \in \partial B_{\sqrt{d}\delta}(\omega_{k-1}^{\delta, z})\} \end{equation}
+and $\omega_{k}^{\delta, z}$ be the nearest grid point to $B^z_{T_k^{\delta,z}}$. Let $K^{\delta, z} = \min\{k \geq 0: \omega_{k}^{\delta, z} \notin B_{\sqrt{d}\delta}(U)\}$.
+By \Cref{applicationconvergence} and \Cref{markovchainconvergence},
+\begin{equation}\label{stringconverge}\lim_{n\rightarrow \infty}\sup_{z \in U}\text{d}^{\text{Pr}}\left(\left(X^n_{T_k^{\delta, z, n}},  T_k^{\delta, z, n}\right)_{k \in [0,K^{\delta, z, n}] \cap \mathbb{N}}, \left(B^z_{T_k^{\delta, z}}, T_{k}^{\delta, z}\right)_{k \in [0,K^{\delta, z}] \cap \mathbb{N}}\right) = 0. \end{equation}
+\
+\newline
+\textit{Step 2: Continuous Time Walk Doesn't Make Big Jumps}
+
+Now note that if the closest grid point to some point $z$ is $g$ then $B_{\frac{\sqrt{d}}{2}\delta}(z) \subseteq B_{\sqrt{d}\delta}(g)$. Thus by \Cref{timechangespeed} we see that 
+\begin{equation}\label{smalltime}
+    \lim_{r\rightarrow 0}\sup_{z \in U}\pr[T_{1}^{\delta,z} > r] = 0.
+\end{equation}
+It is not hard to show (but tedious so we avoid it here) that \begin{equation}\label{leaveeventually}\sup_{z \in U}\E_{z}[K^{\delta, z}] < \infty.\end{equation}  
+By \eqref{smalltime}, \eqref{leaveeventually} and Strong Markov property of Brownian motion we find using a union bound, that there exists $r > 0$ sufficiently small so that
+\begin{equation}\label{microscope}\inf_{z \in U}\pr\bigg[|T_k^{\delta, z} - T_{k+ 1}^{\delta, z}| \leq r\text{ for some } 0 \leq k \leq K^{\delta,z} - 1\bigg] \leq \delta. \end{equation}
+\textit{Step 3: Bounding Uniform Distance Between Stopping Times}
+
+By \eqref{stringconverge} for all $z \in U$ there exists a coupling of $((X^{n,z}), X^z)$ such that with probability at least $1- \delta$, \begin{equation}\label{coupling}K^{\delta, z} = K^{\delta, z, n} \text{ and }\sup_{0 \leq k \leq K^{\delta, z}}\bigg|\left(X^n_{T_k^{\delta, z, n}},  T_k^{\delta,z,n}\right) -  \left(B^z_{T_k^{\delta, z}}, T_{k}^{\delta, z}\right)\bigg| \leq \min\left(\frac{r}{2}, \delta\right).\end{equation}
+We fix such couplings throughout the rest of the proof. 
+It is clear that for all $z$, almost surely
+\begin{equation}\label{inbound1}
+    \sup\{|X^z_t - X_z^s|: T_{k}^{\delta, z} \leq s,t \leq T_{k + 1}^{\delta, z}\} \leq 2\sqrt{d}\delta \text{ for all }0 \leq k \leq K^{\delta,z} - 1.
+\end{equation}
+Define the random variables
+\begin{equation}
+    X_{k}^{n,z} = \sup\{|X_t^{n,z} - X_{s}^{n,z}|: T_{k}^{\delta, z, n} \leq s,t \leq T_{k + 1}^{\delta, z, n} ,X_s^{z,n} \neq \infty, X_t^{z,n} \neq \infty\}.
+\end{equation}
+By \eqref{nobigjumps}, using [TIGHTNESS OF KDELTAZN] and a union bound we find that 
+\begin{equation}\label{inbound2}\lim_{n\rightarrow \infty}\sup_{z \in U}\pr\bigg[\max\{X_k^{n,z}: 0 \leq k \leq K^{\delta, z,n} - 1\} > 2\sqrt{d}\delta + \varepsilon\bigg] = 0. \end{equation}
+
+
+Define
+\begin{equation}
+    M^{\delta, z} = \min\{|T_k^{\delta, z} - T_{k + 1}^{\delta, z}|: 0 \leq k \leq K^{\delta, z} - 1 \}
+    \end{equation}
+and
+\begin{equation}
+    m^{\delta, z,n} = \max\{|T_k^{\delta, z,n} - T_{k + 1}^{\delta, z,n}|: 0 \leq k \leq K^{\delta, z,n} - 1 \}.
+\end{equation}
+Then by \eqref{microscope} and \eqref{coupling} we see that for all large enough $n$,
+\begin{equation}\label{timingbound}
+    \inf_{z \in U}\pr\bigg[m^{\delta,z,n} \leq \frac{1}{2}M^{\delta, z} \text{ and }K^{\delta,z} = K^{\delta,z,n}\bigg] \geq 1 - 2\varepsilon.
+\end{equation}
+
+By \eqref{timingbound} we can apply \Cref{differentworlds} using
+ \eqref{coupling}, \eqref{inbound1} and \eqref{inbound2}
+to find that
+\begin{equation}\label{boundpart1} \lim_{n\rightarrow \infty}\sup_{z \in U}\pr\bigg[\sup_{\substack{0 \leq t \leq T^{\delta, z}_{K^{\delta, z} - 1}\\ X_t^{n,z} \neq \infty}}|X^{n,z}_t - X_t| > 2\sqrt{d}\delta + \varepsilon + (2\sqrt{d}\delta + \varepsilon) \bigg] \leq 2\varepsilon \end{equation}
+\textit{Step 4: Dealing with Boundary Behavior}
+
+The only issue left to resolve is to ensure that the stopped walks $X_{t \wedge \tau^n}^{n,z}$ and $X_{t \wedge \tau}$ are also uniformly close. Let $R^{\delta, z} = \inf\{t \geq 0: d(X_t^z,\partial U) \leq \delta\}. $
+Then as $U$ is Lipschitz, \begin{equation}\lim_{\delta \rightarrow 0}\sup_{z \in U}\pr\bigg[\sup_{R^{\delta, z} \leq s,t \leq T^{\delta, z}_{K^{\delta,z} - 1}}|X_{s} - X_t| >  \varepsilon\bigg] = 0. \end{equation}
+Also, by definition $R^{\delta, z} \leq \tau^{z} \leq T^{\delta,z}_{K^{\delta,z} - 1}$ and
+\begin{equation}
+    \lim_{n\rightarrow \infty}\inf_{z \in U}\pr[R^{\delta, z} \leq \tau^{n,z} \leq T^{\delta,z}_{K^{\delta, z} - 1}] = 1.
+\end{equation}
+Thus by \Cref{stoppedbound}, for all $n,z$
+\begin{equation}
+\begin{split}
+    &\pr\bigg[\sup\{|X_{t \wedge \tau^{n,z}}^{n,z} - X_{t \wedge \tau^z}^{z}|: X^{n,z}_{t \wedge \tau^z} \neq \infty\} > 4\sqrt{d}\delta + 3\varepsilon\bigg] \\ &\leq \pr\bigg[\sup_{\substack{0 \leq t \leq T^{\delta, z}_{K^{\delta, z} - 1}\\ X_t^{n,z} \neq \infty}}|X^{n,z}_t - X_t| > 4\sqrt{\delta} + 2\varepsilon\bigg] 
+    \\ &+ \pr\bigg[\sup_{R^{\delta, z} \leq s,t \leq T^{\delta, z}_{K^{\delta,z} - 1}}|X_{s} - X_t| >  \varepsilon\bigg]
+    \\ &+ (1 - \pr[R^{\delta, z} \leq \tau^{n,z} \leq T^{\delta,z}_{K^{\delta, z} - 1}])
+\end{split}
+\end{equation}
+Thus
+\begin{equation}
+    \lim_{n\rightarrow \infty}\sup_{z \in U}\pr\bigg[\sup\{|X_{t \wedge \tau^{n,z}}^{n,z} - X_{t \wedge \tau^z}^{z}|: X^{n,z}_{t \wedge \tau^z} \neq \infty\} > 4\sqrt{d}\delta + 3\varepsilon\bigg] \leq 2\varepsilon + f(\varepsilon,\delta)
+\end{equation}
+where for any fixed $\varepsilon > 0$, $\lim_{\delta \rightarrow 0}f(\varepsilon,\delta) = 0$. Since $\delta > 0$ was arbitrary so we can take $0< \delta \leq \varepsilon$ sufficiently small so that $f(\varepsilon,\delta) \leq \varepsilon$ and then find a collection of couplings such that
+\begin{equation}
+    \lim_{n\rightarrow \infty}\sup_{z \in U}\pr\bigg[\sup\{|X_{t \wedge \tau^{n,z}}^{n,z} - X_{t \wedge \tau^z}^{z}|: X^{n,z}_{t \wedge \tau^z} \neq \infty\} > (4\sqrt{d} + 3)\varepsilon \bigg] \leq 3\varepsilon.
+\end{equation}
+
+
+\end{proof}
+
+
+\begin{remark}
+We note that if for all large enough $n$ the set of singular points of the tiling is totally disconnected, then to each infinite time of the random walk we can associate it a real number. When we do this (if we linearly interpolate rather than have the discrete time walks $X^n$ jump between states), we find that $X^n_{t \wedge \tau^n}$ can be genuinely made into a $C([0,\infty),\mathbb{R}^d)$ valued random variable for each $n$ and hence we can turn the convergence in \Cref{???} into uniform convergence in the L\'{e}vy-Prokhorov Metric.
+\end{remark}

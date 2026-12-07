@@ -1,0 +1,208 @@
+\section{Introduction}
+
+\subsection{Background and Related Work}
+
+
+\subsection{Background on Orthogonal Tiling Graphs}
+To state the main results we introduce some basic facts about orthogonal tilings. We first recall the definition of an orthogonal tiling graph. For $d \geq 2$, consider a collection of closed, convex polytopes $\{P_v\}$ in $\mathbb{R}^{d}$ with disjoint interiors and associate to each polytope $P_v$ some vertex $v$ in its interior. Let $\mathcal{V}$ be the set of vertices. If $P_v, P_w$ meet at a $(d-1)$-dimensional facet (ie. $H^{d-1}(P_v \cap p_w) > 0$) we say that $v,w$ are connected by an edge and let $\mathcal{E}$ be the set of edges. The collection $(\mathcal{V},\mathcal{E})$ is a tiling graph. An orthogonal tiling graph is a tiling graph which is locally finite as a graph and such that for all $\{v,w\} \in \mathcal{E}$, $v-w$ is orthogonal to the hyperplane which contains $P_v \cap P_w$. 
+
+We now begin to define the notation we need to state our main theorems. We use almost identical notation to \cite{bg-rw-sphere-packing}. For an edge $e = \{v,w\} \in \mathcal{E}$ we define  
+\begin{equation}H_{e} \coloneq P_v \cap P_w,\ \ Q_{e} \coloneq Q_{v,w} \coloneq \mathrm{Conv}(v, P_v \cap P_w) \cup \mathrm{Conv}(w, P_v \cap P_w) \text{ and }\|e\| = \|v-w\|.\end{equation}
+For vertices $v,w \in \mathcal{V}$ we write $v\sim w$ if $\{v,w\} \in \mathcal{E}$ and we define 
+\begin{equation}
+Q_{v} \coloneq P_v \cup \bigcup_{w\sim v}Q_{v,w}.   \end{equation}
+For any collection of vertices $A \subseteq \mathcal{V}$ we define
+\begin{equation}\mathcal{E}[A] \coloneq \{\{v,w\} \in \mathcal{E}: v,w \in A\},\ \ \overline{\mathcal{E}[A]} \coloneq \{\{v,w\} \in \mathcal{E}: \text{ at least one of }v,w \in A \}\end{equation}
+\begin{equation}Q_{A} \coloneq \bigcup_{v \in A}Q_v,\ P_A \coloneq \bigcup_{v \in A}P_v,\end{equation}
+\begin{equation}B_1A \coloneq A \cup \{w \in \mathcal{V}: \exists v\in A, \{v,w\} \in \mathcal{E} \},\ \text{ and } \partial A = B_1A\setminus A
+.\end{equation} 
+
+Additionally, for an open set $U \subseteq \mathbb{R}^{d}$ we define
+\begin{equation}\mathcal{V}[U] \coloneq \{v \in \mathcal{V}: P_v \cap U \neq \emptyset\}\footnote{This definition is slightly different from the definition of $\mathcal{V}[U]$ given in \cite{bg-rw-sphere-packing}. We define it this way to ensure that the graph $(\mathcal{V}[U],\mathcal{E}[U])$ is connected. Our definition of $\dot{\mathcal{V}}[U] $ corresponds to the definition of $\mathcal{V}[U]$ in \cite{bg-rw-sphere-packing}.},\quad\ \ \overline{\mathcal{V}[U]} \coloneq B_1\mathcal{V}[U], \quad \ \widetilde{\mathcal{V}[U]} \coloneq \mathcal{V} \cap U,\end{equation}
+\begin{equation}\mathcal{E}[U] \coloneq \mathcal{E}[\mathcal{V}[U]], \ \overline{\mathcal{E}[U]} \coloneq \overline{\mathcal{E}[\mathcal{V}[U]]}, \quad \ \widetilde{\mathcal{E}[U]} \coloneq \overline{\mathcal{E}[\widetilde{\mathcal{V}[U]}]},\end{equation}
+
+\begin{equation}
+    \widehat{U} \coloneq Q_{\mathcal{V}[U]} \text{ and }\widetilde{U} \coloneq Q_{\dot{\mathcal{V}}[U]}.
+\end{equation}
+
+We are interested in considering tiling graphs with infinitely many tiles. We now define the main class of infinite tiling graphs which we consider. 
+\begin{definition}\label{zeroperimdef}
+Let $\mathcal{G} = (\mathcal{V},\mathcal{E})$ be an orthogonal tiling graph and let \begin{equation}X = \{x \in \mathbb{R}^{d}: \forall \varepsilon > 0, B_{\varepsilon}(x) \text{ intersects infinitely many polytopes }P_v\}\end{equation}
+(this is the Kuratowski limit superior of the collection $\{P_v\}_{v \in \mathcal{V}}$). We call $X$ the singularity set of $\mathcal{G}$. For an open set $U \subseteq \mathbb{R}^{d}$ we say that $\mathcal{G}$ covers $U$ with zero perimeter at $\infty$ if the following two conditions hold,
+\begin{enumerate}
+    \item $U\setminus X \subseteq \bigcup_{v \in \mathcal{V}}P_v$ 
+    \item For all $\varepsilon > 0$ there exists a countable collection of pairs $\{(x_j,r_j)\}_{j \geq 1}$ so that \begin{equation}X \subseteq \bigcup_{j}B_{\frac{r_j}{2}}(x_j) \text{ and }\sum_{j}\frac{\mathrm{Vol}_d\left(\widetilde{B_{r_j}(x_j)}\cup B_{r_j}(x_j)\right)}{r_j} \leq \varepsilon.\end{equation} 
+\end{enumerate}
+\end{definition}
+\begin{remark}
+Condition 2 should be viewed as a condition on the $(d-1)$-dimensional Hausdorff measure of the singularity set, modified slightly to account for the particular geometry of the tiling. In particular, if $\widetilde{B_{r_j}(x_j)} \cup B_{r_j}(x_j)$ is replaced by $B_{r_j}(x_j)$ in condition 2, this is exactly the statement that $\mathcal{H}^{d-1}(X) = 0$. 
+
+\end{remark}
+We turn our orthogonal tiling graph into a weighted graph by defining the conductances \begin{equation}\label{conductances}a(v,w) \coloneq \frac{\mathrm{Vol}_{d-1}(P_w \cap P_v)}{\|v-w\|}.\end{equation}
+We also define $\pi(v) \coloneq \sum_{w\sim v}a(v,w)$. For an edge set $F \subseteq E$ and a function $u$ defined on the endpoints of $F$ we define the Dirichlet energy
+\begin{equation}
+    \mathcal{D}(u,F) \coloneq \sum_{e \in F}a(e)|\nabla u(e)|^2.
+\end{equation}
+For a set of vertices $A \subseteq \mathcal{V}$ we define $\mathcal{D}(u,A) \coloneq \mathcal{D}(U,\overline{\mathcal{E}[A]})$. 
+
+For a collection of vertices $A \subseteq \mathcal{V}$ and a function $u: B_1A\rightarrow \mathbb{R}$ with $u = 0$ on $\partial A$ we define the Dirichlet energy
+\begin{equation}
+    \mathcal{D}(u,A) \coloneq \sum_{e \in \overline{\mathcal{E}[A]}}a(e)|\nabla u(e)|^2. 
+\end{equation}
+
+
+These conductances turn the random walk on an orthogonal tiling graph before hitting the boundary into a martingale. We also define the discrete Laplacian
+\begin{equation}\Delta_{a}^{\mathcal{G}}u(v) \coloneq \sum_{w\sim v}a(w,v)(u(w) - u(v)).  \end{equation}
+
+\subsection{Background on Revuz Correspondence}
+Let $d \geq 2$ and $U \subseteq \mathbb{R}^{d}$ be a bounded connected Lipschitz domain in $\mathbb{R}^{d}$. Let $\mathcal{D}$ be a bounded open set with $\overline{U} \subseteq \mathcal{D}$. 
+\begin{definition}\label{admissibledef}
+
+Let $\mu$ be a non-negative Radon measure  on $\mathcal{D}$, extended to be zero outside of $\mathcal{D}$. We say that $\mu$ is admissible if it satisfies both the following conditions:
+\begin{enumerate}[(a)]
+\item There exists $0 \leq \overline{\delta} < 1$ and $C > 0$ such that \begin{equation}\label{decaycondition}\mu(B_r(z)) \leq Cr^{d - \overline{\delta}} \text{ for all } r \in [0,1), z \in \mathcal{D} . \end{equation}
+\item $\mu$ has full quasi-support in $\mathcal{D}$. Equivalently, for all open sets $A \subseteq \mathcal{D}$, $\mathrm{Cap}(A) > 0$ implies $\mu(A) > 0$. 
+
+\end{enumerate}
+If a measure $\mu$ just satisfies \eqref{decaycondition}, we say that it satisfies the decay condition.
+\end{definition}
+\begin{remark}
+    See section 5 in \cite{fot-dirichlet-forms} for a discussion of the Revuz correspondence.
+\end{remark}
+\begin{remark}
+Note that \eqref{decaycondition} implies that $\mu \in S_{00}$ in the language of \cite{fot-dirichlet-forms}. Thus, by Theorem 5.1.6 in \cite{fot-dirichlet-forms} there exists a unique strict PCAF $(A_t)_{t \geq 0}$ associated to $\mu$ under the Revuz correspondence. Let $\mathbb{P}_{x}$ be the law of a Brownian Motion started at $x \in \mathcal{D}$ and killed when leaving $\mathcal{D}$. 
+
+The fact that $\mu$ has full quasi-support in $\mathcal{D}$ implies by Theorem 5.1.5 in \cite{fot-dirichlet-forms} that for all starting points $x \in \mathcal{D}$, $(A_t)_{t \geq 0}$ is $\mathbb{P}_{x}$-almost surely a strictly increasing function on $[0,\tau_\mathcal{D})$. Note in particular that the above conditions hold for GMC measures in all dimensions $d$ with $\gamma < \sqrt{2d} - \sqrt{2d - 2}$, this is discussed further in \cref{sec:gmctilings}. 
+
+\end{remark}
+
+Throughout this paper we make this convention that $(B_t)_{t \geq 0}$ is a speed 2 Brownian Motion so that $B$ has generator $\Delta$. We now define the time change of Brownian motion $(B_t)_{t \geq 0}$ by the PCAF $A$. Let $\tau_{\mathcal{D}} = \inf\{t \geq 0: B_t\notin \mathcal{D}\}$. Then define $\tau_{t} \coloneq \inf\{s \geq 0: A_s > t \} \wedge \tau_{\mathcal{D}}$ to be the continuous inverse of $A_t$. The desired time-changed process is $X_{t} \coloneq B_{\tau_t}$. Note that because, for all $x \in \mathcal{D}$, $(A_t)_{t \geq 0}$ is continuous and strictly increasing $\mathbb{P}_{x}$-almost surely, $X$ is continuous $\mathbb{P}_{x}$-almost surely. 
+
+\subsection{Main Results for Random Walk Convergence}
+Let $\mathcal{G}_n = (\mathcal{V}_n,\mathcal{E}_n)$ be a sequence of orthogonal tiling graphs such that
+\begin{itemize}
+    \item For all $n \geq 1$, $\mathcal{G}_n$ covers $\mathcal{D}$ with zero perimeter at $\infty$ and $\bigcup_{v \in \mathcal{V}_n}P_v$ is bounded.
+    \item $\lim_{n\rightarrow \infty}\sup_{v \in \mathcal{V}_n}\mathrm{diam}(P_v) = 0$.
+\end{itemize}
+Also, fix an admissible measure $\mu$ on $\mathcal{D}$. For $z \in U$ let $z^n$ be the closest point in $\overline{\mathcal{V}_n[U]}$ to $z$ (ties broken lexicographically). 
+Let $(\tilde{X}_t^n)_{t \geq 0}$ be the continuous-time random walk reflected off of $\infty$ on $(\overline{\mathcal{V}_n[U]},\overline{\mathcal{E}_n[U]})$ with conductances $a$ as in \eqref{conductances} and with rate function $\frac{\pi(v)}{\mu(P_v)}$ (this is well-defined by \Cref{ratefunction}). Let $(X_t^n)_{t \geq 0}$ be the variant of $(\tilde{X}_t^n)_{t \geq 0}$ which linearly interpolates between states rather than jumping between states. If the singular set of $\mathcal{G}_n$ is totally disconnected (for example, if $\mathcal{G}_n$ is finite), then by \Cref{extendcontinuous}, we can and do redefine the value of $X_t^n$ at times $t$ with $X_t^n = \infty$ in such a way that $(X_t^n)_{t \geq 0}$ is almost surely continuous. Let $\tau_U^n = \inf\{t \geq 0: X_t^n \notin U \cup \{\infty\}\}$. Additionally, we let $(X_t)_{t \geq 0}$ be the time-change of Brownian Motion by the PCAF corresponding to $\mu$ and $\tau_{U} = \inf\{t \geq 0: X_t \notin U\}$. We also let $\lambda$ denote the Lebesgue measure on $\mathcal{D}$. 
+
+\begin{definition}\label{shapedefinition}
+We say that the sequence of tilings satisfies the \textbf{shape condition} if there exists $C, \alpha > 0$ so that for all $n$ and $v \in \mathcal{V}_n$, $\mathrm{diam}(Q_v) \leq C \mathrm{Vol}_d(Q_v)^{\alpha}$. 
+\end{definition}
+\begin{definition}
+Define the mesh size $\epsilon_n \coloneq \sup_{v \in \mathcal{V}_n}\mathrm{diam}(P_v)$. 
+    We say that the sequence of tilings satisfies the \textbf{volume condition} if all but finitely many of the graphs $\mathcal{G}_n$ are finite and there exists $0 < \alpha < 1$ such that
+    \begin{equation}
+        \lim_{n\rightarrow \infty}-\varepsilon_n^{\alpha}\log\left(\min_{v \in \mathcal{V}_n}\mathrm{Vol}_d(P_v)\right) = 0.
+    \end{equation}
+\end{definition}
+
+
+\begin{comment}
+\begin{lemma}
+Let $\mathcal{G} = (\mathcal{V},\mathcal{E})$ be a locally finite, connected graph embedded in $\mathbb{R}^{d}$.  Let $\{Y_{\xi}\}_{\xi \in \Xi}$ be the Discrete-Time Random Walk Reflected off of $\infty$ on $\mathcal{G}$. We define a function $(X_t)_{t \geq 0}$ as follows. For all $\eta \in \Xi$, $\tau_{\eta} = \sum_{\zeta \leq \eta}T_{\zeta}$ and let $X_{\tau_{\eta}} = Y_{\eta}$. For $t \in (\tau_{\eta},\tau_{\hat{\eta}})$, define $X_{t}$ by linear interpolation. Otherwise let $X_{t} = \infty$ (note that this happens with probability 0 by \cite{gs-reflected-rw}). Then for all $t \geq 0$, $X_t$ is measurable as a real-valued random variable.
+\end{lemma}
+\begin{proof}
+This is similar to Lemma 3.7 in \cite{gs-reflected-rw}. 
+
+\end{proof}
+
+
+\end{comment}
+
+When $\mathcal{G}_n$ has totally disconnected singularity set (for example, when it is finite), we let
+$\mu^{n,z}$ denote the law of $(X_{t \wedge \tau_U^n}^n)_{t \geq 0}$ started from $z^n$. We also let $\mu^{z}$ denote the law of $(X_{t \wedge \tau_U})_{t \geq 0}$ started from $z$. Note that $\mu^{n,z}$ and $\mu^{z}$ are measures on $C([0,\infty),\mathbb{R}^d)$. We are now ready to state the main 
+\begin{theorem}[Uniform Convergence for Finite Tilings]\label{finiteuniformconvergence}
+ Suppose that each orthogonal tiling graph $\mathcal{G}_n$ is finite and 
+one of the following three conditions holds. 
+\begin{enumerate}
+\item $d = 2$ and $\mu = \lambda$.
+\item The sequence of tilings satisfies the volume condition and $\mu = \lambda$.
+\item The sequence of tilings satisfies the shape condition. 
+\end{enumerate}
+Then we have the uniform convergence result
+\begin{equation}
+    \lim_{n\rightarrow \infty}\sup_{z \in U}d^{\mathrm{Pr}}(\mu^{n,z},\mu^z) = 0.
+\end{equation}
+\end{theorem}
+\begin{theorem}[Uniform Convergence for Infinite Tilings]\label{infiniteuniformconvergence}
+Suppose that $\mu = \lambda$ and one of the following condition holds.
+\begin{itemize}
+\item $d = 2$.
+\item The sequence of tilings satisfies the shape condition and the singular set of $\mathcal{G}_n$ is totally disconnected for all $n$. 
+\end{itemize}
+Then we have the uniform convergence result
+\begin{equation}
+    \lim_{n\rightarrow \infty}\sup_{z \in U}d^{\mathrm{Pr}}(\mu^{n,z},\mu^z) = 0.
+\end{equation}
+\end{theorem}
+\begin{remark}
+When $d = 2$ by the zero perimeter at $\infty$ condition we have that $H^1(\{\text{Singular Set of }\mathcal{G}_n \}) = 0$ for all $n \geq 1$ and hence the singular set of $\mathcal{G}_n$ is totally disconnected for all $n \geq 1$. Thus by \Cref{extendcontinuous}, we can extend $(X_t^n)_{t \geq 0}$ to be continuous.  
+\end{remark}
+
+In the infinite tiling setting when the singular set is not totally disconnected, the interpolated random walk reflected off of $\infty$ cannot obviously be extended to a continuous function but we can still get a statement resembling the uniform convergence result above.
+\begin{theorem}[Uniform Convergence When Singular Set is Not Totally Disconnected]
+Suppose the sequence of tilings satisfies the shape condition and  $\mu = \lambda$. Then for each $n,z$ there is a coupling of $(X_t^n)_{t \geq 0}$ started from $z^n$ and $(X_t)_{t \geq 0}$ started from $z$ so that for all $\varepsilon > 0$,
+\begin{equation}
+    \lim_{n\rightarrow \infty}\sup_{z \in U}\pr\bigg[\sup_{\substack{t \geq 0 \\ X_{t\wedge \tau_U^{n}}^n \neq \infty}}|X^n_{t \wedge \tau_U^n} - X_{t \wedge \tau_U}| \geq \varepsilon\bigg] = 0.
+\end{equation}
+\end{theorem}
+\begin{remark}
+If it is possible to extend $X_t^n$ to be continuous at the infinite times, then the above theorem would imply uniform convergence in $C([0,\infty),\mathbb{R}^d)$ topology in the sense of the previous two theorems. 
+\end{remark}
+\begin{comment}
+\begin{remark}[Perceived Counterexample]
+Consider the inversion map $i: \mathbb{R}^{d}-\{0\}\rightarrow \mathbb{R}^{d}-\{0\}$ defined by $i(x) = \frac{x}{\|x\|^2}$. For $\delta > 0$ let $V_{\delta} = i(\delta\mathbb{Z}^{d}\setminus B_{\frac{1}{2}(0)})$ and let $\mathcal{G}^{\text{vor}}(V_{\delta})$ be the Voronoi tessellation graph formed from the set of points $V_{\delta}$. By the main results of this paper, the appropriately parameterized continuous-time random walk reflected off of $\infty$ on $\mathcal{G}^{\text{vor}}(V_{\delta})$ converges to Brownian motion. This may seem concerning as almost surely the simple random walk on $\mathbb{Z}^{d}$ for $d \geq 3$ is transient and hence the simple random walk reflected off of $\infty$ on $\mathcal{G}^{\text{vor}}(V_{\delta})$ will almost surely hit the origin, while Brownian motion will almost surely not hit the origin for $d \geq 3$. This is resolved by the fact that the conductances on the tiling graph $\mathcal{G}^{\text{vor}}(V_{\delta})$ are different than those of the simple random walk. Edges of $\mathcal{G}^{\text{vor}}(V_{\delta})$ near the origin will have much lower conductances than those farther away from the origin.  
+\end{remark}
+
+\end{comment}
+
+
+
+
+
+
+
+
+
+\subsection{Main Results for Convergence of Discrete PDEs}
+We will deduce the convergence results above from an $L^{\infty}$ convergence result for discrete PDEs. Let $\mu$ be a non-negative radon measure on $\mathcal{D}$ and $\nu$ a signed measure on $\mathcal{D}$ such that $\mu,|\nu|$ satisfy the decay condition.  
+Suppose $u_C \in C^{1,1-\overline{\delta}}(\mathcal{D})$ satisfies $-\Delta u_C + u_C \mu = \nu$ weakly. 
+
+\begin{theorem}[$L^{\infty}$ Convergence for Finite Tilings]\label{finitepdeconvergence}
+Suppose that each orthogonal tiling graph $\mathcal{G}_n$ is finite and one of the following three sets of hypotheses holds,
+\begin{enumerate}
+\item d = 2 and $\frac{d\mu}{d\lambda} = b, \frac{d\nu}{d\lambda} = f$ for some $b,f \in L^{\infty}(\mathcal{D})$ with $b \geq 0$.
+\item The sequence of tilings satisfies the volume condition and $\frac{d\mu}{d\lambda} = b, \frac{d\nu}{d\lambda} = f$ for some $b, f \in L^{\infty}(\mathcal{D})$ with $b \geq 0$
+\item The sequence of tilings satisfies the shape condition.  
+\end{enumerate}
+Let $u_D^n: \overline{\mathcal{V}_n[U]} \rightarrow \mathbb{R}$ solve 
+\begin{equation}
+    \begin{cases}
+        -\Delta^{\mathcal{G}_n}_a u_D^n(v) + \mu(P_v)u_D^n(v) = \nu(P_v)& \text{ on }\mathcal{V}[U]
+        \\ u_D^n(v) = u_C(v)& \text{ in }\partial \mathcal{V}[U]
+    \end{cases}
+\end{equation}
+Then
+\begin{equation}
+    \lim_{n\rightarrow \infty}\sup_{v \in \mathcal{V}_n[U]}|u_D^n - u_C|(v) = 0.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[$L^{\infty}$ Convergence for Infinite Tilings]\label{linftyenergy}
+Suppose that $\nu = 0$ and one of the following sets of hypotheses holds.
+\begin{enumerate}
+\item $d = 2$, $\frac{d\mu}{d\lambda} = b$ for some $b \in L^{\infty}(\mathcal{D})$ with $b \geq 0$.
+\item The sequence of tilings satisfies the shape condition.
+\end{enumerate}
+For all $n \geq 1$, define $u_D^n: \overline{\mathcal{V}_n[U]} \rightarrow \mathbb{R}$ such that
+\begin{equation}
+    u_D^n \text{ minimizes }\sum_{e \in \overline{\mathcal{E}_n[U]}}
+a(e)\nabla u_D^n(e)^2 + \sum_{v \in \mathcal{V}_n[U]}\mu(P_v)u_D^n(v)^2 \text{ subject to }u_D^n = u_C \text{ on }\partial \mathcal{V}_n[U].\end{equation}
+Then 
+\begin{equation}
+    \lim_{n\rightarrow \infty}\sup_{v \in \mathcal{V}_n[U]}|u_D^n - u_C|(v) = 0.
+\end{equation}
+\end{theorem}
+

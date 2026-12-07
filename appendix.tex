@@ -1,0 +1,471 @@
+\section{Appendix}
+
+\subsection{PDEs involving Measures}
+For a domain $U$ we let $G_U$ denote the Green's function on that domain. We fix $\mu$ a measure on $\mathbb{R}^d$ such that there exists $A > 0$ and $0 < \overline{\delta} < 1$ such that
+\begin{equation}\label{appendixdecaycond}
+    \mu(B_r(z)) \leq A r^{d - \overline{\delta}} \text{ for all }z \in \mathbb{R}^{d} \text{ and }r > 0.
+\end{equation}
+ We let $(B_t)_{t \geq 0}$ be a Brownian motion and $(A_t^{\mu})_{t \geq 0}$  the PCAF for Brownian motion corresponding to $\mu$ under the Revuz correspondence.  We use the notation $a \lesssim b$ to indicate that $a \leq Cb$ where $C$ is a constant that depends only on $d,\delta, A$ and $U$. By adding an additional subscript we allow the implicit constant to depend on an additional parameter. The following lemma tells us that measures which are admissible in the sense of \Cref{admissibledef} satisfy the conditions layed out above. 
+\begin{lemma}
+Let $\nu$ be a finite measure on $\mathbb{R}^{d}$ which is supported on $B_R(0)$ for some $R > 0$. Suppose that there exists $s > 0$, $A > 0$ such that for all $r \in [0,1]$ and $x \in B_R(0)$, $\nu(B_r(x)) \leq Ar^{s}$. Then, there exists $C > 0$ such that for all $x \in \mathbb{R}^{d}$ and $r > 0$, $\nu(B_r(x)) \leq Cr^{s}$. 
+\end{lemma}
+\begin{proof}
+    Let $x \in \mathbb{R}^{d}$ and $r > 0$. If $B_r(x) \cap B_R(0) = \emptyset$ then $\nu(B_r(x)) = 0$ so suppose that there exists $y \in B_r(x) \cap B_R(0)$. Then if $2r \leq 1$,
+    \begin{equation}
+        \nu(B_r(x))\leq \nu(B_{2r}(y)) \leq A(2r)^{s} = A2^{s}r^{s}
+    \end{equation}
+    and if $2r \geq 1$,
+    \begin{equation}
+        \nu(B_r(x)) \leq \nu(B_R(0)) \leq \nu(B_R(0))2^{s}r^{s}.
+    \end{equation}
+    Thus we can take $C = 2^{s}\max(A,\mu(B_R(0))$.
+\end{proof}
+\begin{lemma}\label{greenfunctionbound}
+Suppose $U$ is a bounded $C^{2}$ domain with Green's function $G_U$. Then 
+\begin{equation}
+    G_U(x,y) \lesssim |x-y|^{1-d}d(x, \partial U).
+\end{equation}
+\end{lemma}
+\begin{proof}
+This result for $d \geq 3$ is Theorem 3.3(ii) in \cite{greenbounds}. For $d = 2$ it follows from Theorem 6.23 in \cite{bmtoschrodinger}.  
+\end{proof}
+
+\begin{lemma}[Proposition 3.2(3) in \cite{brosamler-quadratic-variation}]\label{quadvariationlemma}
+    Let $(A_t^{\mu})_{t \geq 0}$ be the PCAF for Brownian motion corresponding to $\mu$ under the Revuz correspondence and $T = \inf\{t: B_t \notin U\}$. Then for all $x \in U$,
+    \begin{equation}
+        \E_x[A_T^{\mu}] = \int_{U}G_U(x,y)d\mu(y).
+    \end{equation}
+\end{lemma}
+
+\begin{lemma}\label{uniformgreenbound}
+    For all $d \geq 2$, $R > 0$
+    \begin{equation}
+        G_{B_R(0)}(x,y) \lesssim |x-y|^{1-d}(R - |x|).
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+The case $R = 1$ follows from \Cref{greenfunctionbound}. Then by conformal invariance, for all $R > 0$,
+
+\begin{equation}
+\begin{split}
+    G_{B_R(0)}(x,y) &= R^{2-d}G_{B_1(0)}\left(\frac{x}{R},\frac{y}{R}\right) \\ &\lesssim R^{2-d}\bigg|\frac{x}{R} - \frac{y}{R}\bigg|^{1-d}\left(1 - \frac{|x|}{R}\right   ) \\ &= |x-y|^{1-d}(R - |x|).
+\end{split}
+\end{equation}
+    
+\end{proof}
+
+\begin{lemma}\label{exittimezero}
+For $\delta > 0$ define $u^{\delta}: B_{1 + \delta}(0) \rightarrow \mathbb{R}$ by $u^{\delta}(x) = \int_{B_{1 + \delta}(0)} G_{B_{1 + \delta}(0)}(x,y)d\mu(y)$.
+Then
+\begin{equation}
+\lim_{\delta \rightarrow 0}\sup_{z \in B_{1 + \delta}(0)\setminus B_{1}(0)}|u^{\delta}(z)| = 0.
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+For any $\delta > 0$ and $x \in B_{1 + \delta}(0)\setminus B_1(0)$, by \Cref{uniformgreenbound},
+\begin{equation}
+\begin{split}
+    u^{\delta}(x)& = \int_{B_{1 + \delta}(0)}G_{B_{1 + \delta}(0)}(x,y)d\mu(y) \\ & \lesssim \int_{B_{1 + \delta}(0)}|x-y|^{1-d}(R - |x|)d\mu(y) \\
+    & \leq (R - |x|) \int_{B_{4}(x)}|x-y|^{1 - d}d\mu(y)
+    \\ &\lesssim R - |x|
+    \\ &\leq \delta.
+\end{split}
+\end{equation}
+\end{proof}
+
+\begin{lemma}
+For any $\varepsilon > 0$, $x \in \mathbb{R}^d$ and $\alpha < d - \overline{\delta}$
+\begin{equation}\label{nearbound}
+    \int_{B_{\varepsilon}(x)}|x-y|^{-\alpha}d\mu(y) \lesssim_{\alpha} \varepsilon^{d - \overline{\delta} -  \alpha}.
+\end{equation}
+Similarly for any $\alpha > d - \overline{\delta}$,
+\begin{equation}\label{farbound}
+    \int_{\mathbb{R}^d\setminus B_{\varepsilon}(x)}|x-y|^{-\alpha}d\mu(y) \lesssim_{\alpha} \varepsilon^{d-\overline{\delta} - \alpha}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The proof is based off of a decomposition into dyadic annuli. For any $\varepsilon > 0$, defining $A_{n,\varepsilon} = B_{\frac{\varepsilon}{2^n}}(x)\setminus B_{\frac{\varepsilon}{2^{n + 1}}}(x)$, we see that
+\begin{equation}
+\begin{split}
+    \int_{B_{\varepsilon}(x)}|x-y|^{-\alpha}d\mu(y) &= \sum_{n = 0}^{\infty}\int_{A_{n,\varepsilon}}|x-y|^{-\alpha}d\mu(y) \\ &\lesssim_{\alpha} \sum_{n = 0}^{\infty}\int_{A_{n,\varepsilon}}\left(\frac{\varepsilon}{2^n}\right)^{-\alpha}d\mu(y)
+    \\ &\leq \sum_{n = 0}^{\infty}\left(\frac{\varepsilon}{2^{n}}\right)^{-\alpha}\mu(B_{\frac{\varepsilon}{2^n}}(x))
+    \\ &\lesssim_{\alpha} \sum_{n = 0}^{\infty}\left(\frac{\varepsilon}{2^{n}}\right)^{-\alpha}\left(\frac{\varepsilon}{2^{n}}\right)^{d - \overline{\delta}}
+    \\&\lesssim_{\alpha} \varepsilon^{d-\overline{\delta} - \alpha}
+\end{split}
+\end{equation}
+We similarly compute that 
+\begin{equation}
+\begin{split}
+    \int_{\mathbb{R}^d\setminus B_{\varepsilon}(x)}|x-y|^{-\alpha}d\mu(y) &= \sum_{n = 1}^{\infty}\int_{A_{-n,\varepsilon}}|x-y|^{-d}d\mu(y) 
+    \\ &\lesssim_{\alpha} \sum_{n = 1}^{\infty}\left(\varepsilon 2^{n}\right)^{-\alpha}(\varepsilon 2^{n})^{d-\overline{\delta}}
+    \\ & \lesssim_{\alpha} \varepsilon^{d-\overline{\delta} - \alpha}.
+\end{split}
+\end{equation}
+\end{proof}
+
+\begin{proposition}\label{potentialregularity}
+Define $u(x) \coloneq \int_U G_U(x,y)d\mu(y)$. Then  $u \in C_{\text{loc}}^{1,1-\overline{\delta}}(U)$.
+\end{proposition}
+
+\begin{proof}
+Let $\Gamma: \mathbb{R}^{d}\setminus \{0\} \rightarrow \mathbb{R}$ be the fundamental solution to Laplace's equation in dimension $d$. We write $G_U(x,y) = \Gamma(x-y) - H_U(x,y)$ where $H_U$ is strongly harmonic. Because $H_U$ is strongly harmonic $x \rightarrow \int H_U(x,y)d\mu(y)$ is strongly harmonic, and hence smooth. Define
+$v(x) = \int_{U}|x-y|^{2-d}d\mu(y).
+$ It suffices to show that $v \in C_{\text{loc}}^{1,1-\overline{\delta}}(U)$. We compute that
+\begin{equation}\label{noshit}
+    \int_{U}|\nabla v(x) - \nabla v(x')| \leq \int_{U\setminus B_{2|x-x'|}(x)}|\nabla v(x) - \nabla v(x')| + \int_{B_{2|x-x'|}(x)}|\nabla v(x) - \nabla v(x')|.
+\end{equation}
+We will bound the two terms on the right hand side of \eqref{noshit}. We bound the first term using the mean value theorem. Let $L_{x,x'} = \{tx + (1-t)x': t \in [0,1]\}$. By the mean value theorem, for $x,x',y \in U$ such that $y \notin L_{x,x'}$,
+\begin{equation}\label{mvtbound}
+    |\nabla \Gamma(x-y)^{2-d} - \nabla \Gamma(x' - y)^{2-d}| \lesssim |x-x'|\sup_{z \in L_{x,x'}}|z-y|^{-d} 
+\end{equation}
+For $y \notin B_{2|x-x'|}(x)$ and $z \in L_{x,x'}$, $|z-y| \geq |x-x'|$ and $y \notin L_{x,x'}$. We then compute using \eqref{mvtbound} and \eqref{farbound},
+\begin{equation}
+\begin{split}
+    \int_{U\setminus B_{2|x-x'|}(x)}|\nabla \Gamma(x-y) - \nabla \Gamma(x'-y)|d\mu(y) &\lesssim |x-x'|\int_{\mathbb{R}^{d}\setminus B_{2|x-x'|}(x)}|x-y|^{-d}d\mu(y) \\
+    & \lesssim |x-x'|^{1-\overline{\delta}}.
+\end{split}
+\end{equation}
+To bound the second term we use that $B_{2|x-x'|}(x)\subseteq B_{3|x-x'|}(x')$ along with \eqref{nearbound} to compute
+\begin{equation}
+\begin{split}
+     \int_{B_{2|x-x'|}(x)} |\nabla \Gamma(x-y) - \nabla \Gamma(x'-y)|d\mu(y) &\lesssim \int_{B_{2|x-x'|}(x)}|x-y|^{1-d}d\mu(y) + \int_{B_{2|x-x'|}(x)}|x'-y|^{1-d}d\mu(y)
+     \\ &\lesssim \int_{B_{2|x-x'|}(x)}|x-y|^{1-d}d\mu(y) + \int_{B_{3|x-x'|}(x')}|x'-y|^{1-d}d\mu(y) 
+     \\ &\lesssim |x-x'|^{1 - \overline{\delta}}.
+\end{split}
+\end{equation}
+
+
+\end{proof}
+
+
+In the following lemma we allow $\mu$ to be signed and require that $|\mu|$ satisfies \eqref{appendixdecaycond}.
+\begin{lemma}[Divergence Theorem]\label{divergencetheorem}
+Let $u(x) = \int_{U}G_U(x,y)d\mu(y)$. Then for any closed polytope $P$ such that $P \subseteq U$, if $n$ is the outward normal on $\partial P$ and $\sigma$ is the surface measure on $\partial P$
+\begin{equation}
+    \mu(P) = -\int_{\partial P}(\nabla u \cdot n)d\sigma.
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+By linearity it suffices to prove the result when $\mu$ is a positive measure. Fix a nonnegative function $\rho \in C_c^\infty(B_1(0))$ such that $
+\int_{\mathbb R^d} \rho(x)\,dx = 1.
+$ For $\varepsilon>0$, define $\rho_\varepsilon(x) := \varepsilon^{-d}\rho(x/\varepsilon).$ Let $u_{\varepsilon} = u*\rho_{\varepsilon}$. A short calculation shows that $-\Delta u_{\varepsilon} = \mu *\rho_{\varepsilon}$. 
+\begin{comment}
+
+Indeed because $\Delta_x\rho_{\varepsilon}(x-y) = \Delta_y \rho_{\varepsilon}(x - y)$ (each derivative in $y$ gives 1 minus sign),
+\begin{equation}
+    (\Delta u_{\varepsilon})(x) = \int u(y)\Delta_{x}\rho_{\varepsilon}(x-y)dy = \int u(y)\Delta_{y}\rho_{\varepsilon}(x - y)dy = \int \rho_{\varepsilon}(x-y)d\mu(y) = (\mu* \rho_{\varepsilon})(x).
+\end{equation}
+
+\end{comment}
+Let $\mu_{\varepsilon} = \mu*\rho_{\varepsilon}$. Then $\mu_{\varepsilon}$ converges to $\mu$ in distribution and  $\mu(\partial P) = 0$ (by the decay condition on $\mu$) so
+\begin{equation}
+    \lim_{\varepsilon\rightarrow 0}\mu_{\varepsilon}(P) = \mu(P).
+\end{equation}
+By \Cref{potentialregularity}, $u \in C^{1,1-\overline{\delta}}(U)$. Using this we compute that for all $x \in P$,
+\begin{equation}
+\begin{split}
+    \bigg|\nabla u_{\varepsilon}(x) - \nabla u(x)\bigg| &= \bigg|\int \left(\nabla u(x-y) - \nabla  u(x)\right)\rho_{\varepsilon}(y) dy\bigg| \\& \leq \int \bigg|\nabla u(x-y) - \nabla u(x)|\rho_{\varepsilon}(y)dy
+\\ &\leq \sup\{|\nabla u(x) - \nabla u(y)|: |x-y| \leq \varepsilon, x,y \in B_{\varepsilon}(P) \}
+\\ &\lesssim \varepsilon^{1 - \overline{\delta}}.
+    \end{split}
+\end{equation}
+Thus
+\begin{equation}
+    \lim_{\varepsilon\rightarrow 0}\sup_{x \in P}|\nabla u_{\varepsilon}(x) - \nabla u(x)| = 0.
+\end{equation}
+Applying the divergence theorem to the smooth functions $u_{\varepsilon}$ we find that
+\begin{equation}
+    -\int_{\partial P}(\nabla u \cdot n)d\sigma = -\lim_{\varepsilon\rightarrow 0}\int_{\partial P}(\nabla u_{\varepsilon}\cdot n)d\sigma = \lim_{\varepsilon\rightarrow 0}\int_{P}-\Delta u_{\varepsilon}(y) dy = \lim_{\varepsilon\rightarrow 0}\mu_{\varepsilon}(P) = \mu(P).
+\end{equation}
+ 
+\end{proof}
+
+
+\begin{lemma}\label{boundaryresult}
+    Suppose $U$ is a $C^2$ domain. Define $u: \overline{U} \rightarrow \mathbb{R}$ by $u(x) = \int_{U}G_U(x,y)d\mu(y)$ for $x \in U$ and $u(x) = 0$ on $\partial U$. Then $u \in C(\overline{U})$.
+\end{lemma}
+\begin{proof}
+By \Cref{potentialregularity} it suffices to show that $u$ is continuous up to the boundary. We compute that
+\begin{equation}
+\begin{split}
+    u(x) &= \int_{U}G_U(x,y)d\mu(y) \\  &\lesssim d(x,\partial U)\int_{U}|x-y|^{1-d}d\mu(y) \\ &\lesssim d(x,\partial U)\int_{B_{\mathrm{diam}(U)}(x)}|x-y|^{1-d}d\mu(y) 
+\\ &\lesssim d(x,\partial U).
+\end{split}
+\end{equation}
+    
+\end{proof}
+
+\begin{lemma}[Continuous Feynman-Kac Formula]\label{continuousfeynmankacformula}
+Suppose $U$ is a $C^2$ domain. Let $g \in C^1(\partial U)$ and $\nu$ be an additional measure satisfying the decay condition $\eqref{decaycondition}$. Let $(A_t^{\nu})_{t \geq 0}$ be the PCAF for Brownian motion associated to $\nu$ under the Revuz correspondence and $T = \inf\{t \geq 0: B_t \notin U \}$. Then the function
+\begin{equation}
+u(x) \coloneq \E_{x}\bigg[\int_{0}^{T}e^{-A_t^{\mu}}dA_{t}^{\nu}\bigg] + \E_{x}\bigg[g(B_T)e^{-A_{T}^{\mu}} \bigg]
+\end{equation}
+\end{lemma}
+satisfies
+\begin{equation}\label{fcprob}
+    \begin{cases}
+        -\Delta u + u \mu = \nu & \text{ in }U \\
+        u = g & \text{ on }\partial U.
+    \end{cases}
+\end{equation}
+Additionally $u \in C(\overline{U}) \cap C^{1,1-\delta}(U)$ and is the unique $C(\overline{U})$ solution to \eqref{fcprob}.
+
+\begin{proof}
+Define $u_1(x) \coloneq \E_{x}\bigg[\int_{0}^{T}e^{-A_t^{\mu}}dA_{t}^{\nu}\bigg]$ and $u_2(x) \coloneq \E_{x}\bigg[g(B_{T})e^{-A_{T}^{\mu}} \bigg]$. Then it follows from Theorem 16 in \cite{measurepotentialfeyel} that $-\Delta u_1 + u_1\mu = \nu$ and from Theorem 9 in \cite{measurepotentialfeyel} that $-\Delta u_2 + u_2 \mu = 0$. Thus $-\Delta u + u \mu = \nu$. By definition $u_2 \equiv g$ on $\partial U$ and $u_1(x) \leq \E_{x}[A_{t}^{\nu}]$. It then follows from \Cref{boundaryresult} that $u_1$ is bounded on $\overline{U}$ and $u_1 \equiv 0$ on $\partial U$. Thus $u \equiv g$ on $\partial U$ and hence $u$ is a $C(\overline{U})$ solution to \eqref{fcprob}. 
+By Theorem 16 in \cite{measurepotentialfeyel},
+\begin{equation}
+    u_1(x) = \int_{U}G_U(x,y)d\nu(y) - \int_{U}G_U(x,y)u_1(y)d\mu(y).
+\end{equation}
+and by Corollary 3 in \cite{measurepotentialfeyel}, 
+\begin{equation}
+    u_2(x) = h(x) - \int_U G(x,y)u_2(y)d\mu(y).
+\end{equation}
+where $h(x)$ is the harmonic extension of $g$ to all of $U$. Now because $u_1,u_2$ are bounded, $u_1\mu, u_2\mu$ satisfy the decay condition \eqref{decaycondition} and hence by \eqref{potentialregularity}, $u_1, u_2 \in C^{1,1-\overline{\delta}}_{\text{loc}}(U)$. 
+
+We now seek to show uniqueness. Suppose $u,v$ are two $C(\overline{U})$ solutions to \eqref{fcprob}. Let $w = u - v$. Then $w \in C(\overline{U})$, $-\Delta w + w\mu = 0$ and $w \equiv 0$ on $\partial U$. Now let $\{G_n\}_{n \geq 1}$ be an increasing sequence of domains such that $G_n \Subset U$ for all $n$ and $\bigcup_nU_n = U$. Define $T = \inf\{t: B_t \notin U\}$, $T_n = \inf\{t \geq 0: B_t \notin U_n\}$. Then by Corollary 8 in \cite{measurepotentialfeyel}, for all $x \in G_n$, $w(x) \coloneq \E_{x}[w(B_{T_n})e^{-A_{T_n}}]$. Taking the limit as $n\rightarrow \infty$, for all $x \in U$, $w(x) = \E_{x}[w(X_T)e^{-A_T}] = 0$. 
+
+\end{proof}
+We have the following corollaries of \Cref{continuousfeynmankacformula}.
+\begin{corollary}[Maximum Principle]\label{contmaxprinciple}
+    Suppose $U$ is $C^2$ and $u \in C(\overline{U})$ satisfies -$\Delta u + u \mu = 0$. Then
+    \begin{equation}
+        \sup_{x \in \overline{U}}|u(x)| = \sup_{x \in \partial U}|u(x)|.
+    \end{equation}
+\end{corollary}
+\begin{corollary}[Continuity of Joint Measure]\label{contjointmeasure}
+In the setup of \Cref{continuousfeynmankacformula}, if $\mu_{z}$ denotes the law of $(X_T, A_T^{\mu})$ started from $z$, the map $z\rightarrow \mu^{z}$ is continuous on $U$. 
+\end{corollary}
+\begin{proof}
+By \Cref{lawrule} it suffices to show that for all $g \in C_{c}^{\infty}(\mathbb{R}^{d})$ and $\lambda \geq 0$, the map $x\rightarrow \E_{x}[g(X_T)e^{-\lambda A_T^{\mu}}] \coloneq u(x)$ is continuous. Let $(A_t^{\lambda \mu})_{t \geq 0}$ denote the PCAF of $\lambda \mu$. Since $A^{\lambda \mu}_t = \lambda A_t^{\mu}$ for all $t \geq 0$, $u(x) = \E_{x}[g(X_T)e^{-A_T^{\lambda \mu}}]$. Thus by \Cref{continuousfeynmankacformula}, $u(x) \in C(U)$.  
+    
+\end{proof}
+\begin{corollary}\label{uniformexittime}[Uniform Exit Time Control]
+    In the setup of $\Cref{continuousfeynmankacformula}$, under the additional assumption that $\mu$ is admissible,  for any compact $K \subset U$
+    \begin{equation}
+        \lim_{\varepsilon \rightarrow 0}\sup_{z \in K}\pr_z[A^{\mu}_T \leq \varepsilon] = 0.
+    \end{equation}
+\end{corollary}
+\begin{proof}
+    For each $\varepsilon > 0$ define $f_{\varepsilon}: [0,\infty) \rightarrow [0,\infty)$ by 
+\begin{equation}
+f_{\varepsilon}(x) = 
+    \begin{cases}
+        1 & \text{if }x \leq \varepsilon \\
+        2 - \frac{x}{\varepsilon} & \text{ if }\varepsilon < x < 2\varepsilon \\
+        0 & \text{if }x > 2\varepsilon.
+    \end{cases}
+\end{equation}
+Additionally define $h_{\varepsilon}(z) \coloneq \E_{z}[f_{\varepsilon}(A_{T}^{\mu})]$. By definition $\pr_z[A_{T}^{\mu} \leq \varepsilon] \leq h_{\varepsilon}(z)$. By \Cref{contjointmeasure}
+, $h_{\varepsilon}$ is continuous for all $\varepsilon > 0$. By the admissibility assumption, $(A_t^{\mu})_{t \geq 0}$ is almost surely increasing and hence $A_T^{\mu} > 0$ almost surely. Thus, for any individual $z$, \begin{equation}\lim_{\varepsilon \rightarrow 0}h_{\varepsilon}(z) \leq \lim_{\varepsilon\rightarrow 0}\pr_{z}[A_{T}^{\mu} \leq 2\varepsilon] = \pr_z[A_{T}^{\mu} = 0] = 0\end{equation}  Since $\{h_{\varepsilon}\}_{\varepsilon > 0}$ is a decreasing sequence of functions, by Dini's theorem
+\begin{equation}
+    \lim_{\varepsilon\rightarrow 0}\sup_{z \in K}h_{\varepsilon}(z) = 0.
+\end{equation}
+\end{proof}
+
+
+\begin{lemma}\label{brownianlemma}
+Fix $g \in C_{c}^{\infty}(\mathbb{R}^d)$. Let $T = \inf\{t \geq 0: B_t \notin B_1(0)\}$ and $T_{\delta} = \inf\{t \geq 0: B_t \notin B_{1 + \delta}(0)\}$.
+Define
+\begin{equation}
+    u(z) \coloneq \E_{z}[g(B_{T})e^{-A_{T}^{\mu}}]
+\end{equation}
+and for $\delta > 0$ define \begin{equation}u^{\delta}(z) \coloneq \E_z[g(B_{T_{\delta}})e^{-A_{T_{\delta}}.^{\mu}}]\end{equation}
+ Then \begin{equation}\label{firstresult}\lim_{\delta \rightarrow 0}\sup_{z \in \mathbb{R}^{d}\setminus B_1(0)}|u^{\delta}(z) - g(z)| = 0\end{equation}
+ and
+ \begin{equation}\label{secondresult}\lim_{\delta \rightarrow 0}\sup_{z \in \mathbb{R}^{d}}|u^{\delta}(z) - u(z)| = 0. \end{equation}
+\end{lemma}
+
+\begin{proof}
+Let us first prove \eqref{firstresult}. It suffices to show that 
+\begin{equation}\label{realfirstresult}\lim_{\delta \rightarrow 0}\sup_{z \in B_{1 + \delta}(0)\setminus B_1(0)}|u^{\delta}(z) - g(z)| = 0.\end{equation}
+It is a standard fact about Brownian motion that there exists a constant $C(d)$ such that for all $\delta > 0$ \begin{equation}\sup_{1 \leq |z| < 1 + \delta}\E_{z}[|B_{T^{\delta}} - z|] \leq C\sqrt{\delta}\end{equation} We thus compute that for any $1 \leq |z| < 1 + \delta$
+\begin{equation}\label{probbound}
+\begin{split}
+    |u^{\delta}(z) - g(z)| &= |\E_z[g(B_{T_{\delta}})e^{-A_{T^{\delta}}^{\mu}} - g(z)] | \\ &= |\E_z[g(B_{T_{\delta}}) - g(z)]| + |\E_z[g(B_{T_{\delta}})(1 - e^{-A_{T_{\delta}}^{\mu}})]| \\ 
+    \\ & \leq \|\nabla g\|_{L^{\infty}}E_{z}[|B_{T_{\delta}} - z|] + \|g\|_{L^{\infty}}\E_z[A_{T_{\delta}}^{\mu}] \\
+    & \leq C\|\nabla g\|_{L^{\infty}}\sqrt{\delta} + \|g\|E_z[A_{T_{\delta}}^{\mu}].
+    \end{split}
+\end{equation}
+The second term on the right hand side of \eqref{probbound} is going to zero as $\delta\rightarrow 0$ uniformly in $z$ by  \Cref{quadvariationlemma} and \Cref{exittimezero}, completing the proof of \eqref{realfirstresult}. 
+By the maximum principle \Cref{contmaxprinciple},
+\begin{equation}
+    \sup_{z \in B_1(0)}|u^{\delta}(z) - u(z)| \leq \sup_{z: |z| = 1}|u^{\delta}(z) - g(z)|.
+\end{equation}
+By definition of $u$,
+\begin{equation}
+    \sup_{z \in \mathbb{R}^{d}\setminus B_1(0)}|u^{\delta}(z) - u(z)| = \sup_{z \in \mathbb{R}^{d}\setminus B_1(0)}|u^{\delta}(z) - g(z)|.
+\end{equation}
+Thus \eqref{secondresult} follows from \eqref{firstresult}. 
+
+
+\end{proof}
+
+\subsection{Uniform Convergence in Prokhorov Distance}
+The following elementary lemma will allow us to use our convergence result to prove the joint convergence. 
+\begin{lemma}\label{lawrule}
+    Let $\mu,\nu$ be two measures on $[-N,N]^{d} \times [0,\infty)$ such that for all $\lambda = (\lambda_1,\ldots,\lambda_{d +1}) \in \mathbb{R}^{d} \times [0,\infty)$, 
+    \begin{equation}\label{equalcharacteristics}
+       \int e^{-\lambda \cdot x}d\mu(x) = \int e^{-\lambda \cdot x}d\nu(x).
+    \end{equation}
+    Then $\mu = \nu$. 
+\end{lemma}
+
+
+\begin{proof}
+Let $X,Y$ be random vectors with $X \sim \mu, Y \sim \nu$. Let $t = (t_1,\ldots, t_{d + 1}) \in \mathbb{R}^{d + 1}$. By the Cram\'{e}r-Wold device it suffices to show that the laws of $Z_{t} \coloneq \sum_{i}t_iX_i$ and $W_{t} \coloneq \sum_{i}t_iY_i$ agree for all $t$. We assume without loss of generality that $t_{d + 1} \geq 0$. Let  $a = -N\sum_{i = 1}^{d}|t_i|$. Thus $Z_t - a, W_t - a \geq 0$ almost surely (in particular the laws of $Z_t,W_t$ are supported on a half-space). It is then a standard fact (see for example Theorem 22.2 in Billingsley Probability and Measure Third Edition) that to show $\mu_{Z_t} = \mu_{W_t}$ it suffices to show that $\E[e^{-\alpha Z_t}] = \E[e^{-\alpha W_t}]$ for all $\alpha \geq 0$. But $\alpha t_{d + 1} \geq 0$ so by \eqref{equalcharacteristics} we have
+\begin{equation}
+    \E[e^{-\alpha Z_t}] = \E[e^{-\sum_{i = 1}^{d + 1}\alpha t_i X_i}] = \E[e^{-\sum_{i = 1}^{d + 1}\alpha t_i Y_i}] = \E[e^{-\alpha W_t}].
+\end{equation}    
+\end{proof}
+
+\begin{lemma}\label{generallemma}
+Let $\mathcal{A}$ be some index set and suppose for each $n \in \mathbb{N}$ and $\alpha \in \mathcal{A}$ we have probability measures $\mu_{\alpha}^n$, $\mu_{\alpha}$ on $[-N,N]^{d} \times [0,\infty)$ such that 
+\begin{itemize}
+    \item for all $\lambda = (\lambda_1,\ldots,\lambda_{d+1}) \in \mathbb{R}^{d} \times [0,\infty)$ we have 
+    \begin{equation}\label{laplace}
+        \lim_{n\rightarrow\infty}\sup_{\alpha \in \mathcal{A}}\bigg|\int e^{-\lambda \cdot x}d\mu_{\alpha}^n(x) - \int e^{-\lambda \cdot x}d\mu_{\alpha}(x)\bigg| = 0.
+    \end{equation}
+    \item the family of measures $\{\mu_{\alpha}\}_{\alpha \in \mathcal{A}} \cup \{\mu_{\alpha}^n\}_{\alpha \in \mathcal{A}, n \in \mathbb{N}}$ is tight.
+\end{itemize}
+Then
+\begin{equation}
+    \lim_{n\rightarrow\infty}\sup_{\alpha \in \mathcal{A}}d^{\mathrm{Pr}}(\mu_{\alpha}^n,\mu_{\alpha}) = 0. 
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+Suppose not. Then we can find a sequence of $\alpha_k \in \mathcal{A}$ and $n_k\rightarrow \infty$ such that for some $\varepsilon > 0$, for all $k \in \mathbb{N}$ \begin{equation}\label{separation}d^{\mathrm{Pr}}(\mu_{\alpha_k}^{n_k},\mu_{\alpha_k}) \geq \varepsilon\end{equation} for all $k$. 
+Then by the tightness hypothesis we can find measures $\rho, \tilde{\rho}$ such the some subsequence of $\{\mu_{\alpha_k}^{n_k}\}_{k \geq 1}$ converges weakly to $\rho$ and some subsequence of $\{\mu_{\alpha_k}\}_{k \geq 1}$ converges weakly to $\tilde{\rho}$. By \eqref{separation}, $d^{\mathrm{Pr}}(\rho, \tilde{\rho}) \geq \varepsilon$. However, we compute that for all $\lambda = (\lambda_1,\ldots,\lambda_{d + 1}) \in \mathbb{R}^{d} \times [0,\infty)$, by \eqref{laplace} and the weak convergence assumption,
+\begin{equation}
+    \int e^{-\lambda \cdot x}d\rho(x) = \lim_{k\rightarrow \infty}\int e^{-\lambda \cdot x}d\mu_{\alpha_k}^{n_k}(x) = \lim_{k\rightarrow \infty}\int e^{-\lambda \cdot x}d\mu_{\alpha_k}(x)  = \int e^{-\lambda \cdot x}d\tilde{\rho}(x).
+\end{equation}
+Note that on $[-N,N]^{d} \times [0,\infty)$, $e^{-\lambda \cdot x}$ is bounded. Then, by 
+\Cref{lawrule}, $\rho = \tilde{\rho}$, a contradiction. 
+\end{proof}
+
+\begin{notation}
+    For a polish space $E$ we let $P(E)$ denote the space of probability measures on $E$ with the Prokhorov metric. 
+\end{notation}
+\begin{notation}
+Let $E,F$ be polish spaces. $\mu \in P(E)$ and $K: E \rightarrow P(F)$ a measurable probability kernel. Let $(X,Y)$ be a random variable such that $X \sim \mu$ and the conditional law of $Y$ given $X$ is $K(X)$. Then we denote the law of $Y$ by $\mu K$ and the law of the pair $(X,Y)$ by $\mu \otimes K$. 
+\end{notation}
+
+\begin{proposition}\label{kallenbergresult}
+    Let $E,F$ be polish spaces, $\mu_n,\mu \in P(E)$ such that $\mu_n \rightarrow \mu$ and suppose that $Q_n,Q: E\rightarrow P(F)$ are measurable probability kernels such that
+    \begin{equation}
+        x_n\rightarrow x \implies Q_n(x_n) \rightarrow Q(x)
+    \end{equation}
+    Then $\mu_nQ_n \rightarrow \mu Q$ and $\mu_n \otimes Q_n \rightarrow \mu \otimes Q$
+\end{proposition}
+\begin{proof}
+    The fact that $\mu_nQ_n \rightarrow \mu Q$ is exactly Corollary 5.28 in \cite{kallenberg}. Let $\tilde{Q}_n,\tilde{Q}: E \rightarrow P(E \times F)$ be the map $\tilde{Q}_n(x) = \delta_x \times Q_n(x)$ (resp. $\tilde{Q}(x) = \delta_x \times Q(x)$). Applying Corollary 5.28 to $\tilde{Q}_n, \tilde{Q}$ we see that $\mu_n \otimes Q_n = \mu_n\tilde{Q}_n \rightarrow \mu\tilde{Q} = \mu \otimes Q$. 
+\end{proof}
+
+\begin{proposition}\label{markovchainconvergence}
+ Let $E$ be a polish space. Suppose that $P_n, P: E \rightarrow P(E)$ are measurable probability kernels such that 
+ \begin{equation}\label{convergencehypothesis}
+    x_n \rightarrow x \implies P_n(x_n) \rightarrow P(x).
+ \end{equation}
+ Let $Q_n, Q: E \rightarrow P(E^{\mathbb{N}})$ be the map which sends $x$ to the law of the Markov chain with probability kernel $P_n$ (resp. $P$) started from $x$. Then
+  \begin{equation}
+    x_n \rightarrow x \implies Q_n(x_n) \rightarrow Q(x).
+ \end{equation}
+\end{proposition}
+\begin{proof}
+For $m \geq 1$ let $Q_n^m, Q^m: E \rightarrow P(E^m)$ be the map which sends $x$ to the law of the first m steps of the Markov chain with probability kernel $P_n$ (resp. $P$). It suffices to show that for all $m \geq 1$,
+\begin{equation}\label{inductivehypothesis}
+    x_n \rightarrow x \implies Q_n^m(x_n) \rightarrow Q^m(x).
+\end{equation}
+We will prove this result by induction. The case $m = 1$ follows from \eqref{convergencehypothesis}. Suppose it holds for some $m \geq 1$. Fix $x_n \rightarrow x$. By definition
+\begin{equation}
+    Q_n^{m + 1}(x_n) = P_n(x_n) \otimes Q_n^m \text{ and }Q^{m + 1}(x) = P(x) \otimes Q^{m}. 
+\end{equation}
+By \eqref{inductivehypothesis} we know that for any $y_n \rightarrow y$, $Q_n^m(y_n) \rightarrow Q^m(y)$. By \eqref{convergencehypothesis}, $P_n(x_n) \rightarrow P(x)$. Thus, by \Cref{kallenbergresult}, $Q_n^{m + 1}(x_n) \rightarrow Q^m(x)$. 
+
+\end{proof}
+
+\begin{proposition}
+ Let $E,F$ be polish spaces with $E$ compact. Let $\pi_E: E \times F \rightarrow E$ be the projection map. Fix $y\in F$. Suppose that $P_n, P: E \rightarrow P(E \times F)$ are measurable probability kernels such that $P$ is continuous and
+ \begin{equation}
+     \lim_{n\rightarrow \infty}\sup_{z \in E}d^{\mathrm{Pr}}\left(P_n(z),P(z)\right) = 0.
+ \end{equation} 
+ Let $Q_n, Q: E \rightarrow P((E \times F)^{\mathbb{N}})$ be the map which sends $x$ to the law of the Markov chain with transition kernel $P_n \circ \pi_E$ (resp. $P \circ \pi_E$) started from $(x,y)$. Then 
+ \begin{equation}\label{chainresult}
+     \lim_{n\rightarrow \infty}\sup_{z \in E}d^{\mathrm{Pr}}\left(Q_n(z),Q(z)\right) = 0.
+ \end{equation}
+\end{proposition}
+\begin{proof}
+Applying \Cref{markovchainconvergence} with every $P_n$ equal to $P$, we see that $Q$ is continuous. Now suppose that \eqref{chainresult} does not hold.  Then there exists $\varepsilon > 0$ and sequences $n_k, z_k$ for $k \geq 1$ such that
+\begin{equation}\label{epsilondistance}
+    d^{\mathrm{Pr}}\left(Q_{n_k}(z_k),Q(z_k)\right) \geq \varepsilon
+\end{equation}
+for all $k$. Upon passing to a subsequence (here is where we use that $E$ is compact) we can assume that $z_k \rightarrow z$. Then by \Cref{markovchainconvergence} and the continuity of $Q$,
+\begin{equation}
+    \lim_{k\rightarrow \infty}d^{\mathrm{Pr}}(Q_{n_k}(z_k),Q(z_k)) \leq \lim_{k\rightarrow \infty}d^{\mathrm{Pr}}(Q_{n_k}(z_k),Q(z)) + \lim_{k\rightarrow \infty}d^{\mathrm{Pr}}(Q(z),Q(z_k)) = 0,
+\end{equation}
+contradicting \eqref{epsilondistance}.
+\end{proof}
+
+\begin{comment}
+\begin{corollary}\label{markovchainconvergence}
+ Let $E,F$ be a polish spaces with $E$ compact and let $y \in F$. Let $E_n \subseteq E$ with projection maps $i_n: E \rightarrow E_n$ such that
+ \begin{equation}
+     \lim_{n\rightarrow \infty}\sup_{z \in E}|i_n(z) - z| = 0.
+ \end{equation}
+ Suppose that $P_n: E_n \rightarrow P(E_n \times F)$ and $P: E \rightarrow P(E \times F)$ are measurable probability kernels such that $P$ is continuous and
+ \begin{equation}
+     \lim_{n\rightarrow \infty}\sup_{z \in E}d^{\mathrm{Pr}}\left(P_n(i_n(z)),P(z)\right) = 0.
+ \end{equation}
+ Let $\pi_n: E_n \times F \rightarrow E_n$ and $\pi: E \times F \rightarrow E$ be the projection maps. Let $Q_n: E_n \rightarrow P((E_n \times F)^{\mathbb{N}})$ (resp. $Q: E \rightarrow P((E \times F)^{\mathbb{N}})$) be the map which sends $x$ to the law of the Markov chain with transition kernel $P_n \circ \pi_n$ (resp. $P \circ \pi$) started from $(x,y)$. Then 
+ \begin{equation}\label{chainresult}
+     \lim_{n\rightarrow \infty}\sup_{z \in E}d^{\mathrm{Pr}}\left(Q_n(i_n(z)),Q(z)\right) = 0.
+ \end{equation}
+\end{corollary}
+
+\begin{lemma}
+Let $E,F$ be polish spaces and $S$ some parameter space. Let $A_n,A: S \rightarrow P(E)$ be measurable maps and $f: E \rightarrow G$ a measurable map with discontinuity set $D_f$. Suppose that
+\begin{equation}
+    \lim_{n\rightarrow \infty}\sup_{s \in S}d^{\mathrm{Pr}}\left(A_n(s),A(s)\right) = 0,
+\end{equation}
+\begin{equation}
+    \lim_{r\rightarrow 0}\sup_{s \in S}A_z(s)(B_r(D_f)) = 0,
+\end{equation}
+and the collection $\{A(s): s \in S\}$ is tight. Then
+\begin{equation}
+    \lim_{n\rightarrow \infty}\sup_{s \in S}d^{\mathrm{Pr}}\left(f_{*}A_n(s),f_{*}A(s)\right) = 0
+\end{equation}
+ \end{lemma}
+
+\begin{lemma}
+Let $E$ be a polish space with $U \subseteq E$ open and $T: E^{\mathbb{N}} \rightarrow \mathbb{N}$ be the map $(x_1,x_2,\ldots) \rightarrow \inf\{k: x_k \notin U\}$.Let $P: E \rightarrow P(E)$ be some parameterized family of probability measures and $Q: E \rightarrow P(E^{\mathbb{N}})$ the corresponding family of markov chains (so $Q(x)$ is the law of the markov chain with transition kernel $P(x)$). Give $E^{\mathbb{N}}$ the normal distance function. Let $D_T \subseteq E^{\mathbb{N}}$ be the discontinuity set of $T$. Suppose that
+\begin{equation}
+    \lim_{r\rightarrow 0}\sup_{s \in S}P(s)(B_r(\partial U))
+\end{equation}
+and the collection $\{T_{*}Q(s)\}_{s \in S}$ is tight. 
+Then
+\begin{equation}
+    \lim_{r\rightarrow 0}\sup_{s \in S}Q(s)(B_r(D_T)) = 0.
+\end{equation}
+\end{lemma}
+
+
+ \begin{lemma}
+     Let $E$ be a polish space and $S$ some parameter space. Let $A_n, A: E \rightarrow P(E)$ be transition kernels on $E$ such that
+     \begin{equation}
+         \lim_{n\rightarrow \infty}\sup_{z \in E}d^{\mathrm{Pr}}\left(A_n(z), A(z)\right) = 0.
+     \end{equation}
+     Let $U \subseteq E$ be an open such that 
+     \begin{equation}
+         \lim_{r\rightarrow 0}\sup_{z \in E}A(s)(B_r(\partial U)) = 0.
+     \end{equation}
+     Let $Q: E \rightarrow P(E^{\mathbb{N}})$ the corresponding family of markov chains (so $Q(x)$ is the law of the markov chain with transition kernel $P(x)$)
+     and let $T: E^{\mathbb{N}} \rightarrow \mathbb{N}$ be the map which sends $(x_1,x_2,\ldots)$ to $\inf\{k: x_k \notin U\}$. Suppose also that the collection $\{T_{*}Q(z)\}_{z \in Z}$ is tight. Then
+     \begin{equation}
+         \lim_{n\rightarrow \infty}\sup_{z \in E}d^{\mathrm{Pr}}\left((\mathrm{id}_E,T)_{*}A_n(z), (\mathrm{id}_E,T)_{*}A(z)\right) = 0.
+     \end{equation}
+ \end{lemma}
+ \end{comment}

@@ -1,0 +1,409 @@
+\section{Discrete Geometry Preliminaries}
+In this section and the following section we work in the following setup. We fix a bounded, connected domain $U \subseteq \mathbb{R}^{d}$ and an open neighborhood $\mathcal{D}$ of $\overline{U}$. Additionally we fix a bounded orthogonal tiling graph $\mathcal{G} = (\mathcal{V},\mathcal{E})$ in $\mathbb{R}^{d}$ which covers $\mathcal{D}$ with zero perimeter at $\infty$. We let $X$ denote the singular set of the orthogonal tiling $\mathcal{G}$.   
+
+We assume that the mesh size of the tiling satisfies \begin{equation}\label{meshsizeassumption}
+\sup_{v \in \overline{\mathcal{V}[U]}}\mathrm{diam}(P_v) < \min\left(\frac{1}{4}d(\partial U, \partial \mathcal{D}), 1\right).\end{equation} 
+
+We now record some basic discrete geometry results that will be useful in the proof of energy convergence. A short computation as in Lemma 2.4 in \cite{bg-rw-sphere-packing} shows that for an edge $e = \{v,w\}$,\begin{equation}\label{dglem}d\mathrm{Vol}(Q_e) = \|v-w\|\mathrm{Vol}_{d-1}(P_v \cap P_w). \end{equation} 
+Under the assumption on the mesh size, for all $v \in \mathcal{V}[U]$, by \eqref{dglem}
+\begin{equation}\mathrm{Vol}_d(P_v) \leq \mathrm{Vol}_d(Q_v) = \frac{1}{d}\sum_{w\sim v}\mathrm{Vol}_{d-1}(P_w \cap P_v)\|w-v\|. \end{equation}
+This follows because every $(d-1)$ dimensional face of $P_v$ will border another polytope $P_w$ with $w \in \overline{\mathcal{V}[U]}$. Additionally, again using \eqref{dglem}, we find that
+\begin{equation}
+\mathrm{Vol}_d(\widetilde{U}) = \mathrm{Vol}_d\left(\bigcup_{e \in \widetilde{\mathcal{E}[U]}}Q_e\right) =  \sum_{e \in \widetilde{\mathcal{E}[U]}}\mathrm{Vol}_d(Q_e) = \frac{1}{d}\sum_{e = \{v,w\} \in \widetilde{\mathcal{E}[U]}}\mathrm{Vol}_{d-1}(P_v \cap P_w)\|v-w\|.
+\end{equation}
+
+\subsection{Connectedness}
+\begin{proposition}
+The graph $(\mathcal{V}[U],\mathcal{E}[U])$ is connected.
+\end{proposition}
+\begin{proof}
+Let $v,w \in \mathcal{V}[U]$. We will construct a path from $v$ to $w$ in $(\mathcal{V}[U],\mathcal{E}[U])$. Fix \begin{equation}v_0 \in \text{Int}(P_v) \cap U \text{ and } w_0 \in \text{Int}(P_w) \cap U.\end{equation} We first assume that $U$ is convex. For $h \in \langle v_0-w_0\rangle^{\perp}$ define the line segment \begin{equation}L_d \coloneq \{d + (1-t)v_0 + tw_0: t \in [0,1]\}.\end{equation}
+and define
+\begin{equation}
+    \rho = \min(d(v_0,\partial P_v), d(w_0,\partial P_w),d(L_0, \partial U)).
+\end{equation}
+If $\|h\| < \rho$, then one end of $L_h$ is in $P_v$, the other is in $P_w$, and $L_h \subseteq U$. Let $R$ be the union of all the $(d-2)$-dimensional faces of all the polytopes in the tiling. We claim there exists $h \in \langle v_0-w_0\rangle^{\perp}$ with $\|h\| < \rho$ such that $L_h \cap (X \cup R) = \emptyset$. 
+
+Let $P: \mathbb{R}^{d} \rightarrow \langle v_0-w_0\rangle^{\perp}$ be the orthogonal projection map. To show $L_h \cap (X \cup R) = \emptyset$ it suffices to show that $P(L_h) \cap P(X \cup R) = \emptyset$. But by definition $P(L_h) = \{h + P(v_0)\}$. Thus, to show $P(L_h) \cap P(X \cup R) = \emptyset$, we need to show $h + P(v_0) \notin P(X \cup R)$. Thus, to show the existence of the desired $h$, it suffices to show that
+\begin{equation}
+    \{h \in \langle v_0-w_0\rangle^{\perp}: \|h\| < \rho\} \setminus (-P(v_0) + P(X \cup R)) \neq \emptyset. 
+\end{equation}
+We will in fact show the much stronger statement,
+\begin{align}\label{strongerthing}
+    H^{d-1}(\{h \in \langle v_0 - w_0\rangle^{\perp}: \|h\| < \rho\} \setminus (-P(v_0) + P(X \cup R))) > 0.
+\end{align}
+To show \eqref{strongerthing}, since $H^{d-1}(\{h \in 
+\langle v_0 - w_0\rangle^{\perp}: \|h\| < \rho\}) > 0$, it suffices to show that \begin{equation}H^{d-1}(-P(v_0) + P(X\cup R)) = H^{d-1}(P(X \cup R)) = 0.\end{equation}
+Since $P$ is a 1-Lipschitz map, $H^{d-1}(P(X \cup R)) \leq H^{d-1}(X\cup R)$. Thus, we are reduced to showing that $H^{d-1}(X \cup R) = 0$. Since $R$ is a countable union of $(d-2)$-dimensional faces, $H^{d-1}(R) = 0$ and since $\mathcal{G}$ covers $\mathcal{D}$ with zero perimeter at $\infty$, $H^{d-1}(X) = 0$. Thus $H^{d-1}(X \cup R) = 0$ which shows the existence of a desired $h$. 
+Pick some $h \in \langle v_0-w_0\rangle^{\perp}$ with $\|h\| < \rho$ such that $L_h \cap (X \cup R) = \emptyset$. Since $L_h \cap X = \emptyset$, $L_h$ intersects only finitely many polytopes $\{P_v\}$. Then, using that $L_h \cap R = \emptyset$, we can construct a finite path from $v$ to $w$ in $(\mathcal{V}[U],\mathcal{E}[U])$. We have thus shown the result for convex open sets $U$. 
+
+Now we consider the case that $U$ is not convex. Let $\gamma: [0,1] \rightarrow U$ be a smooth path connecting $v_0$ to $w_0$ inside of $U$. Let $r < d(\gamma([0,1]), \partial U)$. By uniform continuity we can find $0 = t_0 < t_1 < \ldots < t_n = 1$ such that $\gamma \subseteq \bigcup_{i = 0}^{n}B_{r}(\gamma(t_i))$ and $\gamma(t_{i + 1}) \in B_{r}(\gamma(t_i))$ for all $0 \leq i < n$. Each $\mathcal{V}[B_{r}(\gamma(t_i))]$ is connected because balls are convex. Because $\gamma(t_{i + 1}) \in B_{r}(\gamma(t_i))$ for all $i$, we find that there is a path in $\mathcal{V}[U]$ between any polytope containing $\gamma(t_i)$ and any polytope containing $\gamma(t_{i + 1})$. By concatenating these paths, we construct a path between $v$ and $w$ in $\mathcal{V}[U]$.  
+
+\end{proof}
+
+
+\subsection{Zero Perimeter at $\infty$ Condition}
+We have the following important lemma which clarifies the name of the zero perimeter at $\infty$ condition and will be critical in proving the energy estimate in the following section.  
+\begin{proposition}\label{zeroperimeter}
+Let $\mathcal{H} = (\mathcal{V}_H,\mathcal{E}_H)$ be a connected subgraph of $\mathcal{G}$. Then there exists an increasing sequence of finite connected subgraphs $\mathcal{G}_{n} = (\mathcal{V}_n,\mathcal{E}_n)$ of $\mathcal{H}$ which increases to $\mathcal{H}$ such that
+\begin{equation}\label{perimsum0}\lim_{n\rightarrow \infty}\sum_{v \in \mathcal{V}_n}\sum_{\substack{w\sim_{\mathcal{H}} v \\ w\notin \mathcal{V}_n}}\mathrm{Vol}_{d-1}(P_w \cap P_v) = 0  \end{equation}
+where by $w\sim_{\mathcal{H}} v$ we mean that $w\sim v$ within $\mathcal{H}$.  
+\end{proposition}
+\begin{proof}
+For each $n \geq 1$ let $\{(x_j^n,r_j^n)\}_{j \geq 1}$ be a collection of pairs as in the definition of zero perimeter at $\infty$ such that $X \subseteq \bigcup_{j}B_{\frac{r_j^n}{2}}(x_j^n)$ and \begin{equation}\label{hausdorffcond}\lim_{n\rightarrow \infty}\sum_{j = 1}^{\infty}\frac{\mathrm{Vol}_d(\widetilde{B_{r_j^n}(x_j^n)}\cup B_{r_j^n}(x_j^n))}{r_j^n} = 0.\end{equation} 
+We assume without loss of generality that \begin{equation}\label{assumption}B_{\frac{r_j^n}{2}}(x_j^n) \cap X \neq \emptyset \text{ for all }j,n.\end{equation}  
+
+Now for each $j,n$ and $r > 0$ define the cutset \begin{equation}E(r,j,n) \coloneq \{e = \{v,w\} \in \mathcal{E}: v \in B_{r}(x_j^n), w \notin B_{r}(x_j^n)\}.\end{equation} We will use these cutsets to construct the graphs $(\mathcal{V}_n,\mathcal{E}_n)$. We now show that there exists a cutset with "small" perimeter as follows. First note that for each $e \in \mathcal{E}$ and $r,j,n$, \begin{equation}|\{r \in [0,\infty): e \in E(r,j,n)\}| \leq \|e\| \text{ and }e \in E(r,j,n) \implies e \in \widetilde{\mathcal{E}[B_{r}(x_j^n)]}.\end{equation} 
+Thus we can compute that 
+\begin{equation}\int_{\frac{r_j^n}{2}}^{r_j^n}\sum_{e \in E(r,j,n)}\mathrm{Vol}_{d-1}(H_e) dr \leq \sum_{e \in \widetilde{\mathcal{E}[B_{r_j^n}(x_j^n)]}}\mathrm{Vol}_{d-1}(H_e)\|e\| \leq d\mathrm{Vol}_{d}(\widetilde{B_{r_j^n}(x_j^n)})  \end{equation}
+and hence there exists $s_j^n \in \left(\frac{r_j^n}{2},r_j^n\right)$ such that \begin{equation}\label{cutsetcond}\sum_{e \in E(s_j^n,j,n)}\mathrm{Vol}_{d-1}(H_e) \leq 2d\frac{\mathrm{Vol}_{d}(\widetilde{B_{r_j^n}(x_j^n)})}{r_j^n}. \end{equation} For each $n \geq 1$ define \begin{equation}A_n \coloneq \mathcal{V}_{H} \setminus \left(\bigcup_{j = 1}^{\infty}B_{s_j^n}(x_j^n)\right).\end{equation}
+
+We claim that $A_n$ is finite for all $n$. Indeed, by definition of $X$, any limit point of $A_n$ must lie in $X$. But for all $x \in X$, there exists $j \geq 1$ such that $x \in B_{\frac{r_j^n}{2}}(x_j^n) \subseteq B_{s_j^n}(x_j^n)$ and hence $d(x,A_n) \geq d(x,\partial B_{s_j^n}(x_j^n)) > 0$. We also claim that for all $v \in \mathcal{V}_{H}$, $v \in A_n$ for all but finitely many $n$. Indeed, by \eqref{hausdorffcond}, $\lim_{n\rightarrow \infty}\sup_{j}s_j^n = 0$ and also by \eqref{assumption},
+\begin{equation}\label{impactassumption}
+    \bigcup_{j = 1}^{\infty}B_{s_j^n}(x_j^n) \subseteq B_{2\sup_{j \geq 1}s_j^n}(X). 
+\end{equation}
+But for all but finitely many $n$,
+\begin{equation}
+    2\sup_{j \geq 1}s_j^n < d(v,X). 
+\end{equation}
+and hence $v \notin B_{2\sup_{j\geq 1}s_j^n}(X)$ so $v \in A_n$. 
+
+ We now define a sequence $\{k_n\}_{n \geq 1}$ so that $\{A_{k_n}\}$ is increasing. Let $k_1 = 1$. Now suppose we have defined $k_n$. Since $A_{k_n}$ is finite, $d(A_{k_n},X) > 0$. Thus, we can find some $k_{n + 1} > k_n$ sufficiently large so that $2\sup_{j \geq 1} s_j^{k_{n + 1}} < d(A_{k_n},X)$. Then by 
+ \eqref{impactassumption}, $A_{k_n} \subseteq A_{k_{n + 1}}$. Recursively defining $k_n$ in this way it is clear that $\{A_{k_n}\}$ is an increasing sequence which exhausts $\mathcal{V}_{H}$. 
+ 
+ Now fix some particular $v \in \mathcal{V}_H$ and define $(\mathcal{V}_n,\mathcal{E}_n)$ to be the connected component of $v$ in the subgraph of $\mathcal{H}$ induced by $A_{k_n}$ (for all large enough $n$ so that $v \in A_{k_n}$). We need to show that $(\mathcal{V}_n,\mathcal{E}_n)$ really does increase to all of $\mathcal{H}$. Let $w \in \mathcal{V}_H$. There exists a finite path $v = v_0,v_1,\ldots, v_n = w$ in $\mathcal{V}_H$ from $v$ to $w$. Then, because $A_{k_n}$ increases to all of $\mathcal{V}_H$, there exists some $m$ large enough so that $v_i \in A_{k_m}$ for all $0 \leq i \leq n$. Thus $w \in \mathcal{V}_m$ so $(\mathcal{V}_n,\mathcal{E}_n)$ really does increase to $\mathcal{V}_H$. 
+
+ 
+ Now we seek to verify \eqref{perimsum0}. Note that since $\mathcal{V}_{H}\setminus A_{k_n} \subseteq \bigcup_{j = 1}^{\infty}B_{r_j^{k_n}}(x_j^{k_n})$. 
+ \begin{equation}\label{usecutset}
+ \begin{split}
+ \{(v,w) \in \mathcal{E}_H: v \in \mathcal{V}_n, w\notin \mathcal{V}_n\} & \subseteq 
+     \{(v,w) \in \mathcal{E}_{\mathcal{H}}: v \in A_{k_n}, w\notin A_{k_n}\} \\&\subseteq \bigcup_{j = 1}^{\infty}\{(v,w) \in \mathcal{E}_{\mathcal{H}}: v\notin B_{s_j^{k_n}}(x_j^{k_n}), w \in B_{s_j^{k_n}}(x_j^{k_n})\}
+\\ &\subseteq \bigcup_{j = 1}^{\infty} E(s_j^{k_n},j,k_n).
+\end{split}
+ \end{equation}
+Combining \eqref{cutsetcond} and \eqref{usecutset} we compute
+\begin{equation}
+\begin{split}
+    \limsup_{n\rightarrow \infty}\sum_{v \in \mathcal{V}_n}\sum_{\substack{w\sim_{\mathcal{H}} v \\ w\notin \mathcal{V}_n}}\mathrm{Vol}_{d-1}(P_v \cap P_w) &\leq \limsup_{n\rightarrow \infty}\sum_{j = 1}^{\infty}\sum_{e \in E(s_j^{k_n},j,k_n)}\mathrm{Vol}_{d-1}(P_v \cap P_w)
+\\ &\leq 2d\limsup_{n\rightarrow \infty} \sum_{j = 1}^{\infty}\frac{\mathrm{Vol}_d(\widetilde{B_{r_j^{k_n}}(x_j^{k_n})})}{r_j^{k_n}} = 0.
+    \end{split}
+\end{equation}
+\end{proof}
+
+
+
+\subsection{Discrete Poincar\'{e} Inequality}
+To prove $L^{\infty}$ convergence in higher dimensions under restrictions on the tilings, we will need a discrete analogue of the Poincar\'{e} Inequality. First, we have the following two elementary geometric lemmas. 
+\begin{lemma}\label{simplelemma}
+For any edge $e = \{v,w\} \in \mathcal{E}$ in an orthogonal tiling in $\mathbb{R}^{d}$, any unit vector $n \in S^{d-1}$, and $A > 0$
+\begin{equation}\mathrm{Vol}_d(\{x + tn: x \in P_v \cap P_w, t \in [0,A]\}) = A \mathrm{Vol}_{d-1}(P_v \cap P_w)\bigg|\bigg\langle n, \frac{v-w}{\|v-w\|}\bigg\rangle\bigg|. \end{equation}
+\end{lemma}
+\begin{proof}
+Assume without loss of generality that $P_v \cap P_w \subseteq \{(x_1,\ldots,x_d) \in \mathbb{R}^{d}: x_d = 0\}$. Define $\phi: \mathbb{R}^{d} \rightarrow \mathbb{R}^{d}$ by $\phi(x,t) = x + tn$. The Jacobian of $\phi$ is $|n_d|$ (where $n_d$ is the d-th component of $n$) and so
+\begin{align*}\mathrm{Vol}_d(\{x + tn: x \in P_v \cap P_w, t \in [0,A]\})  &= \int_{\phi((P_v \cap P_w) \times [0,A]))} 1 dx  = \int_{(P_v \cap P_w) \times [0,A]} |n_d| dx \\ &= A\mathrm{Vol}_{d-1}(P_v \cap P_w)|n_d| = A\mathrm{Vol}_{d-1}(P_v \cap P_w)\bigg|\bigg\langle n, \frac{v-w}{\|v-w\|}\bigg\rangle\bigg|.   \end{align*}
+\end{proof}
+
+\begin{lemma}\label{hauslemma}
+Let $X \subseteq \mathbb{R}^{d}$ with $H^{d-1}(X) = 0$ and $v \in \mathbb{R}^{d}\setminus\{0\}$. Then
+\begin{equation}
+    \mathrm{Vol}_d(\{x + tv: x \in X, t \in \mathbb{R}\}) = 0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We assume without loss of generality that $v = (0,0,\ldots,1)$. Let $\pi: \mathbb{R}^{d} \rightarrow \mathbb{R}^{d-1}$ be the projection map onto the first $d - 1$ coordinates. Since $\pi$ is Lipschitz, $H^{d-1}(\pi(X)) = 0$ and hence $\lambda^{d-1}(\pi(X)) = 0$. But by definition
+\begin{equation}
+    \{x + tv: t \in \mathbb{R}, x \in X\} = \pi(X) \times \mathbb{R}. 
+\end{equation}
+so
+\begin{equation}
+    \mathrm{Vol}_{d}(\{x + tv: t \in \mathbb{R}, x \in X\}) = \mathrm{Vol}_{d}(\pi(X) \times \mathbb{R}) = 0.
+\end{equation}
+
+\end{proof}
+
+\begin{notation}
+For any set $A \subseteq \mathcal{V}$ and function $g: A \rightarrow \mathbb{R} $, we also consider $g$ by abuse of notation to be a function  $g: P_{A} \rightarrow \mathbb{R}$ by defining $g(x) = g(v)$ for $x \in P_v$. 
+\end{notation}
+This result and the proof (in the case of finite tilings) is Lemma 9.1 in \cite{eymard-fvm}. Fix $j \in \{1,\ldots,d\}$ and let $\pi_j: \mathbb{R}^{d} \rightarrow \mathbb{R}^{d-1}$ be the projection map that removes the $j$-th coordinate. For $x \in \mathbb{R}^{d-1}$ let $L_x = \pi_j^{-1}(x)$ and $V_x = \{v \in A: P_v \cap L_x \neq \emptyset\}$. Let $\{e_j\}_{1 \leq j \leq d}$ denote the standard basis vectors of $\mathbb{R}^{d}$. 
+
+\begin{proposition}\label{poinccolumns}
+Fix some set $A \subseteq \mathcal{V}[U]$ whose induced subgraph is connected and let $g: B_1A\rightarrow \mathbb{R}$ be a function with $g = 0$ on $\partial A$. Then for each $j \in \{1,\ldots,d\}$,
+    \begin{equation}
+        \int_{\pi_j(P_A)}\sup(|g(v)|: v \in V_x)^2 dx \leq \mathrm{diam}(Q_A)\mathcal{D}(g,\overline{\mathcal{E}[A]}) 
+    \end{equation}
+\end{proposition}
+\begin{proof}
+Let $Y$ be the union of the ridges of all the polytopes in the tiling (ie. the union of all the $(d-2)$-dimensional faces). Then since $H^{d-1}(X \cup Y) = 0$, $\mathrm{Vol}_{d-1}(\pi_j(X\cup Y)) = 0$. 
+For $e = \{v,w\} \in \overline{\mathcal{E}[A]}$ define $f_e: \pi_j(P_A) \rightarrow \{0,1\}$ by \begin{equation}f_e(x) = \textbf{1}\left(L_x \text{ intersects }P_v \cap P_w \right).\end{equation}
+Because $g \equiv 0$ on $\partial A$, for almost every $x \in \pi_j(P_A)$ (in particular so long as $x \notin \pi_j(X \cup Y)$)
+\begin{equation}\label{geometry}\max(|g(v)|: v \in V_x) \leq \sum_{e \in \overline{\mathcal{E}[A]}}|\nabla g(e)|f_e(x). \end{equation}
+Now note that
+\begin{equation}
+    x \notin \pi_j(X) \implies L_x \cap X = \emptyset \implies |V_x| < \infty
+\end{equation}
+and
+\begin{equation}
+   f_e(x) = 1 \text{ and }\langle e_j, e\rangle = 0 \implies L_x \cap Y \neq \emptyset \implies x \in \pi_j(Y).
+\end{equation}
+
+By Cauchy-Schwarz and \eqref{geometry}, for almost every $x \in \pi_j(P_A)$ (in particular so long as $x \notin \pi_j(X \cup Y)$)
+\begin{equation}\label{cs}\begin{split}\max(|g(v)|: v \in V_x)^2 &\leq \left(\sum_{e \in \overline{\mathcal{E}[A]}}|\nabla g(e)|f_e(x) \right)^2 \\ &\leq \left(\sum_{e = \{v,w\} \in \overline{\mathcal{E}[A]}}\frac{|\nabla g(e)|^2}{|\langle e_j, v-w\rangle|}f_e(x) \right)\left(\sum_{e = \{v,w\} \in \overline{\mathcal{E}[A]}}|\langle e_j, v-w\rangle| f_e(x)\right). \end{split}\end{equation}
+
+
+
+Orient $L_x$ so it points in the direction $e_j$. Suppose $L_x$ enters and leaves $Q_A$ in the order $v_0,v_1,\ldots,v_n$ where $v_i \in Q_A$ for all $i$, $v_0,v_n \in \partial A$ and $v_i \sim v_{i + 1}$ for $i < n$. Then for all $i < n$, $\langle e_j, v_{i +1} - v_i\rangle > 0$ and hence by telescoping,
+
+\begin{equation}\label{telescope}\sum_{e = \{v,w\} \in \overline{\mathcal{E}[A]}}|\langle e_j, v-w\rangle |f_e(x) = \bigg|\sum_{i = 0}^{n-1}\langle e_j, v_{i + 1} - v_i\rangle\bigg| =  |\langle e_j, v_n - v_0\rangle| \leq \mathrm{diam}(Q_{A}).\end{equation}
+Additionally, we compute that for all $e = \{v,w\} \in \overline{\mathcal{E}[A]}$,
+\begin{equation}\label{integrate}\begin{split}\int_{\pi_j(P_A)}f_e(x) dx = \mathrm{Vol}_{d-1}(\pi_j(P_v \cap P_w)) = \bigg|\bigg\langle e_j, \frac{v-w}{\|v-w\|}\bigg\rangle\bigg|\mathrm{Vol}_{d-1}(P_v \cap P_w)
+\end{split}\end{equation}
+
+Integrating both sides of 
+\begin{equation}
+\begin{split}
+    \int_{\pi_j(P_A)}\max(|g(v)|: v \in V_x)^2 dx &\leq \mathrm{diam}(Q_A)\int_{\pi_j(P_A)}\sum_{e = \{v,w\} \in \overline{\mathcal{E}[A]}}\frac{|\nabla g(e)|^2}{|\langle e_j, v-w\rangle|}f_e(x)dx \\ &\leq \mathrm{diam}(Q_A)\sum_{e = \{v,w\} \in \overline{\mathcal{E}[A]}}\frac{|\nabla g(e)|^2}{|\langle e_j, v-w\rangle|}\bigg|\bigg\langle e_j, \frac{v-w}{\|v-w\|}\bigg\rangle\bigg|\mathrm{Vol}_{d-1}(P_v \cap P_w) 
+    \\ &= \mathrm{diam}(Q_A)\sum_{e = \{v,w\} \in \overline{\mathcal{E}[A]}}\frac{\mathrm{Vol}_{d-1}(P_v \cap P_w)}{\|v-w\|}|\nabla g(e)|^2.
+\end{split}
+\end{equation}
+
+\end{proof}
+
+
+\begin{corollary}[Discrete Poincar\'{e} Inequality]\label{poincare}
+Let $A$ be a collection of vertices in $\mathcal{V}[U]$ whose induced subgraph is connected.
+Let $g: B_1A \rightarrow \mathbb{R}$ be a function with $g \equiv 0$ on $\partial A \coloneq B_1A\setminus A$. Then \begin{equation}\|g\|_{L^2(P_{A})}^2 \leq \mathrm{diam}(Q_{A})^2\mathcal{D}(g,A).\end{equation}
+\end{corollary}
+\begin{proof}
+This is a simple consequence of Fubini's theorem. 
+\end{proof}
+
+\begin{corollary}\label{poincuseful}
+Let $A \subseteq \mathcal{V}[U]$ be an arbitrary collection of vertices. Let $g: \overline{\mathcal{V}[U]}\rightarrow \mathbb{R}$ be a function which is zero on $\overline{\mathcal{V}[U]}\setminus A$. Defining \begin{equation}
+    D_{A} \coloneq \sup\bigg\{\mathrm{diam}\left(Q_{L}\right): L \text{ a connected component of A} \bigg\}
+\end{equation}
+We find that 
+\begin{equation}\label{realbound}\|g\|_{L^2(P_A)}^2  \leq D_A^2\mathcal{D}(g,\overline{\mathcal{E}[A]})  \end{equation}
+\end{corollary}
+\begin{proof}
+For each connected component $L$ of $A$ it is clear from \Cref{poincare} that \begin{equation}\|g\|_{L^2(P_L)}^2 \leq \mathrm{diam}(Q_L)^2 \mathcal{D}(g,\overline{\mathcal{E}[L]}) \leq D_A^2\mathcal{D}(g,\overline{\mathcal{E}[L]}).  \end{equation}
+For different connected components $L_1,L_2$ of $A$, $\overline{\mathcal{E}[L_1]},\overline{\mathcal{E}[L_2]}$ are disjoint. Thus, by summing over all the connected components we arrive at \eqref{realbound}. 
+    
+\end{proof}
+
+
+\subsection{Exit Time Bound}
+In this subsection will prove a useful bound for the expected exit time for the random walk reflected off of $\infty$. We first need to show that linear functions minimize energy on tilings with zero perimeter at $\infty$. 
+
+\begin{proposition}[Linear Functions Minimize Energy]\label{linearmin}
+Let $A \subseteq \mathcal{V}[U]$ be a set of vertices whose induced subgraph is connected and let $x_i: B_1A\rightarrow \mathbb{R}$ be the projection function to the i-th coordinate. Then the function which minimizes the energy $E_{A}(f) \coloneq\sum_{e \in \overline{E[A]}}a(e)|\nabla f(e)|^2$ among all functions $f: B_1A\rightarrow \mathbb{R}$ with $f = x_i$ on $\partial A$ is exactly the projection function $x_i$. 
+\end{proposition}
+\begin{proof} 
+Let $\phi: B_1A \rightarrow \mathbb{R}$ be any non-zero, bounded function with $\phi \equiv 0$ on $\partial A$ and $E_{A}(\phi) < \infty$. We will seek to show that $E_{A}(x_i + \phi) > E_{A}(x_i)$. It is clear from the definition that \begin{equation}E_{A}(x_i + \phi) = E_{A}(x_i) + E_{A}(\phi) + 2\sum_{e \in \overline{\mathcal{E}[A]}}a(e)\nabla x_i(e)\nabla \phi(e).\end{equation} It thus suffices to show that $\sum_{e \in \overline{\mathcal{E}[A]}}a(e)\nabla x_i(e)\nabla \phi(e) = 0$. 
+
+By \Cref{zeroperimeter}, we can find a sequence of finite connected subgraphs $\mathcal{G}_n\ = (\mathcal{V}_n,\mathcal{E}_n)$ of $(B_1A,\overline{\mathcal{E}[A]})$ which increases to $(B_1A,\overline{\mathcal{E}[A]})$ and with \begin{equation}\lim_{n\rightarrow \infty}\sum_{v \in \mathcal{V}_n}\sum_{\substack{w\sim v, v \notin \mathcal{V}_n}}\mathrm{Vol}_{d-1}(P_v \cap P_w) = 0.\end{equation} Let $\dot{\mathcal{V}}_n = \mathcal{V}_n\setminus \partial A$ and $\dot{\mathcal{E}_n} = \{e = \{v,w\} \in \mathcal{E}_n: \text{ at least one of }v,w \in \dot{\mathcal{V}_n}\}$. By Lemma 2.2 in \cite{bg-rw-sphere-packing} we see that that
+\begin{equation}\label{linearlaplacezero}
+    -\Delta_a^{\mathcal{G}}x_i(v) = 0\ \text{ for all }v \in A.
+\end{equation} Then we compute by the integration by parts lemma, \Cref{ibp}, that
+\begin{equation}\begin{split}\bigg|\sum_{e \in \dot{\mathcal{E}_n}}a(e)\nabla x_i(e)\nabla \phi(e)\bigg| &= \bigg|\sum_{v \in \dot{V_n}}\Delta_a^{\mathcal{G}_n} x_i(v) \phi(v)\bigg| \\ &= \bigg|\sum_{v \in \dot{V_n}}\sum_{\substack{w\sim v \\ w\notin V_n}}a(w,v)(v_i - w_i)\phi(v) \bigg| \\ &\leq \sup_{v}|\phi(v)|\sum_{v \in \dot{V_n}}\sum_{\substack{w\sim v\\ w\notin V_n}}\mathrm{Vol}_{d-1}(P_w \cap P_v). \end{split}\end{equation}
+Taking $n\rightarrow \infty$ completes the proof. 
+\end{proof}
+
+\begin{proposition}[Exit Time Bound]\label{exittimebound}
+Let $(X_t)_{t \geq 0}$ be the continuous-time random walk reflected off of $\infty$ on $\mathcal{G}$ with rate function $\frac{\pi(v)}{\mathrm{Vol}_d(P_v)}$. Let $A \subseteq \mathcal{V}[U]$ be a non-empty subset such that its induced subgraph is connected and $T \coloneq \inf\{t: X_t \in \mathcal{V}\setminus A\}$. Then
+    \begin{equation}
+        \sup_{v \in A}\E_{v}[T] \leq \frac{\mathrm{diam}\left(Q_{A}\right)^2}{d}.
+    \end{equation}
+\end{proposition}
+\begin{proof}
+Define $u(v) = \E_{v}[T]$, $F(v) = \frac{\mathrm{diam}(Q_A)^2 - \|v-x\|^2}{d}$ and $u_{\lambda}(v) = E_{v}\bigg[\frac{1 - e^{-\lambda T}}{\lambda}\bigg]$
+  \end{proof}
+  Define the bilinear form $\mathcal{E}_{A}(f,g) \coloneq \sum_{e \in \overline{\mathcal{E}[A]}}a(e) \nabla f(e)\nabla g(e)$. By \eqref{linearlaplacezero}, for all $v \in A$,
+\begin{equation}
+    \sum_{w\sim v}a(w,v)(w-v)=0.
+\end{equation}
+Thus, using \eqref{conductances} and \eqref{dglem}, we compute
+\begin{equation}
+\begin{split}
+    -\Delta_a^{\mathcal{G}} F(v)
+    &= \frac{1}{d}\sum_{w\sim v}a(w,v)
+    \left(\|w-x\|^2-\|v-x\|^2\right)\\
+    &= \frac{1}{d}\sum_{w\sim v}a(w,v)
+    \left(\|w-v\|^2+2\langle w-v,v-x\rangle\right)\\
+    &= \frac{1}{d}\sum_{w\sim v}a(w,v)\|w-v\|^2\\
+    &= \frac{1}{d}\sum_{w\sim v}
+    \mathrm{Vol}_{d-1}(P_w\cap P_v)\|w-v\|\\
+    &= \sum_{w\sim v}\mathrm{Vol}_d(Q_{v,w})\\
+    &= \mathrm{Vol}_d(Q_v).
+\end{split}
+\end{equation}
+
+  Fix a function $h: B_1A \rightarrow \mathbb{R}$ with $h \equiv 0$ on $\partial A$ which is bounded with finite $\mathcal{E}_A$ energy. By an integration by parts argument similar to the one in \Cref{linearmin}, we find that
+  \begin{equation}
+      \mathcal{E}_A(F,h) = \sum_{v \in A}\mathrm{Vol}_d(Q_v)h(v).
+  \end{equation}
+  Also, since $w_{\lambda}(x) \coloneq \E_{x}[e^{-\lambda T}]$ is an energy minimizer, by taking the first variation we find that
+\begin{equation}\label{347}
+    \mathcal{E}_A(w_{\lambda},h) + \sum_{v \in A}\mathrm{Vol}_d(P_v)w_{\lambda}(v)h(v) = 0
+\end{equation}
+and hence
+\begin{equation}\label{348}
+    \mathcal{E}_A(u_{\lambda},h) + \sum_{v \in A}\mathrm{Vol}_d(P_v)u_{\lambda}(v)h(v) = \sum_{v \in A}\mathrm{Vol}_d(P_v)h(v).
+\end{equation}
+Now take $h = \max(u_{\lambda} - F, 0)$. It is easy to check that $h$ is bounded with finite dirichlet energy because $u_{\lambda}, F$ are bounded with finite dirichlet energy. It is clear that $\mathcal{E}_A(w_{\lambda}-F,h) \geq 0$ and we can also compute by combining \eqref{347} and \eqref{348} that
+\begin{equation}
+    \mathcal{E}_A(u_{\lambda} - F, h) = - \sum_{v \in A}\mathrm{Vol}_d(P_v)(u_{\lambda} - F)(v)h(v)  + \sum_{v \in A}(\mathrm{Vol}_d(P_v) - \mathrm{Vol}_d(Q_v))h(v) \leq 0.
+\end{equation}
+Thus $\mathcal{E}_A(u_{\lambda} - F,h) = 0$ and hence $u_{\lambda} \leq F$. Thus
+\begin{equation}
+    u(x) = \lim_{\lambda \rightarrow o}u_{\lambda}(x) \leq F(x) = \frac{\mathrm{diam}(Q_A)^2}{d}.
+\end{equation}
+
+\begin{comment}
+\begin{proof}
+The proof strategy is to bound the exit time by finding a clever submartingale involving the exit time. The primary difficulty lies in dealing with the case where $\partial A$ is infinite. The proof can be simplified substantially when $\partial A$ is finite. Let $(X_{\xi})_{\xi \in \Xi}$ be the discrete-time random walk reflected off of $\infty$ on $\mathcal{G}$. Fix $x \in A$. By \Cref{hitabeforeb2}, \begin{equation}
+    \E_{x}[T] = \E_{x}\bigg[\sum_{\xi \in \Xi_{\mathcal{V}\setminus A}}\frac{\mathrm{Vol}_d(P_{X_{\xi}})}{\pi(X_{\xi})}\bigg] = \E_{x}\bigg[\sum_{\xi \in \Xi_{\partial A}}\frac{\mathrm{Vol}_d(P_{X_{\xi}})}{\pi(X_{\xi})}\bigg].
+\end{equation} Let $A_n \subseteq A$ be a sequence of finite sets which increases to $A$, contains $x$, and such that the induced subgraph of each $A_n$ is connected. We will show that for each $n \geq 1$,
+\begin{equation}
+    \E_{x}\bigg[\sum_{\xi \in \Xi_{\partial A}, X_{\xi} \in A_n}\frac{\mathrm{Vol}_d(Q_{X_{\xi}})}{\pi(X_{\xi})}\bigg] \leq \frac{\mathrm{diam}(Q_A)^2}{d}. 
+\end{equation}
+Fix $\varepsilon > 0$ and let $B_1\cup \ldots \cup B_m$ be a decomposition of $\partial A \setminus B_1A_n$ into disjoint sets such that $\mathrm{diam}(B_i) \leq \varepsilon$ for all $i$. Let $w_i \in B_i$ for each $i$. We will construct the desired submartingale using a Markov chain whose state space is $B_1A_n \cup \{w_1,\ldots,w_m\}$.
+
+ For each $i = 1,\ldots,m$ let $p_i: B_1A \rightarrow \mathbb{R}$ be the function minimizing $E_{A}$ (as defined in \Cref{linearmin}) which is equal to $1$ on $B_i$ and $0$ on $(A_n \cup \partial A)\setminus B_i$. Similarly for $w \in A_n \cup (B_1A_n \cap \partial A)$ let $u^{w}$ be the function minimizing $E_{A}$ which is equal to $1$ on $w$ and $0$ on $(A_n\cup \partial A)\setminus \{w\}$. Note by additivity of energy minimizing functions that \begin{equation}\label{sumto1}\sum_{i = 1}^{m}p_i + \sum_{w \in A_n \cup \\ (B_1A_n \cap \partial A)}u^w \equiv 1.\end{equation} We can now define the Markov chain $(X^n_j)_{j \geq 0}$ on $B_1A_n \cup \{w_1,\ldots,w_m\}$ whose transition function $p$ is given by 
+\begin{equation}
+    p(w_i, w_i) = 1 \text{ for all } 1 \leq i \leq m,
+\end{equation}
+\begin{equation}
+    p(v,v) = 1 \text{ for all }v \in B_1A_n \cap \partial A ,
+    \end{equation}
+    \begin{equation}p(v,w) = \frac{a(v,w)}{\pi(v)} \text{ for all }v \in A_n \text{ with } v\sim w,
+    \end{equation}
+    \begin{equation}
+    p(v,w_i) = p_i(v) \text{ and }p(v,w) = u^w(v) \text{ for }v \in B_1A_n\setminus (A_n \cup \partial A).\end{equation}
+ Let $\tau^n = \inf\{j: X_n^j \in \{w_1\ldots,w_m\} \cup (B_1 A_n \cap \partial A)\}$. 
+Now define \begin{equation}M_j = \|X^n_j - x\|^2 - d\sum_{\substack{i < j \\ X^n_i \in A_n}}\frac{\mathrm{Vol}_d(Q_{X_i^n})}{\pi(X_i^n)} + \varepsilon\mathrm{diam}(Q_A)j.\end{equation} We claim that $M_{\tau^n \wedge j}$ is a submartingale. By construction of $M$ it suffices to show that for all $v \in B_1A_n \cup \{w_1,\ldots,w_m\}$,
+\begin{equation}\label{needed}
+    \E_v\bigg[\|X_1^n - x\|^2 - \|v - x\|^2 - d\frac{\mathrm{Vol}_d(Q_{v})}{\pi(v)}1_{v \in A_n} + \varepsilon\mathrm{diam}(Q_A)\bigg] \geq 0.
+\end{equation}
+If $v \in (B_1A_n \cap \partial A) \bigcup \{w_1,\ldots,w_m\}$ then \eqref{needed} is immediate. Now consider the case that $v \in A_n$. Then we compute  by \eqref{dglem} and \eqref{linearlaplacezero},
+\begin{equation}
+\begin{split}
+    \E_v\bigg[\|X_1^n - x\|^2 - \|v-x\|^2\bigg] &= \sum_{w\sim v}\frac{a(w,v)}{\pi(v)}\left(\|w - x\|^2 - \|v - x\|^2\right) \\ &= \sum_{w\sim v}\frac{a(w,v)}{\pi(v)}[\|w-v\|^2 + 2\langle w-v, x - v\rangle]
+    \\&= \frac{1}{\pi(v)}\sum_{w\sim v}\mathrm{Vol}_{d-1}(P_w \cap P_v)\|w-v\| + 2\sum_{w\sim v}\frac{a(v,w)}{\pi(v)}\langle w - v, v - x\rangle
+    \\ &= d\frac{\mathrm{Vol}_d(Q_v)}{\pi(v)}.
+    \end{split}
+\end{equation}
+Now consider the case that $v \in B_1A_n\setminus (A_n \cup \partial A)$. We compute that
+\begin{equation}
+\begin{split}
+    \E_{v}\bigg[\|X_1^n - x\|^2 - \|v - x\|^2\bigg] & = \E_{v}[\|X_1^n - v\|^2] + 2\E_{v}[\langle X_1^n - v, v - x\rangle] \\&\geq 2\E_{v}[\langle X_1^n - v, v - x\rangle] \\ &= 2\sum_{i = 1}^{m}p_i(v)\langle w_i - v, v - x\rangle + 2\sum_{w \in A_n \cup (B_1A_n \cap \partial A)}u^{w}(v)\langle w - v, v - x\rangle.
+    \\ &\coloneq 2h(v)
+    \end{split}
+\end{equation}
+where we define $h: B_1A \rightarrow \mathbb{R}$ by \begin{equation}h(s) = \sum_{i = 1}^{m}p_i(s)\langle w_i - v, v - x\rangle + \sum_{w \in A_n\cup (B_1A_n \cap \partial A)}u^w(s)\langle w-v,v-x\rangle.\end{equation} By definition of the $p_i$ and $u^w$, $h$ minimizes $E_A$ among all functions which agree with it on $A_n \cup \partial A$. Define $L: B_1A\rightarrow \mathbb{R}$ by $L(s) = \langle s-v,v-x\rangle$. Because $L$ is linear, by \Cref{linearmin}, it minimizes $E_{A}$ among all functions which agree with it on $A_n \cup \partial A$. For all $s \in B_i$, $p_i(s) = 1$, $p_j(s) = 0$ for $i \neq j$ and $u^{w}(s) = 0$ for all $w \in A_n \cup (B_1A_n \cap \partial A)$. Thus,
+\begin{equation}
+    |(L - h)(s)| = |\langle s - w_i, v - x\rangle| \leq \varepsilon \mathrm{diam}(Q_A).
+\end{equation}
+Additionally, $L = h$ on $A_n \cup (B_1A_n \cap \partial A)$. Thus, by the maximum principle, \Cref{maximumprinciple}, $|(L - h)(s)| \leq \varepsilon\mathrm{diam}(Q_A)$ for all $s \in B_1A$. But $L(v) = 0$, so $|h(v)| \leq \varepsilon\mathrm{diam}(Q_A)$. This completes the proof that $M_{j\wedge \tau^n}$ is a submartingale. 
+
+Because $M_{j\wedge \tau^n}$ is a submartingale, for all $j \geq 0$,
+\begin{equation}
+    \E_x\bigg[\|X^n_{j\wedge \tau^n} - x\|^2 - d\sum_{\substack{i < j \wedge \tau^n \\ X^n_i \in A_n}}\frac{\mathrm{Vol}_d(Q_{X_i^n})}{\pi(X_i^n)} + \varepsilon\mathrm{diam}(Q_A)(j\wedge \tau^n)\bigg] \geq 0
+\end{equation}
+and hence
+\begin{equation}
+  d\E_{x}\bigg[\sum_{\substack{i < j \wedge \tau^n \\ X^n_i \in A_n}}\frac{\mathrm{Vol}_d(Q_{X_i^n})}{\pi(X_i^n)}\bigg] \leq \E_{x}[\|X^n_{j\wedge \tau^n} - x\|^2] + \varepsilon\mathrm{diam}(Q_A)\E_{x}[j \wedge \tau^n] 
+\end{equation}
+for all $j$. Thus, by the monotone convergence theorem
+\begin{equation}
+  d\E_{x}\bigg[\sum_{\substack{i < \tau^n \\ X^n_i \in A_n}}\frac{\mathrm{Vol}_d(Q_{X_i^n})}{\pi(X_i^n)}\bigg] \leq \E_{x}[\|X^n_{\tau^n} - x\|^2] + \varepsilon\mathrm{diam}(Q_A)\E_{x}[\tau^n] 
+\end{equation}
+Now we note that for $v \in B_1A_n\setminus (A_n \cup \partial A)$ and $w \in A_n$, by \Cref{hitabeforeb1},
+\begin{equation}
+    p(v,w) = u^w(v) = \pr_{v}[X_{\xi} \notin A_n \cup \partial A \text{ for all }\xi < \tau_{w}] 
+\end{equation}
+Thus, we have the following equalities in distribution,
+\begin{equation}\label{eqd}
+\begin{split}
+    \tau^n &\stackrel{d}{=} \#\{\xi \in \Xi_{\partial A}: X_\xi \in B_1 A_n\} + 1 \\ \#\{j < \tau^n: X_j^n = w\} &\stackrel{d}{=} \#\{\xi \in \Xi_{\partial A}: X_{\xi} = w\} \text{ for all }w \in A_n
+    \end{split}
+\end{equation}
+The first equality in distribution tells us that the distribution of $\tau^n$ is independent of the choice of decomposition $B_1 \cup \ldots \cup B_m$ and hence, taking $\varepsilon\rightarrow 0$ we get the inequality 
+\begin{equation}
+  d\E_{x}\bigg[\sum_{\substack{j < \tau^n \\ X^n_j  \in A_n}}\frac{\mathrm{Vol}_d(Q_{X_j^n})}{\pi(X_i^n)}\bigg] \leq \E_{x}[\|X^n_{\tau^n} - x\|^2] \leq \mathrm{diam}(Q_A)^2.
+\end{equation}
+Then by the second line in \eqref{eqd}, we have that 
+\begin{equation}
+ d\E_{x}\bigg[\sum_{\substack{\xi \in \Xi_{\partial A} \\ X_{\xi} \in A_n}}\frac{\mathrm{Vol}_d(Q_{X_{\xi}})}{\pi(X_{\xi})}\bigg] = d\E_{x}\bigg[\sum_{\substack{j < \tau^n \\ X^n_j  \in A_n}}\frac{\mathrm{Vol}_d(Q_{X_j^n})}{\pi(X_i^n)}\bigg] \leq \E_{x}[\|X^n_{\tau^n} - x\|^2] \leq \mathrm{diam}(Q_A)^2.  
+\end{equation}
+Taking $n\rightarrow \infty$ completes the proof. 
+
+\end{proof}
+\end{comment}
+
+\subsection{Totally Disconnected Singularity Sets}
+The goal of this section is to show that if the singular set of an orthogonal tiling graph is totally disconnected then we can define the value of the continuous-time random walk reflected off of $\infty$ on the graph at the infinite times in such a way that it becomes continuous.
+
+
+\begin{comment}
+If $x \notin X$, then we can find such a set $U$ just by using that $\mathbb{R}^d\setminus X$ is open. 
+
+Now consider the case that $x \in X$. Because $X$ is closed, it is locally compact. Thus $X$ is a totally disconnected locally compact hausdorff space and it is a standard fact (see, for example, Proposition 3.1.7 in \cite{topological-groups-tkachenko}) that such spaces have small inductive dimension 0, and hence have a basis of clopen sets. 
+
+Thus, we can find some set $W$ such that $x \in W \subseteq X \cap B_{\varepsilon/2}(x)$ and $W$ is clopen in the relative topology on $X$. Now define $A = (\mathbb{R}^d\setminus B_{\varepsilon}(x)) \cup (X\setminus W)$. Note that $A$ and $W$ are both closed as sets in $\mathbb{R}^d$. Define the open set
+\begin{equation}
+    U = \{z \in \mathbb{R}^d: d(z,W) < d(z,A) \}.
+\end{equation}
+It is clear that $U$ is open and $x \in U \subseteq B_{\varepsilon}(x)$. By construction $\partial U \subseteq \{z: d(z,W) = d(z,A)\}$. Suppose for the sake of contradiction that there exists $z \in \partial U \cap X$. Consider first the case that $z \in W$. Clearly $d(z,W) = 0$ and Also $z \notin A$ and $A$ is closed so $d(z,A) > 0$. Now consider the case that $z \notin W$. As $z \in A$, $d(z,A) = 0$. But $W$ is closed and $z\notin W$, $d(z,W) > 0$.
+
+\end{comment}
+
+In this subsection unless otherwise stated we work with a general weighted graph $\mathcal{G} = (\mathcal{V},\mathcal{E})$. We let $(X_t)_{t \geq 0}$ denote the continuous-time random walk reflected off of $\infty$ on this graph with any rate function. We recall the notion of an end of a graph.
+\begin{definition}
+Let $\mathcal{P}$ be the set of rays in $\mathcal{G}$. We define an equivalence relation on $\mathcal{P}$ by saying $P \sim Q$ if there exists another ray $R$ such that $R$ contains infinitely many vertices from both $P$ and $Q$. An equivalence class of $\mathcal{P}$ under this relation is called an end of $\mathcal{G}$. 
+\end{definition}
+Let $\{\mathcal{V}_n\}$ be a sequence of finite subsets of $\mathcal{V}$ which increases to all of $\mathcal{V}$. From Lemma 5.4 of \cite{gwynne2025randomwalkreflectedinfinity}, there is a bijection $\omega \rightarrow \{C_n(\omega)\}_{n \geq 1}$ between ends $\omega$ of $\mathcal{G}$ and sequences $\{C_n\}_{n \geq 1}$ of connected components of $\mathcal{V}\setminus \mathcal{V}_n$ where $C_n \subseteq C_{n-1}$ for all $n$. If an end $\omega$ is represented by a ray $P$, $C_n(\omega)$ is exactly the connected component of $\mathcal{V}\setminus \mathcal{V}_n$ which contains infinitely many vertices of $P$. For an end $\omega$ of $\mathcal{G}$ and $n \geq 1$ we define $E_n^{\omega} = \{\omega' \in \{\text{Ends of }\mathcal{G}\}: C_n(\omega) = C_n(\omega')\}$.
+
+\begin{lemma}\label{embedcont}
+Suppose we have a map $i: \{\text{Ends of }\mathcal{G} \}\rightarrow \mathbb{R}^{d}$ such that for every end $\omega$ of $\mathcal{G}$ there exists an appropriate sequence of finite subsets of $\mathcal{V}$ increasing to $\mathcal{V}$ such that
+\begin{equation}\label{icondition}
+    \lim_{n\rightarrow \infty}\max\left(\sup_{x \in C_n(\omega)}|i(\omega) - x|,\sup_{\omega' \in E_n^{\omega}}|i(\omega) - i(\omega')|\right) = 0.
+\end{equation}
+We define a modification $(\tilde{X}_t)_{t \geq 0}$ of $(X_t)_{t \geq 0}$ as follows. Let $T_{\infty}$ be the set of times where $(X_t)_{t \geq 0}$ takes value in the set of ends of $\mathcal{G}$. We define $(\tilde{X}_{t})_{t \geq 0}$ so that it agrees with $(X_t)_{t \geq 0}$ away from $T_{\infty}$. For $t \in T_{\infty}$ we define $\tilde{X}_{t} = i(X_t)$. Then $(\tilde{X}_t)_{t \geq 0}$ is almost surely continuous on $T_{\infty}$.  
+\end{lemma}
+\begin{proof}
+Let $t \in T_{\infty}$ where $X_t = \omega$. By \eqref{icondition}, to prove continuity it suffices to show that for any $n \geq 1$, we can find $\varepsilon > 0$ such that for all $s \in (t-\varepsilon, t + \varepsilon)$, $X_s \in C_n(\omega) \cup E_n^{\omega}$.  By Proposition 5.5 in \cite{gwynne2025randomwalkreflectedinfinity}, for any $n \geq 1$, there exists $\varepsilon > 0$ such that for all $s \in (t-\varepsilon, t + \varepsilon)\setminus T_{\infty}$, $X_s \in C_n(\omega)$. 
+
+Now let $s \in (t-\varepsilon,t + \varepsilon) \cap T_{\infty}$ so that $X_s = \omega'$. To complete the proof, it suffices to show that $C_n(\omega) = C_n(\omega')$, or equivalently that $C_n(\omega) \cap C_n(\omega') \neq \emptyset$. Again applying Proposition 5.5 in \cite{gwynne2025randomwalkreflectedinfinity}, there exists $\delta > 0$ so that for all $s' \in (s - \delta, s + \delta)\setminus T_{\infty}$, $X_{s'} \in C_n(\omega')$. Now by construction if we choose some
+\begin{equation}
+    0 < \eta < \min(\delta, \epsilon - |s-t|)
+\end{equation}
+then
+\begin{equation}\label{timeinclusion}(s,s + \eta)\setminus T_{\infty} \subseteq \left((t-\varepsilon,t + \varepsilon) \cap (s - \delta, s + \delta)\right)\setminus T_{\infty} \subseteq X^{-1}(C_n(\omega) \cap C_n(\omega')).\end{equation} By Theorem 1.5i) in \cite{gwynne2025randomwalkreflectedinfinity}, almost surely, $T_{\infty}$ has Lebesgue measure zero and so the left-hand side (and hence the right hand side) of \eqref{timeinclusion} is non-empty. Thus $C_n(\omega) \cap C_n(\omega')$ is non-empty.
+
+\end{proof}
+
+We now seek to show that for orthogonal tiling graphs whose singularity set is totally disconnected that we can find an embedding map as in \Cref{embedcont}. We first record the following elementary topological lemma. 
+\begin{lemma}\label{toplemma}
+Let $X \subseteq \mathbb{R}^d$ be a closed and totally disconnected set. Then for any $x \in \mathbb{R}^d$ and $\varepsilon > 0$ we can find an open set $U$ such that $x \in U \subseteq B_{\varepsilon}(x)$ and $\partial U \cap X = \emptyset$.
+\end{lemma}
+\begin{proof}
+By Theorem 1.4.5 in \cite{dimension-theory-engelking}, $X$ has small inductive dimension zero. The result then follows from Proposition 1.12 in \cite{dimension-theory-engelking}.
+
+\end{proof}
+
+\begin{proposition}\label{extendcontinuous}
+Let $\mathcal{G} = (\mathcal{V},\mathcal{E})$ be a bounded orthogonal tiling graph whose singular set is totally disconnected. Then there exists an embedding map $i: \{\text{Ends of } \mathcal{G}\} \rightarrow \mathbb{R}^{d}$ which satisfies \eqref{icondition}. 
+\end{proposition}
+\begin{proof}
+Let $v_1,v_2.\ldots$ be some ray in $\mathcal{G}$. By compactness, we know that there exists some subsequential limit $x$ of the $v_i$'s. We claim that $\lim_{n\rightarrow \infty}v_n = x$. Indeed, by \Cref{toplemma}, for all $\varepsilon > 0$, there exists some open set $V \subseteq B_{\varepsilon}(x)$ with $x \in V$ such that $\partial V \cap X = \emptyset$. Since $\partial V \cap X = \emptyset$, we see that $\partial V$ intersects only finitely many polytopes. Thus, the ray $v_1,v_2.\ldots$ can only exit $B_{\varepsilon}(x)$ finitely many times and hence $\limsup_{n\rightarrow \infty}|v_n - x| \leq \varepsilon$. Since $\varepsilon$ was arbitrary $\lim_{n\rightarrow \infty}v_n = x$. In particular, we have shown that any ray in $\mathcal{G}$ converges to a unique limit. 
+
+Now suppose another ray $w_1,w_2,\ldots$ is equivalent to $v_1,v_2,\ldots,$. Then there exists another ray $p_1,p_2,\ldots$ which contains infinitely many of each of the $v_i$'s and $w_i$'s. Thus some subsequence of $p_1,p_2,\ldots,$ converges to $\lim_{n\rightarrow \infty}v_n = x$, and hence $\lim_{n\rightarrow \infty}p_n = x$. But $p_1,p_2,\ldots$ contains infinitely many of the $w_i$'s as well so some subsequence of the $w_i$'s converges to $x$, and hence $\lim_{n\rightarrow \infty}w_n = x$.
+
+Let $i$ be the map which sends an end represented by the ray $v_1,v_2,\ldots$ to $\lim_{n\rightarrow \infty}v_n$. We have just shown that this map is well-defined. We claim that $i$ satisfies \eqref{icondition}. 
+
+Fix an end $\omega$ of $\mathcal{G}$. For all $n \geq 1$ we know there exists an open set $V_n \subseteq B_{\frac{1}{n}}(i(\omega))$ with $i(\omega) \in V_n$ such that $\partial V_n$ intersects only finitely many polytopes. Let $\mathcal{V}_n$ be an increasing sequence of finite subsets of $\mathcal{G}$ such that $\mathcal{V}_n$ contains all vertices whose polytopes intersect $\partial V_1,\ldots,\partial V_n$. Then it is clear that for all $x \in C_n(\omega)$, $|x - i(\omega)| \leq \frac{1}{n}$ and for any end $\omega'$ with $C_n(\omega) = C_n(\omega')$, $|i(\omega) - i(\omega'))| \leq \frac{1}{n}$. 
+\end{proof}
+\begin{remark}
+    Together \Cref{embedcont} and \Cref{extendcontinuous} imply that if the singular set of an orthogonal tiling graph is totally disconnected, there is a modification of the continuous-time random walk reflected off of $\infty$ on the graph which is continuous at the infinite times. On such a graph, if instead of considering the normal continuous-time random walk reflected off of $\infty$ which jumps between states we consider the variant that linearly interpolates between states, this linearly interpolated walk becomes a genuinely continuous function after redefining the value of the walk at the infinite times. 
+\end{remark}

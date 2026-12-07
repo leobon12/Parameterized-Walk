@@ -1,0 +1,149 @@
+\section{Convergence of the Energy}
+In this section we show that the energy of the difference between the discrete and continuous PDE solutions goes to zero as the mesh size goes to zero. Fix an open set $V$ such that $U \Subset V \Subset \mathcal{D}$ and $d(\partial U, \partial V) > \frac{1}{2}d(\partial U,\partial \mathcal{D})$. By the assumption in \eqref{meshsizeassumption}, $\widehat{U} \subseteq V$. We will work with a function $u_{C}: \mathcal{D}\rightarrow \mathbb{R}$ such that $u_C \in C^{1,1-\overline{\delta}}_{\text{loc}}(\mathcal{D})$ for some $0 < \overline{\delta} < 1$. Let $A \subseteq \mathcal{V}[U]$ be a collection of vertices whose induced subgraph is connected and define the mesh size \begin{equation}\varepsilon \coloneq \min\left(\sup_{v \in B_1A}\mathrm{diam}(P_v)\right)\end{equation} 
+
+Let $\overrightarrow{\mathcal{E}[A]}$ be the set of directed edges of $\mathcal{V}$ with at least one endpoint in $A$. Define the vector fields $\theta,\tilde{\theta}: \overrightarrow{\mathcal{E}[A]}\rightarrow \mathbb{R}$ by  \begin{equation}\theta(w,v) = \int_{P_w \cap P_v}\frac{\nabla u_C(y) \cdot (w-v)}{\|w-v\|} dy\end{equation} and \begin{equation}\tilde{\theta}(w,v) = \int_{P_w \cap P_v}\frac{\nabla u_C(y)\cdot (w-v) - (u_C(w) - u_C(v))}{\|w-v\|}dy.\end{equation}
+Note that these definitions are flipped from \cite{bg-rw-sphere-packing} and that $\tilde{\theta}(w,v) = \theta(w,v) - (\nabla_a^{\mathcal{G}}u_C)(w,v)$. Let \begin{equation}M_{u_C}\coloneq \sup_{y \in V}|u_C(y)|,\ \ M_{\nabla u_C} \coloneq\sup_{y \in V}\|\nabla u_C(y)\|,\ \text{ and }M_{\overline{\delta}} \coloneq [\nabla u_C]_{C^{0,1-\overline{\delta}}(V)} = \sup_{x,y \in V}\frac{|\nabla u_C(x) - \nabla u_C(y)|}{|x-y|^{1 - \overline{\delta}}}.\end{equation} 
+It is clear that \begin{equation}\label{thetabound}|\theta(v,w)| \leq M_{\nabla u_C}\mathrm{Vol}_{d-1}(P_w \cap P_v).\end{equation} We also note by the mean value theorem that for each edge $\{v,w\} \in \overline{\mathcal{E}[A]}$ there exists $t \in [0,1]$ such that $u_C(w) - u_C(v) = \nabla u_C(v + t(w-v))\cdot (w-v)$. Thus
+for all $y \in P_w \cap P_v$,
+\begin{equation}
+\begin{split}
+    |\nabla u_C(y) \cdot (w-v) - (u_C(w) - u_C(v))| &= |\left(\nabla u_C(y) - \nabla u_C(v + t(w-v)\right)) \cdot (w-v)| \\ &\leq M_{\overline{\delta}}|y - (v + t(w-v))|^{1 - \overline{\delta}}\|w-v\|
+    \\ &\leq M_{\overline{\delta}}\varepsilon^{1-\overline{\delta}}\|w-v\|
+    \end{split}
+\end{equation}
+and hence 
+\begin{equation}\label{tildethetabound}|\tilde{\theta}(v,w)| \leq M_{\overline{\delta}}\mathrm{Vol}_{d-1}(P_w \cap P_v)\varepsilon^{1 - \overline{\delta}}.\end{equation}
+
+\subsection{Infinite Volume Case}
+We first consider the case that the tiling may be infinite. The proof for finite tilings is similar but easier. Suppose $\mu$ is a measure on $\mathcal{D}$ which satisfies the decay condition \eqref{decaycondition} and $u_{C} \in C^{1,1-\overline{\delta}}(\mathcal{D})$ solves $-\Delta u_C + u_C \mu = 0$. The existence of functions $u_C \in C^{1,1-\overline{\delta}}_{\text{loc}}(\mathcal{D})$ satisfying this PDE follows from \Cref{continuousfeynmankacformula}. 
+
+\begin{proposition}[$L^2$ Convergence For Infinite Tilings]\label{energyinfinitecase}
+Suppose $u_D: B_1A\rightarrow \mathbb{R}$ minimizes \begin{equation}\sum_{e \in \overline{\mathcal{E}[A]}}a(e)\nabla u(e)^2 + \sum_{v \in A}\mu(P_v)u(v)^2\end{equation} among all functions with $u = u_C$ on $\partial A$.  Then
+\begin{equation}
+\begin{split}
+&\sum_{e \in \overline{\mathcal{E}[A]}}a(e)|\nabla (u_D - u_C)(e)|^2 + \sum_{v \in A}\mu(P_v)(u_D - u_C)(v)^2 \\ &\leq dM_{\overline{\delta}}^2\varepsilon^{2(1 - \overline{\delta})}\mathrm{Vol}_d(Q_A) + M_{\nabla u_C}^2\varepsilon^2\mu(P_A)\end{split}\end{equation}
+\end{proposition}
+\begin{proof}
+
+
+Let $\mathcal{G}_n = (\mathcal{V}_n,\mathcal{E}_n)$ be a sequence of finite connected induced subgraphs of  $(B_1A,\overline{\mathcal{E}[A]})$ increasing to $(B_1A,\overline{\mathcal{E}[A]})$ such that
+\begin{equation}\label{zeroperimenergy}
+    \lim_{n\rightarrow \infty}\sum_{v \in \mathcal{V}_n}\sum_{\substack{\{w,v\} \in \overline{\mathcal{E}[A]} \\ w\notin \mathcal{V}_n}}\mathrm{Vol}_{d-1}(P_w \cap P_v) = 0.
+\end{equation}
+The existence of such a sequence of graphs follows from \Cref{zeroperimeter}. Let $\dot{\mathcal{V}_n} = \mathcal{V}_n\cap A$ and $\partial \mathcal{V}_n = \mathcal{V}_n\setminus A$. For each $n \geq 1$ let $u_D^n: \mathcal{V}_n \rightarrow \mathbb{R}$ solve
+\begin{equation}
+    \begin{cases}
+        -\Delta_a^{\mathcal{G}_n}u_D^n + \mu(P_v)u_D^n = 0 \text{ in }\dot{\mathcal{V}_n}\\ u_D^n = u_C \text{ on }\partial \mathcal{V}_n
+    \end{cases}
+\end{equation}
+Let $\dot{\mathcal{E}_n} = \{e = \{v,w\} \in \mathcal{E}_n: \text{ at least one of }v,w \in \dot{\mathcal{V}}_n\}$. Using the integration by parts result, \Cref{ibp}, we compute
+\begin{equation}
+\begin{aligned}
+&\sum_{e \in \dot{\mathcal{E}}_n} a(e) |\nabla (u_D^n - u_C)(e)|^2 
+  + \sum_{v \in \dot{\mathcal{V}}_n} \mu(P_v)(u_D^n - u_C)(v)^2 \\
+&= -\sum_{v \in \dot{\mathcal{V}}_n} \Delta_a^{\mathcal{G}_n}(u_D^n - u_C)(v) (u_D^n - u_C)(v)
+   + \sum_{v \in \dot{\mathcal{V}}_n} \mu(P_v)(u_D^n - u_C)(v)^2 \\
+&= \sum_{v \in \dot{\mathcal{V}}_n} \big[-\Delta_a^{\mathcal{G}_n}(u_D^n - u_C)(v)
+   + \mu(P_v)(u_D^n - u_C)(v)\big](u_D^n - u_C)(v) \\
+&= \sum_{v \in \dot{\mathcal{V}}_n} [\Delta_a^{\mathcal{G}_n}u_C(v) - \mu(P_v)u_C(v)](u_D^n - u_C)(v).
+\end{aligned}
+\end{equation}
+We now want to compute $\Delta_{a}^{\mathcal{G}_n}u_C(v) - \mu(P_v)u_C(v)$. We first note that by the divergence theorem, \Cref{divergencetheorem}, for all $v \in A$,
+\begin{equation}\mathrm{div}_{\mathcal{G}}(\theta)(v) = \sum_{w\sim v}\int_{P_v \cap P_w}\frac{\nabla u_C(y) \cdot (w-v)}{\|w-v\|} dy =   \int_{P_v}u_C(y) d\mu.\end{equation}
+Using this we compute that for all $v \in \dot{\mathcal{V}_n}$,
+\begin{equation}
+\begin{split}
+    \Delta_a^{\mathcal{G}_n}u_C(v) - \mu(P_v)u_C(v) &= \mathrm{div}_{\mathcal{G}_n}(\nabla_a^{\mathcal{G}}u_C)(v) - \mu(P_v)u_C(v)  \\ &=
+\mathrm{div}_{\mathcal{G}_n}(\theta - \tilde{\theta})(v) - \mu(P_v)u_C(v) \\ &= -\mathrm{div}_{\mathcal{G}_n}(\tilde{\theta})(v) + \mathrm{div}_{\mathcal{G}}(\theta)(v) - \sum_{\substack{\{w,v\} \in \overline{\mathcal{E}[A]} \\ w\notin \mathcal{V}_n}}\theta(w,v) - \mu(P_v)u_C(v)
+\\ &= -\mathrm{div}_{\mathcal{G}_n}(\tilde{\theta})(v) - \sum_{\substack{\{w,v\} \in \overline{\mathcal{E}[A]} \\ w \notin \mathcal{V}_n}}\theta(w,v) + \left(\int_{P_v}(u_C(y) - u_C(v)) d\mu\right).
+    \end{split}
+\end{equation}
+From here we compute that for each $n \geq 1$,
+\begin{equation}\label{threetermsbound}
+\begin{aligned}
+    &\sum_{e \in \dot{\mathcal{E}}_n}a(e)|\nabla (u_D^n - u_C)(e)|^2 + \sum_{v \in \dot{\mathcal{V}_n}}\mu(P_v)(u_D^n - u_C)(v)^2  \\&=\sum_{v \in \dot{\mathcal{V}}_n}\bigg[-\mathrm{div}_{\mathcal{G}_n}(\tilde{\theta})(v) -\left(\sum_{\substack{\{w,v\} \in \overline{\mathcal{E}[A]} \\ w\notin \mathcal{V}_n}}\theta(w,v)\right) + \left(\int_{P_v}(u_C(y) - u_C(v)) d\mu\right)\bigg](u_D^n - u_C)(v)
+    \end{aligned}
+\end{equation}
+The summation in \eqref{threetermsbound} splits into three sums. We bound each term separately. We will repeatedly make use of the elementary inequality $ab \leq \frac{1}{2}a^2 + \frac{1}{2}b^2$. To bound the first term in \eqref{threetermsbound} we compute using \eqref{tildethetabound},
+\begin{equation}\label{laplaciantermbound}
+\begin{aligned}
+    &-\sum_{v \in \mathcal{V}_n}\mathrm{div}_{\mathcal{G}_n}(\tilde{\theta})(v)(u_D^n - u_C)(v) = \sum_{e \in \dot{\mathcal{E}}_n}\tilde{\theta}(e)\nabla (u_D^n - u_C)(e) \\ &\leq \sum_{e \in \dot{\mathcal{E}}_n}M_{\overline{\delta}}\varepsilon^{1 - \overline{\delta}}\mathrm{Vol}_{d-1}(H_e)|\nabla(u_D^n - u_C)(e)| \\&\leq  \frac{1}{2}\sum_{e \in \dot{\mathcal{E}}_n}M_{\overline{\delta}}^2\varepsilon^{2(1 - \overline{\delta})}\mathrm{Vol}_{d-1}(H_e)\|e\| + \frac{1}{2}\sum_{e \in \dot{\mathcal{E}}_n}\frac{\mathrm{Vol}_{d-1}(H_e)}{\|e\|}\nabla (u_D^n - u_C)(e)^2
+    \\ &\leq \frac{1}{2}M_{\overline{\delta}}^2d\varepsilon^{2(1 - \overline{\delta})}\mathrm{Vol}_{d}(Q_{\dot{\mathcal{V}}_n}) + \frac{1}{2}\sum_{e \in \dot{\mathcal{E}}_n}\frac{\mathrm{Vol}_{d-1}(H_e)}{\|e\|}\nabla (u_D^n - u_C)(e)^2.
+    \end{aligned}
+\end{equation}
+For the last equality we have used \eqref{dglem}. To bound the second term in \eqref{threetermsbound} we compute, using \Cref{thetabound},
+\begin{equation}\label{boundarytermbound}
+\begin{split}
+\bigg|\sum_{v \in \dot{\mathcal{V}}_n}\left(\sum_{\substack{\{w,v\} \in \overline{\mathcal{E}[A]} \\ w\notin \mathcal{V}_n}}\theta(w,v)\right)(u_D^n - u_C)(v)\bigg| &\leq 2\sup_{v \in A}|u_C(v)|\sum_{v \in \dot{\mathcal{V}}_n}\sum_{\substack{\{w,v\} \in \overline{\mathcal{E}[A]} \\ w\notin \mathcal{V}_n}}M_{\nabla u_C}\mathrm{Vol}_{d-1}(P_v \cap P_w) \\ &\leq 2M_{u_C}M_{\nabla u_C}\sum_{v \in \dot{\mathcal{V}}_n}\sum_{\substack{\{w,v\} \in \overline{\mathcal{E}[A]} \\ w\notin \mathcal{V}_n}}\mathrm{Vol}_{d-1}(P_v \cap P_w).
+\end{split}
+\end{equation}
+Finally we compute for all $v \in A$ we have the bound 
+\begin{equation}
+\bigg|\int_{P_v}(u_C(y) - u_C(v)) d\mu\bigg| \leq \int_{P_v}M_{\nabla u_C}|y-v|d\mu \leq M_{\nabla u_C}\varepsilon \mu(P_v).
+\end{equation}
+and hence 
+\begin{equation}\label{coefficienttermbound}
+\begin{split}
+    \bigg|\sum_{v \in \dot{\mathcal{V}_n}}\left(\int_{P_v}(u_C(y) - u_C(v)) d\mu \right)(u_D^n - u_C)(v)\bigg| &\leq \sum_{v \in \dot{\mathcal{V}}_n}M_{\nabla u_C}\varepsilon \mu(P_v)|u_D^n - u_C|(v)
+\\ &\leq \frac{1}{2}\sum_{v \in \dot{\mathcal{V}}_n}\mu(P_v)(u_D^n - u_C)(v)^2 + \frac{1}{2}\sum_{v \in \dot{\mathcal{V}}_n}M_{\nabla u_C}^2\varepsilon^2 \mu(P_v)
+\\ &\leq \frac{1}{2}\sum_{v \in \dot{\mathcal{V}}_n}\mu(P_v)(u_D^n - u_C)(v)^2 + \frac{1}{2}M_{\nabla u_C}^2\varepsilon^2 \mu(P_{\dot{\mathcal{V}}_n}).
+\end{split}
+\end{equation}
+Plugging \eqref{laplaciantermbound}, \eqref{boundarytermbound} and \eqref{coefficienttermbound} into \eqref{threetermsbound} and rearranging we find that 
+\begin{equation}
+    \begin{aligned}
+        &\sum_{e \in \dot{\mathcal{E}}_n} a(e) |\nabla (u_D^n - u_C)(e)|^2 
+  + \sum_{v \in \dot{\mathcal{V}}_n} \mu(P_v)(u_D^n - u_C)(v)^2 \\ &\leq M_{\overline{\delta}}^2d\varepsilon^{2(1 - \overline{\delta})}\mathrm{Vol}_d(Q_{\dot{\mathcal{V}}_n}) + 4M_{u_C}M_{\nabla u_C}\sum_{v \in \dot{\mathcal{V}_n}}\sum_{\substack{\{w,v\} \in \overline{\mathcal{E}[A]} \\ w\notin \mathcal{V}_n}}\mathrm{Vol}_{d-1}(P_v \cap P_w) + M_{\nabla u_C}^2\varepsilon^2\mu(P_{\dot{\mathcal{V}}_n}).
+    \end{aligned}
+\end{equation}
+Then, for any $n \geq k$,
+\begin{equation}\label{nkbound}\begin{aligned}&\sum_{e \in \dot{\mathcal{E}}_k}a(e)|\nabla (u_D^n - u_C)(e)|^2 + \sum_{v \in \dot{\mathcal{V}}_k}\mu(P_v)(u_D^n - u_C)(v)^2 \\ & \leq M_{\overline{\delta}}^2d\varepsilon^{2(1 - \overline{\delta})}\mathrm{Vol}_d(Q_{\dot{\mathcal{V}}_n}) + 4M_{u_C}M_{\nabla u_C}\sum_{v \in \dot{\mathcal{V}_n}}\sum_{\substack{\{w,v\} \in \overline{\mathcal{E}[A]} \\ w\notin \mathcal{V}_n}}\mathrm{Vol}_{d-1}(P_v \cap P_w) + M_{\nabla u_C}^2\varepsilon^2\mu(P_{\dot{\mathcal{V}}_n}) \end{aligned}\end{equation}
+Taking the limit as $n\rightarrow \infty$ in \eqref{nkbound}, using the approximation result, \Cref{approx} and \eqref{zeroperimenergy},
+\begin{equation}\begin{split}&\sum_{e \in \dot{\mathcal{E}}_k}a(e)|\nabla (u_D - u_C)(e)|^2 + \sum_{v \in \dot{\mathcal{V}}_k}\mu(P_v)(u_D - u_C)(v)^2 \\ &\leq M_{\overline{\delta}}^2d\varepsilon^{2(1 - \overline{\delta})}\mathrm{Vol}_d(Q_{A}) + M_{\nabla u_C}^2\varepsilon^2\mu(P_{A}) 
+\end{split}\end{equation}
+Taking the limit as $k\rightarrow \infty$ completes the proof. 
+\end{proof}
+
+\subsection{Finite Volume Case}
+We also have a slightly more general energy estimate in the case that our orthogonal tiling graph is finite. Here we take that $u_C \in C_{\text{loc}}^{1,1-\overline{\delta}}(\mathcal{D})$ is a solution to $-\Delta u_C + u_C \mu = \nu$ where $\mu$ is a measure on $\mathcal{D}$ and $\nu$ is a signed measure on $\mathcal{D}$ such that $\mu,|\nu|$ satisfy the decay condition \eqref{decaycondition}. The proof is quite similar to the proof of \Cref{energyinfinitecase} so we don't justify it in as much detail. 
+
+\begin{proposition}[$L^2$ Convergence For Finite Tilings]\label{energyfinitecase}
+Let $u_D: B_1A\rightarrow \mathbb{R}$ solve \begin{equation}
+    \begin{cases}
+        -\Delta_a^{\mathcal{G}}u_D(v) + \mu(P_v)u_D(v) = \nu(P_v) &\text{ in }A\\ u_D(v) = u_C(v)& \text{ on }\partial A.
+    \end{cases}
+\end{equation}
+
+Then
+\begin{equation}
+\begin{split}
+  &\sum_{e \in \overline{\mathcal{E}[A]}}a(e)\nabla (u_D - u_C)(e)^2 + \sum_{v \in A}\mu(P_v)(u_D - u_C)(v)^2 \\ &\leq dM_{\overline{\delta}}^2\varepsilon^{2(1 - \overline{\delta})}\mathrm{Vol}_d(Q_A) + M_{\nabla u_C}^2\varepsilon^2\mu(P_A).  
+\end{split}   
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\mathcal{G}_A = (B_1A,\overline{\mathcal{E}_A})$. Using the integration by parts result, \Cref{ibp}, we compute similarly to the proof of \Cref{energyinfinitecase} that  
+\begin{equation}\label{finiteibp}
+\begin{aligned}
+&\sum_{e \in \overline{\mathcal{E}[A]}} a(e) |\nabla (u_D - u_C)(e)|^2 
+  + \sum_{v \in A} \mu(P_v)(u_D - u_C)(v)^2 \\
+&= \sum_{v \in A} [\Delta_a^{\mathcal{G}_A}u_C(v) - \mu(P_v)u_C(v) + \nu(P_v)](u_D - u_C)(v).
+\end{aligned}
+\end{equation}
+We now want to compute $\Delta_{a}^{\mathcal{G}_A}u_C(v) - \mu(P_v)u_C(v) + \nu(P_v)$. Since $\Delta u_C = u_C\mu - \nu$, by the divergence theorem, \Cref{divergencetheorem}, for all $v \in A$
+\begin{equation}\label{divergencetheoremequation}\mathrm{div}_{\mathcal{G}}(\theta)(v) = \sum_{w\sim v}\int_{P_v \cap P_w}\frac{\nabla u_C(y) \cdot (w-v)}{\|w-v\|} dy = \int_{P_v}u_C(y) d\mu - \nu(P_v).\end{equation}
+Using \eqref{divergencetheoremequation} we compute that
+\begin{equation}\label{twotermsbound}
+\begin{split}
+    \Delta_a^{\mathcal{G}_A}u_C(v) - \mu(P_v)u_C(v) + \nu(P_v) &= \mathrm{div}_{\mathcal{G}}(\nabla_a^{\mathcal{G}}u_C(v)) - \mu(P_v)u_C(v) + \nu(P_v)  \\ &=
+\mathrm{div}_{\mathcal{G}}(\theta - \tilde{\theta})(v) - \mu(P_v)u_C(v) + \nu(P_v) \\ &= -\mathrm{div}_{\mathcal{G}}(\tilde{\theta})(v) + \int_{P_v}u_C(y) d\mu - \nu(P_v) - \mu(P_v)u_C(v) + \nu(P_v)
+\\ &= -\mathrm{div}_{\mathcal{G}}(\tilde{\theta})(v) + \left(\int_{P_v}(u_C(y) - u_C(v)) d\mu\right).
+    \end{split}
+\end{equation}
+
+Plugging \eqref{twotermsbound} into \eqref{finiteibp} and arguing in the same manner as the proof of \Cref{energyinfinitecase} (but simplified because we only have two terms to bound)
+completes the proof.
+\end{proof}
+\begin{remark}\label{replaceepsilon}
+    It follows from the proof of \Cref{energyinfinitecase} and \Cref{energyfinitecase} that the energy estimates also hold with $\epsilon$ replaced by $\sup_{v \in A}\mathrm{diam}(Q_v)$. This fact will be needed in the $L^{\infty}$ arguments in the next section.  
+\end{remark}

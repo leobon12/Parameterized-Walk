@@ -1,0 +1,355 @@
+\section{Energy Minimizing Functions on Transient Graphs}
+\subsection{Existence and Uniqueness of Energy Minimizers}
+Let $\mathcal{G} = (\mathcal{V},\mathcal{E})$ be a locally finite, connected graph with a distinguished non-empty (potentially infinite) subset $\partial \mathcal{V}$. Let $\dot{\mathcal{V}} = \mathcal{V}\setminus \partial \mathcal{V}$. 
+Fix $a: \mathcal{E} \rightarrow (0,\infty)$ and $b: \dot{\mathcal{V}} \rightarrow [0,\infty)$. For $u: \mathcal{V} \rightarrow \mathbb{R}$ define the energy functional\begin{equation}E(u) := \sum_{e \in \mathcal{E}}a(e)|\nabla^{\mathcal{G}}u(e)|^2 + \sum_{v \in \dot{\mathcal{V}}}b(v)u(v)^2. \end{equation}  Let \begin{equation}\mathcal{H} = \{u: \mathcal{V} \rightarrow \mathbb{R}\ |\ E(u) < \infty\} \text{ and }\mathcal{H}_0 = \{u \in \mathcal{H}:  u|_{\partial \mathcal{V}} = 0\}.\end{equation} The vector space  $\mathcal{H}_{0}$ is a Hilbert Space when given inner product
+\begin{equation}\langle f,g\rangle_{\mathcal{H}_{0}} \coloneq \sum_{e \in \mathcal{E}}a(e)\nabla^{\mathcal{G}}g(e)\nabla^{\mathcal{G}}f(e) + \sum_{v \in \mathcal{V}}b(v)f(v)g(v).  \end{equation}
+Now suppose we are given functions $\phi: \partial \mathcal{V} \rightarrow \mathbb{R}$ with $\sup_{v \in \partial\mathcal{V}}|\phi(v)| < \infty$ and $f: \dot{\mathcal{V}}\rightarrow \mathbb{R}$ such that $\sum_{v \in \dot{\mathcal{V}}}|f(v)| < \infty$. We suppose there exists $C_f > 0$ such that \begin{equation}\label{poincbound}\sum_{v \in \dot{\mathcal{V}}}|f(v)|u(v)^2 \leq C_fE(u) \text{ for all }u \in \mathcal{H}_0. \end{equation} 
+
+\begin{lemma}
+If $f$ is finitely supported, such a $C_f$ always exists. 
+\end{lemma}
+\begin{proof}
+For $v \in \dot{\mathcal{V}}$ let $v = v_0,v_1,\ldots,v_n \in \partial \mathcal{V}$ be a simple path from $v$ to $\partial \mathcal{V}$. Then we compute by Cauchy-Schwartz that
+\begin{equation}\begin{split}u(v)^2 &= \left(\sum_{i = 1}^{n}\nabla u(v_{i},v_{i-1})\right)^2 = \left(\sum_{i = 1}^{n}\nabla u(v_{i},v_{i-1})\sqrt{a(v_i,v_{i-1}})\frac{1}{\sqrt{a(v_i,v_{i-1})}}\right)^2  \\ &\leq \left(\sum_{i = 1}^{n}a(v_i,v_{i-1})|\nabla u(v_i,v_{i-1})|^2\right)\left(\sum_{i = 1}^{n}\frac{1}{a(v_i,v_{i-1})}\right) \\ &\leq \left(\sum_{i = 1}^{n}\frac{1}{a(v_i,v_{i-1})}\right)E(u). \end{split} \end{equation}
+Then letting $C_v = \sum_{i = 1}^{n}\frac{1}{a(v_i,v_{i-1})}$ we see that 
+$$\sum_{v\in \dot{\mathcal{V}}}|f(v)|u(v)^2 \leq \left(\sum_{v \in \text{Support}(f)}C_v|f(v)|\right)E(u). $$
+\end{proof}
+
+Let \begin{equation}\mathcal{I} = \bigg\{u \in \mathcal{H}: u|_{\partial \mathcal{V}} = \phi, \sum_{v \in \dot{\mathcal{V}}}|f(v)|u(v)^2 < \infty \bigg\}\end{equation}
+
+\begin{remark}
+If $\phi$ is finitely supported, $\mathcal{I}$ is non-empty. 
+\end{remark}
+
+For $u \in \mathcal{H}$ with $\sum_{v \in \dot{\mathcal{V}}}|f(v)||u(v)| < \infty$ we define $L(u) \coloneq \sum_{v\in \dot{\mathcal{V}}}f(v)u(v). $ 
+For $u \in \mathcal{I} \cup \mathcal{H}_{0}$ we note that $$\sum_{v \in \dot{\mathcal{V}}}|f(v)||u(v)| \leq \sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)|}\sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)||u(v)|^2} < \infty.$$ 
+Thus for $g \in \mathcal{I}$ we can define
+$Q(g) \coloneq E(g) - L(g)$. 
+
+\begin{proposition}[Existence and Uniqueness of Minimizers of $Q$]\label{exiuni}
+Suppose $\mathcal{I}$ is non-empty. Then there exists a unique function $u^{*} \in \mathcal{I}$ such that $Q(u^{*}) = \inf_{u \in \mathcal{I}}Q(u)$. 
+\end{proposition}
+To prove \Cref{exiuni}, we first need the following lemma.
+\begin{lemma}
+ Let $(H, \langle \cdot, \cdot\rangle_{H})$ be a Hilbert space and $F: H \rightarrow \mathbb{R}$ a continuous, coercive (ie. $\lim_{\|x\|_{H} \rightarrow \infty}|F(x)| = \infty$) and strictly convex function. Then there exists a unique $h^{*} \in H$ such that $F(h^{*}) = \inf_{h \in H}F(h)$. 
+ \end{lemma}
+ \begin{proof}
+Existence follows from Corollary 3.23 in [BREZIS].  Uniqueness follows by strict convexity. 
+ \end{proof}
+ We can now proceed to the proof of Proposition \ref{exiuni}.
+\begin{proof}[Proof of Proposition \ref{exiuni}]
+Let $u_0 \in \mathcal{I}$ and define $F: \mathcal{H}_{0} \rightarrow \mathbb{R}$ by $F(u) \coloneq Q(u + u_0) $. By the previous lemma, it suffices to show that $F$ is continuous, coercive and strictly convex.
+For $u \in \mathcal{H}_0$ we compute that
+\begin{equation}\label{expandF}\begin{split}F(u) &= E(u) + E(u_0) + \sum_{e \in E}a(e)\nabla u(e)\nabla u_0(e) - L(u_0) - L(u) \\ &= E(u) + \sum_{e \in E}a(e)\nabla u(e)\nabla u_0(e) - L(u) + Q(u_0).\end{split} \end{equation}
+Using \eqref{expandF} and Cauchy-Schwartz we further compute that for any $u,\tilde{u} \in \mathcal{H}_0$,
+\begin{equation}\label{further}\begin{split}|F(u) - F(\tilde{u})| &\leq |E(u) - E(\tilde{u})| + \sum_{e \in E}a(e)|\nabla (u - \tilde{u})(e)||\nabla u_0(e)|+ |L(u - \tilde{u})| \\ &\leq |E(u) - E(\tilde{u})| + \sqrt{E(u - \tilde{u})E(g_0)} + \sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)|}\sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)||(u- \tilde{u})(v)|^2}. \\ & \leq |E(u) - E(\tilde{u})| + \sqrt{E(u - \tilde{u})}\sqrt{E(g_0)}+ C_f\sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)|}\sqrt{E(u - \tilde{u})}.\end{split}\end{equation}
+Continuity follows quickly from \eqref{further}. From \eqref{expandF} and Cauchy-Schwartz we similarly compute that 
+\begin{equation}|F(u)| \geq E(u) -\sqrt{E(u)E(g_0)} - C_f\sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)|}\sqrt{E(u)} + Q(g_0), \end{equation}
+from which coercivity is clear. From \eqref{expandF}, to show $F$ is strictly convex it suffices to show that $E$ is strictly convex. This follows from the fact that square of the norm is strictly convex on any Hilbert space. 
+\end{proof}
+
+We also record the following technical lemma about the energy minimizer which will be useful in the proof of the second Discrete-Feynman Kac Formula. 
+\begin{lemma}
+Suppose $u $ minimizes $Q$ in the above and $u_0 \in \mathcal{I}$. Let
+\begin{equation}C_{f,u_0} = \sup\bigg\{x \geq 0: x^2 \leq 4E(u_0) + \left(C_f\sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)|}\right)x\bigg\}\end{equation}
+
+Then  \begin{equation}\sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)|u(v)^2} \leq \sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)|u_0(v)^2} + \sqrt{C_f}D_{f,u_0} \end{equation}
+\end{lemma}
+\begin{proof}
+By Cauchy-Schwartz and \eqref{poincbound} we find that
+\begin{equation}\label{fuv2bound}\begin{split}\sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)|u(v)^2} \leq \sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)|u_0(v)^2} + \sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)|(u - u_0)(v)^2}    \leq \sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)|u_0(v)^2} + \sqrt{C_f}\sqrt{E(u - u_0)}. \end{split}  \end{equation}
+Then rearranging $E(u) - L(u) = Q(u) \leq Q(u_0) = \leq E(u_0) - L(u_0) $ we find that \begin{equation}\label{eu0form}\begin{split}E(u - u_0) &\leq 2E(u_0) + 2E(u) \leq 2E(u_0) + 2(E(u_0) + L(u - u_0)) \\ &\leq 4E(u_0) + C_f\sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)|}\sqrt{E(u - u_0)} \end{split}\end{equation}
+From \eqref{eu0form} is clear that $\sqrt{E(u - u_0)} \leq C_{f,u_0}$. Plugging this inequality into \eqref{fuv2bound} we see that
+\begin{equation}\sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)|u(v)^2} \leq \sqrt{\sum_{v \in \dot{\mathcal{V}}}|f(v)|u_0(v)^2} + \sqrt{C_f}C_{f,u_0}.    \end{equation}
+\end{proof}
+\begin{corollary}\label{uniforml2bound}
+Let $\mathcal{V}_n$ be an increasing sequence of finite subsets of $\dot{\mathcal{V}}$ which increases to all of $\dot{\mathcal{V}}$. Let $u_n$ minimize $\sum_{e \in E}a(e)|\nabla g(e)|^2 + \sum_{v \in V}b(v)g(v)^2 - \sum_{v \in \mathcal{V}_n}f(v)g(v)$ among all functions with $g = \phi$ on $\partial \mathcal{V}$. Then
+\begin{equation}\sup_{n}\sum_{v \in V}|f(v)| u_n(v)^2 < \infty.\end{equation}
+\end{corollary}
+\begin{proof}
+Note that for all $u \in \mathcal{I}$ and all $n \geq 1$,
+\begin{equation}\sum_{v \in \mathcal{V}_n}|f(v)|u(v)^2 \leq \sum_{v \in \dot{\mathcal{V}}}|f(v)|u(v)^2 \leq C_fE(u).   \end{equation}
+\end{proof}
+
+
+We also have the following proposition which tells us that energy minimizing functions are solutions to discrete PDEs. First we recall the following notation.
+\begin{notation}
+For a function $u: \mathcal{V} \rightarrow \mathbb{R}$ we write $\Delta_{a}u (v) \coloneq \sum_{w\sim v}a(w,v)(u(w) - u(v))$ for the discrete laplacian of $u$. 
+\end{notation}
+\begin{proposition}\label{qpde}
+Let $u$ minimize $Q(u)$ as above subject to the boundary conditions $\phi$. Then,
+\begin{equation}
+-\Delta_a u(v) + b(v) u(v) = \frac{1}{2}f(v) \text{ for all }v \in \dot{\mathcal{V}}.
+\end{equation}
+
+\end{proposition}
+\begin{proof}
+For $v \in \dot{\mathcal{V}}$ and $t \in \mathbb{R}$ let $u_t: \mathcal{V}\rightarrow \mathbb{R}$ be the function which equals $u$ away from $v$ and equals $u(v) + t$ at $v$. Then define $F(t) = Q(u_t)$. Since $u$ minimizes $Q$, we must have $F'(0) = 0$. We compute that
+\begin{equation}
+0 = F'(0) = 2\sum_{w\sim v}a(w,v)(u(v) - u(w)) + 2b(v)u(v) - f(v)
+\end{equation}
+which upon rearranging yields the desired equality. 
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Discrete Feynman-Kac Formula for Minimizers of $E$}
+In this section we prove a Discrete Feynman-Kac formula for functions minimizing $E$. We work in the setup of the previous section. Let $\mathcal{G}_n = (\mathcal{V}_n,\mathcal{E}_n)$ be an inceasing sequence of finite connected subgraphs of $G$ which increases to all of $G$. Let $\{X_{\xi}: \xi \in \Xi\}$ be the discrete time random walk reflected off of $\infty$ formed from the sequence $\mathcal{V}_n$. Let $\{R_{\xi}\}_{\xi \in \Xi}$ be conditionally independent random variables indexed by $\Xi$ where the conditional distribution of $R_{\xi}$ given $\{X_{\xi}\}_{\xi \in \Xi}$ is Bernoulli with parameter $\frac{\pi(X_{\xi})}{\pi(X_{\xi}) + b(X_{\xi})}$. Let $Z_{\xi} = 1(\exists \zeta < \xi: R_{\zeta} = 0)$. Now define the killed random walk reflected off of $\infty$ $\{Y_{\xi}\}_{\xi \in \Xi}$ which takes values in $V \cup \{\text{Cemetery}\}$ by $Y_{\xi} = X_{\xi}$ if $Z_{\xi} = 1$ and $Y_{\xi} = \text{Cemetery}$ if $Z_{\xi} = 0$. For any function $h: \mathcal{V} \rightarrow \mathbb{R}$ extend to a function on $V \cup \{\text{Cemetery}\}$ by defining $h(\text{Cemetery}) = 0$. The main result we want to prove in this section is the following. \begin{proposition}\label{fc1}
+In the setup of \Cref{exiuni} suppose $u: \mathcal{V}\rightarrow \mathbb{R}$ minimizes $E(u)$ among functions which are equal to $\phi$ on the boundary. Let $\{B_n\}_{n \geq 1}$ be an increasing sequence of subsets of $\partial \mathcal{V}$ which increases to all of $\partial \mathcal{V}$. Let $\tau_n = \inf\{\zeta: X_{\zeta} \in B_n \}$. Then
+\begin{equation}u(v) = \lim_{n\rightarrow \infty}\E_{v}[\phi(Y_{\tau_n})]. \end{equation}
+\end{proposition}
+
+
+We also record the following maximum principle. 
+\begin{proposition}[Maximum Principle]
+ Let $u$ minimize $E(u)$ among all functions equal to $\phi$ on the boundary. Then $|u(v)| \leq \sup_{v \in \partial \mathcal{V}}|\phi(v)|$. 
+\end{proposition}
+\begin{proof}
+Let $M =  \sup_{v \in \partial \mathcal{V}}|\phi(v)|$. 
+Define $\tilde{u}(v) = 1_{u(v) > 0}\min(u(v),M) + 1_{u(v) < 0}\max(u(v),-M)$. It is clear that $\tilde{u}|_{\partial \mathcal{V}} = \phi$ and $E(\tilde{u}) \leq E(u)$. 
+\end{proof}
+
+We record the following general approximation result which we will need to apply in a few different ways.  
+\begin{proposition}[Approximation Result]\label{approx}
+Let $\{\mathcal{A}_n\}_{n\geq 1}$ be a sequence of subsets of $\partial \mathcal{V}$ which increases to $\partial \mathcal{V}$ and $\{(\mathcal{W}_n,\mathcal{E}_n)\}_{n \geq 1}$ a sequence of connected subsgraphs of $\mathcal{G}$ which increases to $\mathcal{G}$
+such that $\mathcal{A}_n \subseteq \mathcal{W}_n \cap \partial \mathcal{V}$ for all $n$. Additionally let $\tilde{\mathcal{W}}_n \subseteq \mathcal{W}_n$ for $n \geq 1$ be an increasing sequence of subsets of $\mathcal{V}$  such that $\tilde{\mathcal{W}}_n$ increases to $\mathcal{V}$. Suppose $\phi$ is bounded. Let $u_n: \mathcal{W}_n \rightarrow \mathbb{R}$ minimize $\sum_{e \in \mathcal{E}_n}a(e)|\nabla u(e)|^2 + \sum_{v \in \tilde{\mathcal{W}}_n}b(v)u(v)^2$ among all functions $u: \mathcal{V}_n \rightarrow \mathbb{R}$ which agree with $\phi$ on $\mathcal{A}_n$. Then $u_n \rightarrow u$ pointwise. 
+
+\end{proposition}
+\begin{proof}
+By the maximum principle, we know that $\sup_{n,v}|u_n(v)| \leq \sup_{v \in \partial \mathcal{V}}|\phi(v)| < \infty$. Thus, for any subsequence of the natural numbers we can find a further subsequence $\mathcal{N}$ (using a diagonal argument), along which $u_n(v)$ converges for all $v \in \mathcal{V}$. Let $\tilde{u}(v)$ be the limiting value along $\mathcal{N}$. 
+We can then compute that 
+\begin{equation}\begin{split} \sum_{e \in \mathcal{E}_k}a(e)|\nabla u_n(e)^2| + \sum_{v \in \tilde{W}_k}b(v)u_n(v)^2 &\leq \sum_{e \in \mathcal{E}_n}a(e)|\nabla u_n(e)^2| + \sum_{v \in \tilde{\mathcal{W}}_n}b(v)u_n(v)^2 \\ &\leq \sum_{e \in \mathcal{E}_n}a(e)|\nabla u(e)^2| + \sum_{v \in \mathcal{V}_n}b(v)u(v)^2 \\ &\leq \sum_{e \in E}a(e)|\nabla u(e)^2| + \sum_{v \in V}b(v)u(v)^2\end{split}  \end{equation}
+ Taking the limit as $n\rightarrow \infty$ (along the subsequence $\mathcal{N}$), we find that \begin{equation}\sum_{e \in \mathcal{E}_k}a(e)|\nabla \tilde{u}(e)^2| + \sum_{v \in \tilde{W}_k}b(v)\tilde{u}(v)^2 \leq \sum_{e \in E}a(e)|\nabla u(e)^2| + \sum_{v \in V}b(v)u(v)^2\end{equation} for all $k$. Taking the limit as $k\rightarrow \infty$ we find that $E(\tilde{u}) \leq E(u)$. From the definition of the $u_n$'s, it is clear that $\tilde{u}|_{\partial \mathcal{V}} \equiv \phi$ Thus $\tilde{u} = u$.
+\end{proof}
+We now have the tools to prove the first version of the Discrete-Feynman Kac Formula in the case that $f\equiv 0$ and $\partial \mathcal{V}$ is finite. 
+
+\begin{lemma}\label{finitefc1}
+Suppose $\partial \mathcal{V}$ is finite.  
+Let $u$ minimize $\sum_{e \in E}a(e)|\nabla u(e)|^2 + \sum_{v \in V}b(v)u(v)^2$ among functions which are equal to $\phi$ on $\partial \mathcal{V}$. Let $\tau = \inf\{\xi: X_{\xi} \in \partial \mathcal{V}\}$. Then
+\begin{equation}\label{fc1eq}u(x) = \E_x[\phi(Y_{\tau})] = \E_x\bigg[\phi(X_{\tau})\prod_{\xi < \tau}\frac{\pi(X_{\xi})}{\pi(X_{\xi}) + b(X_{\xi})}\bigg]. \end{equation}
+\end{lemma}
+
+\begin{proof}
+We first verify the second equality. By conditional independence,
+\begin{equation}\begin{split}\E_{x}[\phi(Y_{\tau})] &= \E_{x}[\phi(X_{\tau})1_{Z_{\tau} = 1}] \\ &= \E_{x}[\E[\phi(X_{\tau})1_{Z_{\tau} = 1}|\{X_{\xi}\}_{\xi \in \Xi}]]  \\ &= \E_x\bigg[\phi(X_{\tau})\prod_{\zeta < \tau}\pr[R_{\zeta} = 1 | \{X_{\xi}\}_{\xi \in \Xi}]\bigg] \\ &= \E_x\bigg[\phi(X_{\tau})\prod_{\xi < \tau}\frac{\pi(X_{\xi})}{\pi(X_{\xi}) + b(X_{\xi})}\bigg]. \end{split}\end{equation}
+
+Let us now verify the first equality in the case that $b$ is finitely supported. Fix $x \in \mathcal{V}$. Pick $n$ large enough so that $\mathcal{G}_n$ contains the support of $b$, $\partial \mathcal{V}$ and $x$. Recall from [RWINFTYPAPER] the Markov chain $\{X^{n}_j\}_{j\geq 0} \coloneq \{X_{[(n,j)]}\}_{j \geq 0}$ on $B_1\mathcal{V}_n$ with transition probabilities $p$ as follows. For $v \in \mathcal{V}_n$ we have
+\begin{equation}p(v,w) = \frac{a(v,w)}{\pi(v)} \text{ for }w\sim v \text{ and }p(v,w) = 0 \text{ otherwise}. \end{equation}
+For $v \in B_1\mathcal{V}_n\setminus \mathcal{V}_n$ we have
+\begin{equation}p(v,w) = \text{hm}_{\mathcal{V}_n}^{w}(v) \text{ for }w \in A \text{ and }p(v,w) = 0 \text{ otherwise}.  \end{equation}
+Let $\{Y^{n}_j\}_{j\geq 0} = \{Y_{[(n,j)]}\}_{j \geq 0}$. As before take the convention that for $h: B_1\mathcal{V}_n \rightarrow \mathbb{R}$ we define $h(\text{Cemetery}) =  0$. Let $T = \inf\{j\geq 0: X_j^n \in \partial \mathcal{V}\}$. We claim that $\{u(Y^n_{T \wedge j})\}_{n \geq 0}$ is a martingale with respect to the filtration $\mathcal{F}_{j} = \sigma(X_0,\ldots,X_j, R_{[(n,0)]},\ldots,R_{[(n,j-1)]})$. By the Markov property of the random walk reflected off of $\infty$ it suffices to show that for each $v \in B_1\mathcal{V}_n$, $\E_{v}[u(Y_1^n)] = u(v)$. Suppose first that $v \in \mathcal{V}_n$. We compute that
+\begin{equation}\begin{split}
+    \E_{v}[u(Y_1^n)] &= \frac{\pi(v)}{\pi(v) + b(v)}\E_{v}[u(X_1^n)] \\ &= \frac{\pi(v)}{\pi(v) + b(v)}\sum_{w\sim v}\frac{a(w,v)}{\pi(v)}u(w) \\ &= \frac{1}{\pi(v) +b(v)}\left(\sum_{w\sim v}a(w,v)(u(w) - u(v)) + \pi(v)u(v)\right) \\ &= \frac{1}{\pi(v) + b(v)}\left(b(v)u(v) + \pi(v)u(v)\right) \\ &= u(v). 
+\end{split}
+\end{equation}
+Now consider the case that $v \in B_1\mathcal{V}_n$. Since $b \equiv 0$ outside of $\mathcal{V}_n$, we immediately see that $X_1^n = Y_1^n$ and that  $u$ minimizes $\sum_{e}a(e)|\nabla g(e)^2|$ among all functions $g: \mathcal{V} \rightarrow \mathbb{R}$ which agree with $u$ on $\mathcal{V}_n$. Thus, by Theorem 1.5 part vi) in the RWINFTY paper, we see that $u(v) = \E_{v}[u(X_1^n)] = \E_{v}[u(Y_1^n)]$. This completes the proof that $\{u(Y_j^n)\}_{j \geq 0}$ is indeed a martingale. Applying the optional stopping theorem we find that for all $j$,
+$u(x) = \E_{v}[\phi(Y^n_{T \wedge j})].$ and hence, because $T$ is finite almost surely, \begin{equation}u(x) = \E_v[\phi(Y^n_{T})] = \E_{v}[\phi(Y_{[(n,T)]})] = \E_v[\phi(Y_{\tau})]. \end{equation}
+
+We now consider the case of general $b$. For each $n \geq 1$ let $u_n: \mathcal{V} \rightarrow \mathbb{R}$ minimize $\sum_{e \in E}a(e)\nabla g(e)^2 + \sum_{v \in \mathcal{V}_n\setminus \partial \mathcal{V}}b(v)g(v)^2$ among all functions $g$ with $g = \phi$ on $\partial \mathcal{V}$. Applying \Cref{approx} with $(\mathcal{W}_n,\mathcal{E}_n) = \mathcal{G}$, $\mathcal{A}_n = \partial \mathcal{V}$ and $\tilde{\mathcal{W}}_n = \mathcal{V}_n$ for all $n$, we see that $u_n(x) \rightarrow u(x)$ pointwise. Thus, using the second equality in \eqref{fc1eq} we find that 
+\begin{equation}\begin{split}u(x) &= \lim_{n\rightarrow \infty}\E_{x}\bigg[u(X_{\tau})\prod_{\zeta < \tau}\frac{\pi(X_{\zeta})}{\pi(X_{\zeta}) + b(X_{\zeta})1_{X_{\zeta} \in \mathcal{V}_n}}\bigg] \\ &= \E_{x}\bigg[u(X_{\tau})\prod_{\zeta < \tau}\frac{\pi(X_{\zeta})}{\pi(X_{\zeta}) + b(X_{\zeta})}\bigg] \\ &= \E_{x}[u(Y_{\tau})]. 
+\end{split}\end{equation}
+
+\end{proof}
+We can now finish the proof of \Cref{fc1}. 
+\begin{proof}[Proof of \Cref{fc1}]
+Combine \Cref{finitefc1} with \Cref{approx} where we take $(\mathcal{W}_n,\mathcal{E}_n) = \mathcal{G}$, $\mathcal{A}_n = B_n$ and $\tilde{\mathcal{W}}_n = \mathcal{V}$ for all $n$ completes the proof. 
+
+\end{proof}
+
+
+
+
+
+\subsection{Convergence of Green's Function}
+For any non-empty $\mathcal{A} \subseteq \mathcal{V}$ we define $\Xi_{\mathcal{A}} = \{\xi \in \Xi: X_{\zeta} \notin A \text{ for all }\zeta \leq \xi\}$, the set of times before the discrete time random walk reflected off of $\infty$ hits $\mathcal{A}$. Then we define
+\begin{equation}N^{\mathcal{A}}(v) \coloneq \#\{\xi \in \Xi_{\mathcal{A}}: X_{\xi} = v \} \text{ and }N^{b,\mathcal{A}}(v) \coloneq \#\{\xi \in \Xi_A: Y_{\xi} = v \}. \end{equation}
+Using these we define the Green's function for $\mathcal{G}$ by $G_{\mathcal{A}}(v,w) \coloneq \E_{v}[N^{\mathcal{A}}(w)]$ and  
+$G_{b,\mathcal{A}}(v,w) \coloneq \E_{v}[N^{b,\mathcal{A}}(w)]$. 
+We have the following proposition which will allow us to reduce convergence of the Green's function to the convergence of energy minimizing functions we showed earlier. 
+\begin{proposition}
+For $y \notin A$ let $u_y: \mathcal{V} \rightarrow \mathbb{R}$ minimize $E$ among all functions which are equal to $1$ on $y$ and $0$ on $\mathcal{A}$. Then
+ $\pr_x[N^{b,\mathcal{A}}(y) \geq 1] = u_y(x)$. 
+\end{proposition}
+\begin{proof}
+Let $\mathcal{A}_n$ be a sequence of finite subsets of $\mathcal{A}$ which increases to $\mathcal{A}$ and $\phi: \mathcal{A} \cup \{y\} \rightarrow \mathbb{R}$ the function which is $1$ at $y$ and $1$ on $\mathcal{A}$.
+Let $u_y^n$ be the function minimizing $E$ which is equal to 1 on $y$ and $0$ on $\mathcal{A}_n$ (ie. the function minimizing $E$ which agrees with $\phi$ on $\mathcal{A}_n \cup\{y\}$). Let $\tau_n = \inf\{\zeta \in \Xi: X_{\zeta} \in \mathcal{A}_n \cup \{y\} \}$. We then compute using \Cref{fc1} that 
+\begin{equation}\begin{split}\pr_x[N^{b,\mathcal{A}}(y) \geq 1] &= \pr_{x}[N^{b,\mathcal{A}_n}(y) \geq 1 \text{ for all }n \geq 1] \\ &= \lim_{n\rightarrow \infty} \pr_x[N^{b,\mathcal{A}_n}(y) \geq 1] \\ &= \lim_{n\rightarrow \infty}\E_{x}[\phi(Y_{\tau_n})] \\ &=\lim_{n\rightarrow \infty}u_y^n(x) \\ &= u_y(x). 
+\end{split}
+ \end{equation}
+\end{proof}
+
+\begin{proposition}\label{greenconvergence}
+Let $\mathcal{A} \subseteq \mathcal{V}$ be a non-empty collection of vertices and $\{\mathcal{A}_n\}_{n\geq 1}$ be a sequence of subsets of $\mathcal{A}$ which increases to $\mathcal{A}$. Addtionally let $\{\mathcal{H}_n \coloneq (\mathcal{W}_n,\mathcal{E}_n)\}_{n \geq 1}$ a sequence of connected subgraphs of $\mathcal{G}$ which increases to $\mathcal{G}$
+such that $\mathcal{A}_n \subseteq \mathcal{W}_n \cap \mathcal{A}$ for all $n$. 
+Let $G_{b,\mathcal{A}_n}^n$ be the killed Green's function for the $b$-killed random walk reflected off of $\infty$ on $\mathcal{H}_{n}$ killed when it hits $\mathcal{A}_n$. 
+Then for all $x,y \in \mathcal{V}$,
+\begin{equation}\lim_{n\rightarrow \infty}G_{b,\mathcal{A}_n}^n(x,y) = G_{b,\mathcal{A}}(x,y).   \end{equation}
+
+
+\end{proposition}
+\begin{proof}
+The proof resembles the analogous one in the random walk reflected off of $\infty$ paper. If $x \in A$ (resp. $y \in A$) then $G_{\partial \mathcal{V}}^{b,\mathcal{G}}(x,y) = 0$ and $x \in \mathcal{A}_n$ (resp. $y \in \mathcal{A}_n$) for all large enough $n$ so $G_{\mathcal{A}_n}^{b,\mathcal{V}_n}(x,y) = 0$ for all large enough $n$. Thus, we can reduce to the case that $x,y \notin \partial \mathcal{V}$. 
+Let $u_y$ be the function minimizing $E(u)$ among functions which equal $1$ on $y$ and 0 on $\partial \mathcal{V}$. Then we see that
+$$\mathcal{G}_{\partial \mathcal{V},b}(x,y) = u_y(x)\mathcal{G}_{\partial \mathcal{V}}^{G,b}(y,y) $$
+Now by definition 
+$$\mathcal{G}_{\partial \mathcal{V}}^{G,b}(y,y)= \E[\mathcal{N}_{\partial \mathcal{V}}^{\mathcal{G},b}(y)] = 1 +  \frac{p_y}{1 - p_y} $$
+where $$p_y = P_y[\text{Killed Random walk reflected off of infinity returns to y}].$$
+Then by definition
+$$p_y = \frac{b(y)}{\pi(y) + b(y)}\left(\frac{1}{\pi(y)}\sum_{z\sim y}a(z,y)u_y(z)\right). $$
+Thus,
+$$\mathcal{G}_{\partial \mathcal{V}}^{G,b}(x,y) = u_y(x)\left(1 + \frac{\frac{b(y)}{\pi(y) + b(y)}\left(\frac{1}{\pi(y)}\sum_{z\sim y}a(z,y)u_y(z)\right)}{1 - \frac{b(y)}{\pi(y) + b(y)}\left(\frac{1}{\pi(y)}\sum_{z\sim y}a(z,y)u_y(z)\right)} \right) $$
+Let $u_y^n$ be the function minimizing $\sum_{e \in \mathcal{E}_n}a(e)|\nabla u(e)|^2 + \sum_{v \in \mathcal{V}_n}b(v)u(v)^2$ among functions which equal $1$ on $y$ and $0$ on $\mathcal{A}_n$. Then $G_{\mathcal{A}_n}^{b,\mathcal{V}_n}(x,y)$ satisfies the same formula as above with $u_y$ replaced with $u_y^n$. Then because $u_y^n$ converges to $u_y$ pointwise, we are done. 
+
+\end{proof}
+
+
+
+
+
+
+
+
+\subsection{Discrete Feynman-Kac Formula for Minimizers of $Q$}
+
+
+
+
+\begin{proposition}\label{discretefc}[Discrete Feynman-Kac Formula]
+Suppose $u$ minimizes $Q(u)$ as above. Let $g: \mathcal{V} \rightarrow \mathbb{R}$ by the function minimizing $E(u)$ among all functions on $\mathcal{V}$ which agree with $\phi$ on the boundary. Then
+\begin{equation}\label{discretefceq}
+\begin{split}
+u(v) &= \E_{v}\bigg[\sum_{\xi \in \Xi_{\partial \mathcal{V}}}\frac{f(Y_{\xi})}{\pi(X_{\xi}) + b(X_{\xi})} \bigg] + \lim_{n\rightarrow \infty}\E_{v}[\phi(Y_{\tau_n})] \\ &= \sum_{w \in V}\frac{f(w)}{\pi(w) + b(w)}G_{b,\partial \mathcal{V}}(v,w) + g(v).
+\end{split}\end{equation}
+\end{proposition}
+
+We call \eqref{discretefceq} the discrete Feynman-Kac formula. 
+Before proving the Discrete Feynman-Kac formula we prove the following important lemma. First define some new notation. For any $\mathcal{A} \subseteq \mathcal{V}$ let $\Xi_{\mathcal{A}} = \{\xi \in \Xi: \forall \zeta \leq \xi: X_{\xi} \notin \mathcal{A}\}$. 
+
+\begin{lemma}\label{greenbound}
+Suppose $\mathcal{A} \subseteq \mathcal{V}$ is non-empty and $f: \mathcal{V}\rightarrow \mathbb{R}$ has $\sum_{v}|f(v)| < \infty$ . Then for all $v \in \mathcal{V}$, and $\mathcal{B} \subseteq \mathcal{A}$ finite 
+$$\sum_{w \in V}\frac{|f(w)|}{\pi(w) + b(w)}G_{b,\mathcal{A}}(v,w) \leq \frac{G_{\mathcal{B}}(v,v)}{\pi(v)}\sum_{w \in V}|f(w)| < \infty.$$
+\end{lemma}
+\begin{proof}
+ It is clear that $N^{\mathcal{A},b}(w) \leq N^{\mathcal{B}}(w)$ and hence $G_{b,\mathcal{A}}(v,w) \leq G_{\mathcal{B}}(v,w)$ for all $v,w$. We compute using Lemma 5.8 in [RWINFTYPAPER] that 
+\begin{equation}
+    \begin{split}
+        \sum_{w \in V}\frac{|f(w)|}{\pi(w) + b(w)}G_{b,\mathcal{A}}(v,w) &\leq \sum_{w \in V}\frac{|f(w)|}{\pi(w) + b(w)}G_{\mathcal{B}}(v,w) \leq \sum_{w \in V}\frac{|f(w)|}{\pi(w)}G_{\mathcal{B}}(v,w) \\ &= \sum_{w \in V}\frac{|f(w)|}{\pi(v)}G_{\mathcal{B}}(w,v) = \sum_{w \in V}\frac{|f(w)|}{\pi(v)}G_{\mathcal{B}}(v,v) \\ &= \frac{G_{\mathcal{B}}(v,v)}{\pi(v)}\sum_{w \in V}|f(w)| < \infty. 
+    \end{split}
+\end{equation}
+\end{proof}
+
+We prove \Cref{discretefc} piecemeal. First in the case that $f$ is finitely supported and $\partial \mathcal{V}$ is finite,
+
+\begin{proposition}
+In the setup of \Cref{discretefc}, if $f$ is finitely supported and $\partial \mathcal{V}$ is finite, \eqref{discretefceq} holds. 
+\end{proposition}
+\begin{proof}
+ Let $m$ sufficiently large so that $\mathcal{V}_m$ contains $x$, the support of $f$, and $\partial \mathcal{V}$. For $w \in \mathcal{V}_n$ let $u^w$ be the energy minimizing function which is equal to $1$ on $2$ and $0$ on $\mathcal{V}_m\setminus \{w\}$. Consider the Markov chain $\{Y_n^m\}_{n \geq 0} = \{Y_{[(m,n)]}\}_{n \geq 0}$ on $B_1\mathcal{V}_n \cup \text{Cemetery}$. It is a Markov chain by the strong markov property, and it has transition probabilities defined as follows. For $v \in \mathcal{V}_m$,
+$$p(v,w) = \frac{a(v,w)}{\pi(v) + b(v)} \text{ for }w\sim v \text{ and } p(v,\text{Cemetery}) = \frac{b(v)}{b(v) + \pi(v)} $$
+For $v \in B_1\mathcal{V}_m\setminus \mathcal{V}_n$
+$$p(v,w) = u^w(v) \text{ for } w \in \mathcal{V}_m \text{ and } p(v,\text{Cemetery}) = 1 - \sum_{w \in \mathcal{V}_m}u^w(v).  $$
+and
+$p(\text{Cemetery},\text{Cemetery}) = 1. $
+Let $\tau^{m} = \inf\{n \geq 0: X_n^m \in \partial \mathcal{V}\}$. 
+Define
+$$M_n \coloneq u(Y^m_{n}) + \sum_{0 \leq j < n}\frac{f(Y^m_j)}{\pi(X^m_j) + b(X^m_j)}. $$
+We claim that $M_{\tau^m \wedge n}$ is a martingale. By the Markov property of the random walk reflected off of $\infty$ it suffices to show that for any $v \in B_1\mathcal{V}_m$, \begin{equation}\E_{v}[M_1] = \E_{v}[u(Y_1^m)] + \frac{f(v)}{\pi(v) + b(v)} = u(v).\end{equation}First consider the case that $v \in \mathcal{V}_{m}$. We compute that
+\begin{equation}\begin{split}\E_{v}[u(Y_1^m)] =& \frac{\pi(v)}{\pi(v) + b(v)}\left(\frac{1}{\pi(v)}\sum_{w\sim v}a(w,v)u(w)\right) \\ &= \frac{1}{\pi(v) + b(v)}\left(\left(\sum_{w\sim v}a(w,v)(u(w) - u(v))\right) + \pi(v)u(v)\right) \\ &= u(v) + \frac{1}{\pi(v) + b(v)}\left((\Delta_a u) (v) - b(v)u(v) \right) \\ &= u(v) - \frac{f(v)}{\pi(v) + b(v)}.\end{split}\end{equation}
+Now consider the case that $v \in B_1\mathcal{V}_{m}\setminus \mathcal{V}_m$. Then $f(v) = 0$. Note that $u$ minimizes $E(u)$ among functions which agree with $u$ on $\mathcal{V}_{m}$. Thus by \Cref{fc1}, $u(v) = \E_{v}[u(Y_1^m)]$, completing the proof that $M_n$ is a martingale. 
+
+Thus we find that for all $n \geq 0$
+$$u(x) = \E_x[M_{\tau^m \wedge n}] = \E_{x}[u(Y^m_{\tau^m \wedge n})] + \E_x\bigg[\sum_{0 \leq j < \tau^m \wedge n}\frac{f(Y^m_j)}{\pi(X^m_j) + b(X^m_j)}\bigg]   $$
+$$= \E_{x}[u(Y^m_{\tau^m \wedge n})] + \E_x\bigg[\sum_{v \in \mathcal{V}_m}\frac{f(v)}{\pi(v) + b(v)}\#\{j < n: Y^m_j = v \}\bigg] $$
+Then because $\mathcal{V}_m$ is finite, taking the limit as $n\rightarrow \infty$, we find that
+$$u(x) = \E_{x}[u(Y^m_{\tau^m})] + \E_x\bigg[\sum_{v \in \mathcal{V}_m}\frac{f(v)}{\pi(v) + b(v)}\#\{j: Y_j^m = v\}\bigg] =  \E_{x}[u(Y_{\tau})] + \E_x\bigg[\sum_{v \in \mathcal{V}_m}\frac{f(v)}{\pi(v) + b(v)}N^{b,\partial \mathcal{V}}(v)\bigg] $$
+$$= \E_x[u(Y_{\tau})] + \sum_{v \in \mathcal{V}_m}\frac{f(v)}{\pi(v) + b(v)}G^{b,\partial \mathcal{V}}(x,v).  $$
+
+\end{proof}
+Now we can do the proof in the case that $f$ remains finitely supported and $\partial \mathcal{V}$ may be
+\begin{proposition}
+In the setup of \Cref{discretefc}, if $f$ is finitely supported (but $\partial \mathcal{V}$ may be infinite), \eqref{discretefceq} holds.
+\end{proposition}
+\begin{proof}
+Let $\text{Supp}(f)$ denote the support of $f$ and $u_n$ minimize $Q$ among functions which equal $\phi$ on $\mathcal{A}_n$. We then compute using \Cref{approx} and \Cref{greenconvergence} that 
+\begin{equation}\begin{split}\lim_{n\rightarrow \infty}u_n(v) &= \lim_{n\rightarrow \infty}\sum_{w \in \text{supp}(f)}\frac{f(w)}{\pi(w) + b(w)}G_{b,\mathcal{A}_n}(v,w) + \lim_{n\rightarrow \infty}\E[\phi(Y_{\tau_n})] \\ &= \sum_{w\in \text{Supp}(f)}\frac{f(w)}{\pi(w) + b(w)}G_{b,\partial \mathcal{V}}(v,w) + g(v). \end{split}\end{equation}
+Let $\tilde{u}(v) = \lim_{n\rightarrow \infty}u(v)$. We claim that $u = \tilde{u}$. Indeed, we compute that for any $k$,
+$$\sum_{e \in \mathcal{E}_k}a(e)\nabla u_n(e)^2 + \sum_{v \in \mathcal{V}_k}b(v)u_n(v)^2 - \sum_{v \in A}f(v)u_n(v) \leq \sum_{e \in \mathcal{E}}a(e)\nabla u_n(e)^2 + \sum_{v \in V}b(v)u_n(v)^2 - \sum_{v \in \mathcal{A}}f(v)u_n(v) $$
+$$\leq \sum_{e \in E}a(e)\nabla u(e)^2 + \sum_{v \in V}b(v)u(v)^2 - \sum_{v \in A}f(v)u(v).  $$
+Thus taking the limit as $n\rightarrow \infty$ and then as $k\rightarrow \infty$ we find that 
+\begin{equation}\sum_{e \in \mathcal{E}}a(e)\nabla \tilde{u}(e)^2 + \sum_{v \in \mathcal{V}}b(v)\tilde{u}(v)^2 - \sum_{v \in A}f(v)\tilde{u}(v) \leq \sum_{e \in \mathcal{E}}a(e)\nabla u(e)^2 + \sum_{v \in \mathcal{V}}b(v)u(v)^2 - \sum_{v \in A}f(v)u(v). \end{equation}
+and hence $u(v) = \tilde{u}(v)$.
+
+\end{proof}
+
+We can now complete the proof of the main result in the case of general $f$ and $\partial \mathcal{V}$. 
+\begin{proof}[Proof of \Cref{discretefc}]
+Let $u_n$ minimize $\sum_{e \in \mathcal{E}}a(e)|\nabla h(e)|^2 + \sum_{v \in \mathcal{V}}b(v)h(v)^2 - \sum_{v \in \mathcal{V}_n}f(v)h(v)$ among all functions with $h = \phi$ on $\partial \mathcal{V}$. We then compute using \Cref{greenbound} that
+\begin{equation}
+\lim_{n\rightarrow \infty}u_n(v) = \lim_{n\rightarrow \infty}\sum_{w \in \mathcal{V}_n}\frac{f(w)}{\pi(w) + b(w)}G_{b,\partial \mathcal{V}}(v,w) + g(v) = \sum_{w\in \mathcal{V}}\frac{f(w)}{\pi(w) + b(w)}G_{b,\partial \mathcal{V}}(v,w) + g(v). 
+\end{equation}
+Let $\tilde{u}(v) = \lim_{n\rightarrow \infty}u_n(v)$. We want to show that $\tilde{u} = u$. We will show that $\tilde{u} \in \mathcal{I}$ (ie. $E(\tilde{u}) < \infty$ and $\sum_{v \in \mathcal{V}}|f(v)|\tilde{u}(v)^2 < \infty$)  and $Q(u) \leq Q(\tilde{u})$. 
+For any $n \geq k$,
+\begin{equation}\label{qenergybound}\begin{split}\sum_{e \in \mathcal{E}_k}a(e)|\nabla u_n(e)|^2 + \sum_{v \in \mathcal{V}_k}b(v)u_n(v)^2 &\leq \left(\sum_{e \in \mathcal{E}}a(e)|\nabla u_n(e)|^2 + \sum_{v \in \mathcal{V}}b(v)u_n(v)^2 - \sum_{v \in \mathcal{V}_n}f(v)u_n(v)\right) + \sum_{v \in \mathcal{V}_n}f(v)u_n(v) \\ &\leq \left(\sum_{e \in \mathcal{E}}a(e)|\nabla u(e)|^2 + \sum_{v \in \mathcal{V}}b(v)u(v)^2 - \sum_{v \in \mathcal{V}_n}f(v)u(v)\right) \\ &+ \sqrt{F}\sqrt{\sum_{v \in \mathcal{V}}|f(v)||u_n(v)|^2}.   \end{split}\end{equation}
+Thus, by \Cref{uniforml2bound}, taking the limit in $n\rightarrow \infty$ in \eqref{qenergybound}, we find that for all $k$
+\begin{equation}
+    \sum_{e \in \mathcal{E}_k}a(e)|\nabla \tilde{u}(e)|^2 + \sum_{v \in \mathcal{V}_k}b(v)\tilde{u}(v)^2 \leq Q(u) + \sup_{n}\sqrt{F}\sqrt{\sum_{v \in \mathcal{V}}|f(v)||u_n(v)|^2} < \infty.
+\end{equation}
+Than taking $k\rightarrow \infty$, we see that $E(\tilde{u}) < \infty$. Similar logic applying once more \Cref{uniforml2bound} shows that $\sum_{v \in \mathcal{V}}|f(v)|\tilde{u}(v)^2 \leq \sup_{n}\sum_{v \in \mathcal{V}}|f(v)|u_n(v)^2 < \infty.$ We now want to show that $Q(\tilde{u}) \leq Q(u)$. We compute that
+
+$$\sum_{e \in \mathcal{E}_k}a(e)|\nabla u_n(e)|^2 + \sum_{v \in \mathcal{V}_k}b(v)u_n(v)^2 - \sum_{v \in \mathcal{V}_k}f(v)u_n(v) $$ $$\leq \left(\sum_{e \in \mathcal{E}}a(e)|\nabla u_n(e)|^2 + \sum_{v \in \mathcal{V}}b(v)u_n(v)^2 - \sum_{v \in \mathcal{V}_n}f(v)u_n(v)\right) + \sum_{v \in \mathcal{V}_n/\mathcal{V}_k}f(v)u_n(v)   $$ $$ \leq \left(\sum_{e \in \mathcal{E}}a(e)|\nabla u(e)|^2 + \sum_{v \in \mathcal{V}}b(v)u(v)^2 - \sum_{v \in \mathcal{V}_n}f(v)u(v)\right) + \sqrt{\sum_{v \in \mathcal{V}\setminus\mathcal{V}_k}|f(v)|}\sqrt{\sum_{v \in \mathcal{V}}|f(v)|u_n(v)^2}. $$
+
+Taking the limit as $n\rightarrow \infty$ above we see that
+for all $k$,
+\begin{equation}\begin{split}\sum_{e \in \mathcal{E}_k}a(e)|\nabla \tilde{u}(e)|^2 + \sum_{v \in \mathcal{V}_k}b(v)\tilde{u}(v) - \sum_{v \in \mathcal{V}_k}f(v)\tilde{u}(v) \leq Q(u) + \sqrt{\sum_{v \in \mathcal{V}\setminus\mathcal{V}_k}|f(v)|}\left(\sup_{n}\sqrt{\sum_{v \in \mathcal{V}}|f(v)|u_n(v)^2}\right)  \end{split}  \end{equation}
+Taking the limit as $k\rightarrow \infty$ and again applying \Cref{uniforml2bound} we find that $Q(\tilde{u}) \leq Q(u)$. 
+\end{proof}
+
+
+
+\subsection{Useful Properties of Minimizers of $Q$}
+
+We now want a finite approximation result for minimizers of $Q$. 
+\begin{proposition}
+Let $\{\mathcal{G}_{n} = (\mathcal{E}_n,\mathcal{V}_{n}\}_{n \geq 1}$ be any increasing sequence of finite connected subgraphs of $\mathcal{G}$ increasing to all of $\mathcal{G}$ 
+Let $u_n$ minimize $\sum_{e \in \mathcal{E}_n}a(e)|\nabla u(e)|^2 + \sum_{v \in \mathcal{V}_n}b(v)u(v)^2 - \sum_{v \in \mathcal{V}_n}f(v)u(v)$ among all functions $u: \mathcal{V}_n \rightarrow \mathbb{R}$ which agree with $\phi$ on $\mathcal{A}_n$. Then $u_n \rightarrow u$ pointwise. 
+
+\end{proposition}
+\begin{proof}
+The propsition is clear from finite approximation results \Cref{approx} and \Cref{greenconvergence} together with the Discrete Feynman-Kac Formula \Cref{discretefceq}.
+\end{proof}
+We also have the following recursive property of $Q$ minimizers. 
+\begin{proposition}
+Suppose $u$ minimizes $Q$. Let $\mathcal{B}$ be a connected subset of vertices on which $\partial \mathcal{B} = B_1\mathcal{B}\setminus \mathcal{B}$ is bounded. Let $\mathcal{E}[B]$ be the set of edges of $\mathcal{G}$ with at least one vertex in $B$. Then $u|_{\overline{\mathcal{B}}}$ minimizes $\sum_{e \in E[B]}a(e)|\nabla r(e)|^2 + \sum_{v \in B}b(v)r(v)^2 - \sum_{v \in B}f(v)r(v)$ over all functions $r: \overline{B} \rightarrow \mathbb{R}$ which agree with $u$ on $V\setminus B$.  
+\end{proposition}
+\begin{proof}
+We only need to verify that a Poincare inequality within $B$ holds. Let $r: \overline{B} \rightarrow \mathbb{R}$ with $r \equiv 0$ on $\partial B$ and such that $E(r) < \infty$. Let $\tilde{r}$ denote the extension of $r$ to the whole graph so that $r \equiv 0$ on $V\setminus B$. Then we compute that
+$$\bigg|\sum_{v \in B}f(v)r(v) \bigg| = \bigg|\sum_{v \in V}f(v)\tilde{r}(v) \bigg| \leq C_{f}\sqrt{E(r)} = C_f\sqrt{E|_{B}(r)}.  $$
+\end{proof}
+
+We also record the following uniqueness result. 
+\begin{proposition}
+Suppose in the setup we are considering that the graph $\mathcal{G}$ is finite. Then for any function $\phi: \partial \mathcal{V} \rightarrow \mathbb{R}$, $f: \dot{\mathcal{V}} \rightarrow \mathbb{R}$ and $b: \dot{\mathcal{V}} \rightarrow \mathbb{R}$ there exists a unique solution to the problem \begin{equation}\label{generaldpde}
+\begin{cases}
+-\Delta_{a}^{\mathcal{G}}u +  bu = f & \text{ in }\dot{\mathcal{V}} \\ u = g & \text{ on }\partial \mathcal{V}.\end{cases}\end{equation}
+
+\end{proposition}
+
+\begin{proof}
+Existence follows from \Cref{exiuni} and \Cref{qpde} (in particular the energy minimizing function is a solution to \eqref{generaldpde}). Suppose $u,\tilde{u}$ are two solutions to \eqref{generaldpde}. Let $\overline{u} = u - \tilde{u}$. Then $\overline{u} \equiv 0$ on $\partial \mathcal{V}$ and $-\Delta_{a} \overline{u} + b\overline{u} \equiv 0$ on $\dot{\mathcal{V}}$. Then by integration by parts.
+\begin{equation}
+    \sum_{e \in \mathcal{E}}a(e)|\nabla \overline{u}(e)|^2 = \sum_{w \in \dot{\mathcal{V}}}(-\Delta_{a}\overline{u})(v)\overline{u}(v) = 0. 
+\end{equation}
+\end{proof}
+
